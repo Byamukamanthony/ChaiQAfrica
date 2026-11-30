@@ -1,35 +1,37 @@
 import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { ChaiQLogo } from './ChaiQLogo';
+import { NAV_ITEMS, PageKey } from '../data/chaiqContent';
 
 interface NavbarProps {
-  onOpenAccess: (mode?: 'farmer' | 'buyer') => void;
+  currentPage: PageKey;
+  onNavigate: (page: PageKey) => void;
+  onRequestDemo: () => void;
 }
 
-const NAV_LINKS = [
-  { label: 'App', href: '#platform' },
-  { label: 'Impact', href: '#impact' },
-  { label: 'Teas', href: '#harvest' },
-  { label: 'Stories', href: '#stories' },
-];
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenAccess }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  currentPage,
+  onNavigate,
+  onRequestDemo,
+}) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleMobileNav = (href: string) => {
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    page: PageKey
+  ) => {
+    e.preventDefault();
     setMobileOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    onNavigate(page);
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#F9FAF8]/92 backdrop-blur-md border-b border-[#0B1712]/8">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+    <header className="sticky top-0 z-40 w-full bg-[#F9FAF8]/95 backdrop-blur-md border-b border-[#0B1712]/8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
         <a
-          href="#top"
-          aria-label="chaiQ Home"
+          href="#/"
+          onClick={(e) => handleLinkClick(e, 'home')}
+          aria-label="ChaiQ Home"
           className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-md"
         >
           <ChaiQLogo size="sm" tone="dark" />
@@ -37,26 +39,36 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAccess }) => {
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-8 text-sm font-medium text-[#37453D]"
+          className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-[#37453D]"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#0B1712] transition-colors duration-150 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-[#15803D] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = currentPage === item.key;
+            return (
+              <a
+                key={item.key}
+                href={item.path}
+                onClick={(e) => handleLinkClick(e, item.key)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative py-1.5 whitespace-nowrap shrink-0 transition-colors duration-150 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-[#15803D] after:origin-left after:transition-transform after:duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-sm ${
+                  isActive
+                    ? 'text-[#0B1712] font-semibold after:scale-x-100'
+                    : 'hover:text-[#0B1712] after:scale-x-0 hover:after:scale-x-100'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
-            onClick={() => onOpenAccess('farmer')}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#0B1712] hover:bg-[#15803D] rounded-lg transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2"
+            onClick={onRequestDemo}
+            className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 lg:px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0B1712] bg-[#84CC16] hover:bg-[#65A30D] hover:text-white rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2"
           >
-            Get App
+            <span>Request Demo</span>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </button>
 
           <button
@@ -72,31 +84,36 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAccess }) => {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#0B1712]/8 bg-[#F9FAF8] px-5 py-5 space-y-4">
-          <nav className="flex flex-col space-y-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleMobileNav(link.href);
-                }}
-                className="py-3 px-2 text-base font-medium text-[#111915] hover:text-[#15803D] border-b border-[#0B1712]/6"
-              >
-                {link.label}
-              </a>
-            ))}
+        <div className="md:hidden border-t border-[#0B1712]/8 bg-[#F9FAF8] px-4 sm:px-6 py-4 space-y-4">
+          <nav aria-label="Mobile Navigation" className="flex flex-col">
+            {NAV_ITEMS.map((item) => {
+              const isActive = currentPage === item.key;
+              return (
+                <a
+                  key={item.key}
+                  href={item.path}
+                  onClick={(e) => handleLinkClick(e, item.key)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`min-h-[44px] flex items-center px-2 text-base border-b border-[#0B1712]/6 ${
+                    isActive
+                      ? 'font-semibold text-[#15803D]'
+                      : 'font-medium text-[#111915] hover:text-[#15803D]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
           <button
             type="button"
             onClick={() => {
               setMobileOpen(false);
-              onOpenAccess('farmer');
+              onRequestDemo();
             }}
-            className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#0B1712] hover:bg-[#15803D] rounded-lg transition-colors cursor-pointer"
+            className="w-full min-h-[44px] py-3 px-4 text-sm font-semibold text-[#0B1712] bg-[#84CC16] hover:bg-[#65A30D] hover:text-white rounded-full transition-colors cursor-pointer"
           >
-            Get App
+            Request Demo
           </button>
         </div>
       )}

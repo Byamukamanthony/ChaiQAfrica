@@ -1,46 +1,57 @@
 import React from 'react';
 import { ChaiQLogo } from './ChaiQLogo';
+import { NAV_ITEMS, PageKey } from '../data/chaiqContent';
 
 interface FooterProps {
-  onOpenAccess: (mode?: 'farmer' | 'buyer') => void;
+  onNavigate: (page: PageKey) => void;
+  onRequestDemo: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenAccess }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => {
   return (
-    <footer className="bg-[#F9FAF8] py-12">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
-          <a href="#top" className="inline-flex items-center" aria-label="Back to top">
+    <footer className="bg-[#F9FAF8] border-t border-[#0B1712]/8 py-10 sm:py-12">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
+        <div className="space-y-2">
+          <a
+            href="#/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home');
+            }}
+            className="inline-flex items-center"
+            aria-label="ChaiQ Home"
+          >
             <ChaiQLogo size="sm" tone="dark" />
           </a>
           <p className="text-xs text-[#54645A]">
-            © {new Date().getFullYear()} chaiQ Africa · East Africa
+            © {new Date().getFullYear()} ChaiQ · Agricultural Intelligence for Africa · Starting in Uganda
           </p>
         </div>
 
-        <nav className="flex flex-wrap items-center gap-6 text-sm text-[#4B5B51]">
-          <a href="#platform" className="hover:text-[#0B1712] transition-colors">
-            App
-          </a>
-          <a href="#impact" className="hover:text-[#0B1712] transition-colors">
-            Impact
-          </a>
-          <a href="#harvest" className="hover:text-[#0B1712] transition-colors">
-            Teas
-          </a>
-          <a href="#stories" className="hover:text-[#0B1712] transition-colors">
-            Stories
-          </a>
+        <nav
+          aria-label="Footer Navigation"
+          className="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-[#4B5B51]"
+        >
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.key}
+              href={item.path}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(item.key);
+              }}
+              className="hover:text-[#0B1712] transition-colors whitespace-nowrap shrink-0"
+            >
+              {item.label}
+            </a>
+          ))}
           <button
             type="button"
-            onClick={() => onOpenAccess('buyer')}
-            className="hover:text-[#0B1712] transition-colors cursor-pointer"
+            onClick={onRequestDemo}
+            className="font-semibold text-[#15803D] hover:text-[#0B1712] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Samples
+            Request Demonstration
           </button>
-          <a href="mailto:hello@chaiq.africa" className="hover:text-[#0B1712] transition-colors">
-            hello@chaiq.africa
-          </a>
         </nav>
       </div>
     </footer>

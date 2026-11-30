@@ -24,11 +24,22 @@
   font-family: var(--font-display);
 }
 
-.font-mono-tabular {
+.font-tabular {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* Soft edge-feather mask for translucent background photography */
+.mask-fade-edges {
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 65% 45%, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0) 95%);
+  mask-image: radial-gradient(ellipse 85% 80% at 65% 45%, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0) 95%);
+}
+
+.mask-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0) 100%);
 }

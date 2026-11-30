@@ -8,9 +8,9 @@ interface ChaiQLogoProps {
 }
 
 const SIZE_MAP = {
-  sm: { box: 'w-9 h-9', textClass: 'text-lg' },
-  md: { box: 'w-11 h-11', textClass: 'text-xl' },
-  lg: { box: 'w-16 h-16', textClass: 'text-2xl' },
+  sm: { box: 'w-8 h-8 sm:w-9 sm:h-9', textClass: 'text-lg' },
+  md: { box: 'w-10 h-10 sm:w-11 sm:h-11', textClass: 'text-xl' },
+  lg: { box: 'w-14 h-14 sm:w-16 sm:h-16', textClass: 'text-2xl' },
 };
 
 export const ChaiQLogo: React.FC<ChaiQLogoProps> = ({
@@ -23,11 +23,14 @@ export const ChaiQLogo: React.FC<ChaiQLogoProps> = ({
 
   return (
     <span className={`inline-flex items-center gap-2 shrink-0 select-none ${className}`}>
-      {/* Exact unaltered brand logo asset; mix-blend-multiply removes white box on light canvases */}
-      <span className={`relative inline-flex items-center justify-center overflow-hidden ${box}`}>
+      <span
+        className={`relative inline-flex items-center justify-center overflow-hidden ${box} ${
+          tone === 'light' ? 'rounded-lg bg-white/95 p-0.5' : ''
+        }`}
+      >
         <img
-          src="/assets/aistudio/image_0d6252bf.png"
-          alt="chaiQ logo"
+          src="/assets/aistudio/Gemini_Generated_Image_fz45sxfz45sxfz45_272385d7.png"
+          alt="ChaiQ logo"
           referrerPolicy="no-referrer"
           className="w-full h-full object-contain scale-125 mix-blend-multiply"
         />
@@ -39,7 +42,7 @@ export const ChaiQLogo: React.FC<ChaiQLogoProps> = ({
             tone === 'light' ? 'text-white' : 'text-[#0B1712]'
           }`}
         >
-          chai<span className={tone === 'light' ? 'text-[#84CC16]' : 'text-[#15803D]'}>Q</span>
+          Chai<span className={tone === 'light' ? 'text-[#D9F99D]' : 'text-[#15803D]'}>Q</span>
         </span>
       )}
     </span>

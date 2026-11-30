@@ -1,217 +1,407 @@
-export interface DiagnosticModule {
-  id: 'scan' | 'harvest' | 'ledger';
+export type PageKey = 'home' | 'about' | 'products' | 'partnerships' | 'contact';
+
+export type ReadinessStatus = 'Live Beta' | 'In Development' | 'Proposed · In Development';
+
+export interface ChaiQProduct {
+  id: 'scan' | 'farm' | 'field' | 'intelligence';
   index: string;
-  title: string;
+  name: string;
+  status: ReadinessStatus;
+  isLive: boolean;
+  audience: string;
+  tagline: string;
   summary: string;
-  locationLabel: string;
-  readoutTitle: string;
-  recommendation: string;
-  metrics: { label: string; value: string }[];
+  capabilities: string[];
+  imageSrc: string;
+  imageAlt: string;
+  imageCaption: string;
 }
 
-export interface EducationTrack {
-  id: 'soil' | 'plucking' | 'finance';
+export interface GalleryFrame {
+  id: string;
+  src: string;
+  alt: string;
   title: string;
-  duration: string;
-  languages: string;
-  description: string;
-  takeaways: string[];
-}
-
-export interface TeaLot {
-  id: string;
-  name: string;
-  origin: string;
-  altitude: string;
-  harvestWindow: string;
-  farmerShare: string;
-  notes: string;
-  steepTemp: string;
-  steepTime: string;
-  colorSwatch: string;
-}
-
-export interface FarmerStory {
-  id: string;
-  name: string;
-  role: string;
   region: string;
-  quote: string;
-  outcomeLabel: string;
-  outcomeValue: string;
 }
 
-export const HERO_METRICS = [
-  { value: '2,400+', label: 'Partner growers' },
-  { value: '+38%', label: 'Grade-A leaf yield' },
-  { value: '4 Regions', label: 'East African highlands' },
-  { value: '84%', label: 'Direct co-op return' },
+export interface InstitutionalUseCase {
+  id: string;
+  audience: string;
+  focus: string;
+  workflowValue: string;
+  pilotFit: string;
+}
+
+export interface PilotPhase {
+  phase: string;
+  window: string;
+  title: string;
+  activities: string[];
+}
+
+export const NAV_ITEMS: { key: PageKey; label: string; path: string }[] = [
+  { key: 'home', label: 'Home', path: '#/' },
+  { key: 'about', label: 'About', path: '#/about' },
+  { key: 'products', label: 'Products', path: '#/products' },
+  { key: 'partnerships', label: 'Partnerships', path: '#/partnerships' },
+  { key: 'contact', label: 'Contact', path: '#/contact' },
 ];
 
-export const DIAGNOSTIC_MODULES: DiagnosticModule[] = [
+export const CORE_POSITIONING = {
+  lead: 'ChaiQ, Agricultural Intelligence',
+  accent: 'for African Tea',
+  subheadline:
+    'Better information for farmers. Better decisions for agricultural organisations.',
+  originTag: 'Uganda Tea Focus · ChaiQ Scan Live Beta',
+};
+
+export const FIELD_GALLERY: GalleryFrame[] = [
+  {
+    id: 'uganda-tea',
+    src: '/assets/photos/uganda_tea.jpg',
+    alt: 'Tea terraces across Bushenyi hills in Western Uganda',
+    title: 'Tea Highlands',
+    region: 'Bushenyi, Uganda',
+  },
+  {
+    id: 'leaf-scan',
+    src: '/src/assets/images/african_tea_leaf_scan_1796028816470.jpg',
+    alt: 'Farmer scanning fresh tea shoots with an Android phone',
+    title: 'ChaiQ Scan Beta',
+    region: 'Field Capture',
+  },
+  {
+    id: 'two-leaves-bud',
+    src: '/assets/photos/bud_kenya.jpg',
+    alt: 'Fresh two leaves and a bud ready for selective plucking',
+    title: 'Two Leaves & a Bud',
+    region: 'Plucking Standard',
+  },
+  {
+    id: 'farmer-mobile',
+    src: '/assets/photos/kenyan_farmer_phone.jpg',
+    alt: 'East African grower checking crop guidance on a smartphone',
+    title: 'Grower Guidance',
+    region: 'Low-Bandwidth UI',
+  },
+  {
+    id: 'field-harvest',
+    src: '/assets/photos/harvest_rwanda.jpg',
+    alt: 'Tea harvester plucking green leaf across highland rows',
+    title: 'Morning Harvest',
+    region: 'Catchment Rows',
+  },
+  {
+    id: 'canopy-mist',
+    src: '/assets/photos/hero_highlands.jpg',
+    alt: 'Misty highland tea estate at dawn',
+    title: 'Canopy & Moisture',
+    region: 'East African Rift',
+  },
+];
+
+export const PRODUCTS: ChaiQProduct[] = [
   {
     id: 'scan',
     index: '01',
-    title: 'Leaf Scan',
-    summary: 'Spot blight, mites, and nutrient stress offline with any smartphone camera.',
-    locationLabel: 'Kabarole · 1,620 m',
-    readoutTitle: 'Canopy Health Check',
-    recommendation: 'Healthy flush emergence. Mulch border rows to retain morning moisture.',
-    metrics: [
-      { label: 'Vitality', value: '94 / 100' },
-      { label: 'Blight Risk', value: '6%' },
-      { label: 'Pluck Window', value: '36 hrs' },
+    name: 'ChaiQ Scan',
+    status: 'Live Beta',
+    isLive: true,
+    audience: 'Farmers & Scouts',
+    tagline: 'Offline-ready mobile leaf inspection.',
+    summary: 'Active field beta on Android phones for early pest, blight, and shoot checks.',
+    capabilities: [
+      'Guided leaf photo capture in field light',
+      'Early blight and stress visual checks',
+      'Low-bandwidth Android field workflow',
     ],
+    imageSrc: '/src/assets/images/african_tea_leaf_scan_1796028816470.jpg',
+    imageAlt: 'Farmer scanning fresh tea shoot with smartphone camera',
+    imageCaption: 'Live Beta · Mobile shoot inspection',
   },
   {
-    id: 'harvest',
+    id: 'farm',
     index: '02',
-    title: 'Harvest Window',
-    summary: 'Ridge-level dew and rainfall forecasts pinpoint optimal morning plucking hours.',
-    locationLabel: 'Kericho · 2,040 m',
-    readoutTitle: 'Morning Pluck Timing',
-    recommendation: 'Optimal pick 06:30–10:30 EAT after mist clears for peak aroma.',
-    metrics: [
-      { label: 'Moisture', value: '18.4%' },
-      { label: 'Shade Cover', value: '32%' },
-      { label: 'Target Grade', value: 'GFOP' },
+    name: 'ChaiQ Farm',
+    status: 'In Development',
+    isLive: false,
+    audience: 'Smallholder Growers',
+    tagline: 'Digital plot logs and plucking records.',
+    summary: 'In development to help growers track pruning rounds, plots, and seasonal care.',
+    capabilities: [
+      'Plot profiles and clone records',
+      'Plucking round and delivery logs',
+      'Grower-controlled record sharing',
     ],
+    imageSrc: '/assets/photos/kenyan_farmer_phone.jpg',
+    imageAlt: 'East African farmer checking records on a mobile phone',
+    imageCaption: 'In Development · Grower logbook',
   },
   {
-    id: 'ledger',
+    id: 'field',
     index: '03',
-    title: 'Co-op Ledger',
-    summary: 'Digital weigh-in slips and direct lot payouts replace middleman guesswork.',
-    locationLabel: 'Musanze · Lot #09',
-    readoutTitle: 'Direct Lot Settlement',
-    recommendation: 'Lot #09 cleared for export. Mobile payout settled within 48 hours.',
-    metrics: [
-      { label: 'Batch Weight', value: '1,480 kg' },
-      { label: 'Price Uplift', value: '+29%' },
-      { label: 'Traceability', value: '100%' },
+    name: 'ChaiQ Field',
+    status: 'In Development',
+    isLive: false,
+    audience: 'Extension & NGOs',
+    tagline: 'Coordinated field visits and agronomy support.',
+    summary: 'In development for factory officers and NGO agronomists logging farm visits.',
+    capabilities: [
+      'Standardised field visit checklists',
+      'Catchment follow-up queues',
+      'Verified canopy and pest notes',
+    ],
+    imageSrc: '/assets/photos/farmer_picking.jpg',
+    imageAlt: 'Tea grower working in lush green tea rows',
+    imageCaption: 'In Development · Extension workflow',
+  },
+  {
+    id: 'intelligence',
+    index: '04',
+    name: 'ChaiQ Intelligence',
+    status: 'Proposed · In Development',
+    isLive: false,
+    audience: 'Factories, Ministries & Research',
+    tagline: 'Consent-governed regional insights.',
+    summary: 'Proposed analytics layer turning anonymised field signals into supply visibility.',
+    capabilities: [
+      'Catchment quality and stress trends',
+      'Anonymised seasonal readiness maps',
+      'Research-ready exportable datasets',
+    ],
+    imageSrc: '/assets/photos/hero_highlands.jpg',
+    imageAlt: 'Highland tea plantation landscape in mist',
+    imageCaption: 'Proposed · Institutional analytics',
+  },
+];
+
+export const FARMER_BENEFITS = [
+  'Clear visual leaf guidance in plain language',
+  'Built for entry-level Android phones offline',
+  'Explicit consent over plot data sharing',
+];
+
+export const INSTITUTIONAL_BENEFITS = [
+  'Earlier visibility into catchment leaf stress',
+  'Targeted deployment of extension visits',
+  'Consent-logged, research-grade field records',
+];
+
+export const TECHNOLOGY_PILLARS = [
+  {
+    index: '01',
+    title: 'Field-Trained Vision',
+    detail: 'Built for overcast highland light and smartphone cameras.',
+  },
+  {
+    index: '02',
+    title: 'Agronomist-Guided',
+    detail: 'AI flags visual cues; local experts lead action.',
+  },
+  {
+    index: '03',
+    title: 'Low-Bandwidth Sync',
+    detail: 'Lightweight payloads built for rural mobile coverage.',
+  },
+  {
+    index: '04',
+    title: 'Strict Boundaries',
+    detail: 'Clear beta limits, zero fabricated yield promises.',
+  },
+];
+
+export const ABOUT_CONTENT = {
+  mission:
+    'Build practical agricultural intelligence infrastructure for Africa—starting with tea farming in Uganda.',
+  vision:
+    'Farmers and agricultural organisations making timely decisions grounded in shared, ethical field data.',
+  focusCards: [
+    {
+      index: '01',
+      title: 'Why Uganda Tea First',
+      detail:
+        'Perennial smallholder plots supply factories weekly—making leaf quality and extension timing decisive.',
+      imageSrc: '/assets/photos/uganda_tea.jpg',
+      imageAlt: 'Tea estates in Western Uganda',
+    },
+    {
+      index: '02',
+      title: 'Built to Scale Across Africa',
+      detail:
+        'Field workflows validated in Ugandan tea adapt naturally to regional tea belts and smallholder crops.',
+      imageSrc: '/assets/photos/bud_kenya.jpg',
+      imageAlt: 'Close view of fresh green tea shoots',
+    },
+  ],
+  principles: [
+    {
+      index: '01',
+      title: 'Informed Consent',
+      detail: 'Growers understand and approve what is captured.',
+    },
+    {
+      index: '02',
+      title: 'Honest Readiness',
+      detail: 'Live beta separated clearly from planned tools.',
+    },
+    {
+      index: '03',
+      title: 'Rural Accessibility',
+      detail: 'Designed for everyday phones and low bandwidth.',
+    },
+    {
+      index: '04',
+      title: 'Privacy Separation',
+      detail: 'Institutional insights never expose private farm identity.',
+    },
+  ],
+};
+
+export const INSTITUTIONAL_USE_CASES: InstitutionalUseCase[] = [
+  {
+    id: 'factories',
+    audience: 'Tea Factories',
+    focus: 'Green-leaf quality',
+    workflowValue: 'Spot catchment blight early and align plucking quality.',
+    pilotFit: 'Primary catchment pilot host.',
+  },
+  {
+    id: 'cooperatives',
+    audience: 'Agricultural Cooperatives',
+    focus: 'Member support',
+    workflowValue: 'Give member growers consistent field checks and records.',
+    pilotFit: 'Co-design cooperative reporting workflows.',
+  },
+  {
+    id: 'farmer-orgs',
+    audience: 'Farmer Organisations',
+    focus: 'Grassroots agronomy',
+    workflowValue: 'Strengthen member capacity without costly hardware.',
+    pilotFit: 'Lead consent and grower sensitization.',
+  },
+  {
+    id: 'ngos',
+    audience: 'NGOs & Programmes',
+    focus: 'Extension tracking',
+    workflowValue: 'Log verifiable field visits and training reach.',
+    pilotFit: 'Evaluate smallholder adoption metrics.',
+  },
+  {
+    id: 'government',
+    audience: 'Government Agencies',
+    focus: 'Crop monitoring',
+    workflowValue: 'Review aggregated district pest and stress trends.',
+    pilotFit: 'Regulatory and extension alignment.',
+  },
+  {
+    id: 'universities',
+    audience: 'Universities & Research',
+    focus: 'Field validation',
+    workflowValue: 'Validate cultivar diagnostics and model accuracy.',
+    pilotFit: 'Independent pilot accuracy review.',
+  },
+  {
+    id: 'agribusiness',
+    audience: 'Agricultural Businesses',
+    focus: 'Supply resilience',
+    workflowValue: 'Support outgrower networks with structured agronomy.',
+    pilotFit: 'Scope supplier field integration.',
+  },
+];
+
+export const PILOT_PHASES: PilotPhase[] = [
+  {
+    phase: 'Phase 01',
+    window: 'Days 1–15',
+    title: 'Consent & Onboarding',
+    activities: [
+      'Confirm catchment site and partner leads',
+      'Record informed grower consent',
+      'Activate ChaiQ Scan beta devices',
+    ],
+  },
+  {
+    phase: 'Phase 02',
+    window: 'Days 16–45',
+    title: 'Field Scanning',
+    activities: [
+      'Capture leaf scans during plucking cycles',
+      'Track rural connectivity and UX',
+      'Review edge cases with agronomists',
+    ],
+  },
+  {
+    phase: 'Phase 03',
+    window: 'Days 46–60',
+    title: 'Joint Evaluation',
+    activities: [
+      'Compile anonymised pilot findings',
+      'Hold partner and grower review',
+      'Scope Farm, Field & Intelligence rollout',
     ],
   },
 ];
 
-export const EDUCATION_TRACKS: EducationTrack[] = [
+export const PILOT_DELIVERABLES = [
+  'Configured ChaiQ Scan beta access for pilot participants',
+  'Informed-consent protocol tailored to partner catchment',
+  'Bi-weekly anonymised field observation summaries',
+  'Joint evaluation report with next-stage recommendations',
+];
+
+export const PRIVACY_CONSENT_POINTS = [
   {
-    id: 'soil',
-    title: 'Soil & Shade',
-    duration: '6 Lessons',
-    languages: 'English · Luganda · Swahili',
-    description: 'Native canopy intercropping and organic pruning mulch for volcanic soils.',
-    takeaways: [
-      'Dry-season moisture retention',
-      'Zero-cost pruning compost',
-      'Hillside watershed buffers',
-    ],
+    title: 'Informed Consent',
+    description: 'Farmers approve capture and may withdraw anytime.',
   },
   {
-    id: 'plucking',
-    title: 'Plucking Standards',
-    duration: '4 Guides',
-    languages: 'English · Runyoro · Kinyarwanda',
-    description: 'Visual training for two-leaves-and-a-bud selectivity and aeration.',
-    takeaways: [
-      'Shoot readiness by altitude',
-      'Aeration to prevent leaf scorch',
-      '7-day plucking cadence',
-    ],
+    title: 'Purpose-Limited',
+    description: 'Data supports agreed agronomy—never sold externally.',
   },
   {
-    id: 'finance',
-    title: 'Co-op Finance',
-    duration: '5 Workshops',
-    languages: 'English · Swahili',
-    description: 'Simple digital records and direct specialty contracting for cooperatives.',
-    takeaways: [
-      'Clear auction grade pricing',
-      'Pooling specialty micro-lots',
-      'Fast mobile payouts',
-    ],
+    title: 'Aggregated Insights',
+    description: 'Institutional views protect individual grower identity.',
+  },
+  {
+    title: 'Statutory Alignment',
+    description: 'Aligned with Uganda Data Protection & Privacy principles.',
   },
 ];
 
-export const TEA_LOTS: TeaLot[] = [
-  {
-    id: 'rwenzori-black',
-    name: 'Rwenzori Black',
-    origin: 'Kabarole, Uganda',
-    altitude: '1,650 m',
-    harvestWindow: 'First Flush · Mar–May',
-    farmerShare: '84% to co-op',
-    notes: 'Malt · Dark Honey · Bergamot',
-    steepTemp: '95 °C',
-    steepTime: '3.5 min',
-    colorSwatch: '#7C2D12',
-  },
-  {
-    id: 'nandi-purple',
-    name: 'Highland Purple',
-    origin: 'Nandi Hills, Kenya',
-    altitude: '2,100 m',
-    harvestWindow: 'Cool Season · Jun–Aug',
-    farmerShare: '86% to co-op',
-    notes: 'Wild Hibiscus · Stone Fruit',
-    steepTemp: '85 °C',
-    steepTime: '3 min',
-    colorSwatch: '#6B21A8',
-  },
-  {
-    id: 'virunga-green',
-    name: 'Virunga Green',
-    origin: 'Musanze, Rwanda',
-    altitude: '1,920 m',
-    harvestWindow: 'Morning Pick · Year-Round',
-    farmerShare: '85% to co-op',
-    notes: 'Sweet Pea · Lemongrass',
-    steepTemp: '78 °C',
-    steepTime: '2 min',
-    colorSwatch: '#15803D',
-  },
-  {
-    id: 'kampala-chai',
-    name: 'Heritage Chai',
-    origin: 'Fort Portal & Mbale',
-    altitude: '1,580 m',
-    harvestWindow: 'Dry Flush · Dec–Feb',
-    farmerShare: '84% to co-op',
-    notes: 'Cardamom · Ginger · Clove',
-    steepTemp: '98 °C',
-    steepTime: '4 min',
-    colorSwatch: '#B45309',
-  },
-];
+export const INSTITUTION_TYPE_OPTIONS = [
+  'Tea Factory',
+  'Agricultural Cooperative',
+  'Farmer Organisation',
+  'NGO / Development Programme',
+  'Government Agricultural Agency',
+  'University / Research Institution',
+  'Agricultural Business',
+] as const;
 
-export const FARMER_STORIES: FarmerStory[] = [
+export const PILOT_INTEREST_OPTIONS = [
+  'Proposed 60-Day Tea Farmer Pilot (Uganda)',
+  'ChaiQ Scan Live Beta Demonstration',
+  'ChaiQ Farm / Field Co-Design Discussion',
+  'ChaiQ Intelligence Institutional Briefing',
+  'Research & Validation Collaboration',
+] as const;
+
+export const CONTACT_OPERATIONS = [
   {
-    id: 'grace',
-    name: 'Grace Komuhangi',
-    role: 'Chairwoman, Kabarole Co-op',
-    region: 'Western Uganda · 1,640 m',
-    quote:
-      'Now our growers scan shoots early in Luganda, prune on time, and sell unified Grade-A lots directly.',
-    outcomeLabel: 'Grade-A Consistency',
-    outcomeValue: '58% → 86%',
+    label: 'Region',
+    value: 'Uganda Tea Corridors · East Africa',
   },
   {
-    id: 'joseph',
-    name: 'Joseph Kiprono',
-    role: 'Agronomist, Rift Outgrowers',
-    region: 'Kericho, Kenya · 2,050 m',
-    quote:
-      'Offline diagnostics and exact moisture windows turned tea farming from guesswork into steady family income.',
-    outcomeLabel: 'Seasonal Income',
-    outcomeValue: '+34% uplift',
+    label: 'Partners',
+    value: 'Factories, Co-ops, NGOs, Agencies, Research',
   },
   {
-    id: 'aline',
-    name: 'Aline Mukamana',
-    role: 'Quality Lead, Virunga Growers',
-    region: 'Musanze, Rwanda · 1,920 m',
-    quote:
-      'Buyers want plot-level traceability. chaiQ gives our cooperative clean batch records right from the field.',
-    outcomeLabel: 'Traceable Lots',
-    outcomeValue: '100% direct',
+    label: 'Format',
+    value: 'Live Beta Demo & 60-Day Pilot Scoping',
+  },
+  {
+    label: 'Follow-Up',
+    value: 'Within 2 business days via your reply channel',
   },
 ];

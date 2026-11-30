@@ -1,57 +1,112 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import { useState, useCallback } from 'react';
-import { MotionConfig } from 'motion/react';
+import { useEffect, useState } from 'react';
+import { PageKey, NAV_ITEMS } from './data/chaiqContent';
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { PlatformShowcase } from './components/PlatformShowcase';
-import { ImpactBento } from './components/ImpactBento';
-import { HarvestCollection } from './components/HarvestCollection';
-import { FarmerVoices } from './components/FarmerVoices';
-import { AccessSection } from './components/AccessSection';
 import { Footer } from './components/Footer';
+import { InquiryMode } from './components/InquiryForm';
+import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
+import { ProductsPage } from './pages/ProductsPage';
+import { PartnershipsPage } from './pages/PartnershipsPage';
+import { ContactPage } from './pages/ContactPage';
+
+function resolvePageFromHash(): PageKey {
+  const hash = window.location.hash.toLowerCase();
+  if (hash.startsWith('#/about')) return 'about';
+  if (hash.startsWith('#/products')) return 'products';
+  if (hash.startsWith('#/partnerships')) return 'partnerships';
+  if (hash.startsWith('#/contact')) return 'contact';
+  return 'home';
+}
 
 export default function App() {
-  const [accessMode, setAccessMode] = useState<'farmer' | 'buyer'>('farmer');
-  const [preselectedLot, setPreselectedLot] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState<PageKey>(() =>
+    resolvePageFromHash()
+  );
+  const [contactMode, setContactMode] = useState<InquiryMode>('partnership');
+  const [preselectedInterest, setPreselectedInterest] = useState<
+    string | undefined
+  >(undefined);
 
-  const scrollToAccess = useCallback((mode: 'farmer' | 'buyer' = 'farmer') => {
-    setAccessMode(mode);
-    const el = document.getElementById('access');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+  useEffect(() => {
+    const onHashChange = () => {
+      setCurrentPage(resolvePageFromHash());
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const handleRequestSample = useCallback(
-    (lotName: string) => {
-      setPreselectedLot(lotName);
-      scrollToAccess('buyer');
-    },
-    [scrollToAccess]
-  );
+  const navigate = (page: PageKey) => {
+    const target = NAV_ITEMS.find((item) => item.key === page);
+    const nextHash = target ? target.path : '#/';
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleRequestDemo = (focus?: string) => {
+    setContactMode('demo');
+    if (focus) {
+      setPreselectedInterest(focus);
+    }
+    navigate('contact');
+  };
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#F9FAF8] text-[#111915]">
-        <Navbar onOpenAccess={scrollToAccess} />
-        <main className="flex-1">
-          <HeroSection onOpenAccess={scrollToAccess} />
-          <PlatformShowcase onOpenAccess={scrollToAccess} />
-          <ImpactBento />
-          <HarvestCollection onRequestSample={handleRequestSample} />
-          <FarmerVoices />
-          <AccessSection
-            selectedMode={accessMode}
-            onModeChange={setAccessMode}
-            preselectedLot={preselectedLot}
+    <div id="top" className="min-h-screen overflow-x-hidden flex flex-col bg-[#F9FAF8] text-[#111915]">
+      <Navbar
+        currentPage={currentPage}
+        onNavigate={(page) => {
+          if (page === 'contact') {
+            setContactMode('partnership');
+          }
+          navigate(page);
+        }}
+        onRequestDemo={() => handleRequestDemo()}
+      />
+
+      <main className="flex-1">
+        {currentPage === 'home' && (
+          <HomePage
+            onNavigate={navigate}
+            onRequestDemo={handleRequestDemo}
           />
-        </main>
-        <Footer onOpenAccess={scrollToAccess} />
-      </div>
-    </MotionConfig>
+        )}
+        {currentPage === 'about' && (
+          <AboutPage
+            onNavigate={navigate}
+            onRequestDemo={handleRequestDemo}
+          />
+        )}
+        {currentPage === 'products' && (
+          <ProductsPage
+            onNavigate={navigate}
+            onRequestDemo={handleRequestDemo}
+          />
+        )}
+        {currentPage === 'partnerships' && (
+          <PartnershipsPage preselectedInterest={preselectedInterest} />
+        )}
+        {currentPage === 'contact' && (
+          <ContactPage
+            initialMode={contactMode}
+            preselectedInterest={preselectedInterest}
+            onNavigate={navigate}
+          />
+        )}
+      </main>
+
+      <Footer
+        onNavigate={(page) => {
+          if (page === 'contact') {
+            setContactMode('partnership');
+          }
+          navigate(page);
+        }}
+        onRequestDemo={() => handleRequestDemo()}
+      />
+    </div>
   );
 }
