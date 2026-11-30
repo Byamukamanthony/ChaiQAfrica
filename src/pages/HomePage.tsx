@@ -20,19 +20,19 @@ interface HomePageProps {
 const HERO_SCENES = [
   {
     id: 'uganda',
-    label: 'Uganda Highlands',
+    label: 'Highlands',
     src: '/assets/photos/uganda_tea.jpg',
     alt: 'Green tea plantations across Bushenyi hills, Uganda',
   },
   {
     id: 'scan',
-    label: 'Field Leaf Scan',
+    label: 'Leaf Scan',
     src: '/src/assets/images/african_tea_leaf_scan_1796028816470.jpg',
     alt: 'Tea farmer scanning fresh leaves with smartphone in field',
   },
   {
     id: 'harvest',
-    label: 'Morning Plucking',
+    label: 'Harvest',
     src: '/assets/photos/harvest_rwanda.jpg',
     alt: 'Harvester plucking fresh green tea shoots at dawn',
   },
@@ -88,23 +88,32 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div
               role="group"
               aria-label="Hero field scene switcher"
-              className="inline-flex flex-wrap items-center gap-1 bg-black/40 backdrop-blur-md p-1 rounded-full self-start sm:self-auto max-w-full"
+              className="inline-flex items-center gap-0.5 bg-[#07140D]/45 backdrop-blur-md border border-white/18 p-0.5 rounded-full self-start sm:self-auto"
             >
-              {HERO_SCENES.map((scene, idx) => (
-                <button
-                  key={scene.id}
-                  type="button"
-                  onClick={() => setHeroIndex(idx)}
-                  aria-pressed={heroIndex === idx}
-                  className={`px-3 py-1.5 min-h-[34px] rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    heroIndex === idx
-                      ? 'bg-white text-[#0B1712]'
-                      : 'text-white/85 hover:text-white'
-                  }`}
-                >
-                  {scene.label}
-                </button>
-              ))}
+              {HERO_SCENES.map((scene, idx) => {
+                const isActive = heroIndex === idx;
+                return (
+                  <button
+                    key={scene.id}
+                    type="button"
+                    onClick={() => setHeroIndex(idx)}
+                    aria-pressed={isActive}
+                    className={`relative px-2.5 py-1 rounded-full text-[11px] font-medium tracking-tight transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                      isActive ? 'text-[#0B1712]' : 'text-white/75 hover:text-white'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="heroScenePill"
+                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                        className="absolute inset-0 rounded-full bg-white/95"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{scene.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
