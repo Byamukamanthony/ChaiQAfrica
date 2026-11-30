@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import {
+  APP_OVERVIEW,
   CORE_POSITIONING,
   FARMER_BENEFITS,
   INSTITUTIONAL_BENEFITS,
@@ -43,10 +44,16 @@ export const HomePage: React.FC<HomePageProps> = ({
   onRequestDemo,
 }) => {
   const [heroIndex, setHeroIndex] = useState(0);
+  const [activeAppStepId, setActiveAppStepId] = useState(
+    APP_OVERVIEW.steps[0].id
+  );
   const [activeProductId, setActiveProductId] =
     useState<ChaiQProduct['id']>('scan');
 
   const activeHero = HERO_SCENES[heroIndex];
+  const activeAppStep =
+    APP_OVERVIEW.steps.find((s) => s.id === activeAppStepId) ??
+    APP_OVERVIEW.steps[0];
   const activeProduct =
     PRODUCTS.find((p) => p.id === activeProductId) ?? PRODUCTS[0];
 
@@ -176,7 +183,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 2. Clean Editorial Statement (Inline Image Removed) */}
+      {/* 2. Clean Editorial Statement */}
       <section
         id="home-statement"
         className="bg-white border-b border-[#0B1712]/8 py-12 sm:py-20"
@@ -196,6 +203,110 @@ export const HomePage: React.FC<HomePageProps> = ({
               delivering field-grounded intelligence across Africa.
             </span>
           </h2>
+        </div>
+      </section>
+
+      {/* 2b. The ChaiQ Mobile App Spotlight */}
+      <section className="bg-white border-b border-[#0B1712]/8 py-12 sm:py-20">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-stretch">
+          <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+            <div>
+              <p className="text-xs font-medium text-[#15803D] mb-2">
+                {APP_OVERVIEW.kicker}
+              </p>
+              <h2
+                className="font-display font-bold text-[#0B1712] tracking-[-0.025em] leading-[1.1]"
+                style={{ fontSize: 'clamp(1.65rem, 3vw, 2.5rem)' }}
+              >
+                {APP_OVERVIEW.title}
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#3E4C43] leading-relaxed max-w-lg">
+                {APP_OVERVIEW.summary}
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              {APP_OVERVIEW.steps.map((step) => {
+                const isSelected = step.id === activeAppStepId;
+                return (
+                  <button
+                    key={step.id}
+                    type="button"
+                    onClick={() => setActiveAppStepId(step.id)}
+                    className={`w-full text-left p-4 rounded-xl border transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#0B1712] border-[#0B1712] text-white'
+                        : 'bg-[#F9FAF8] border-[#0B1712]/8 text-[#111915] hover:bg-[#F1F4F0]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-display font-semibold text-sm sm:text-base">
+                        <span
+                          className={`font-tabular mr-2 text-xs ${
+                            isSelected ? 'text-[#D9F99D]' : 'text-[#15803D]'
+                          }`}
+                        >
+                          {step.index}.
+                        </span>
+                        {step.title}
+                      </span>
+                    </div>
+                    <p
+                      className={`mt-1 text-xs sm:text-sm ${
+                        isSelected ? 'text-white/80' : 'text-[#4B5B51]'
+                      }`}
+                    >
+                      {step.caption}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+              <span className="text-xs text-[#54645A]">
+                {APP_OVERVIEW.platformNote}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  onRequestDemo('ChaiQ Scan Live Beta Demonstration')
+                }
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] text-sm font-semibold text-[#0B1712] bg-[#84CC16] hover:bg-[#65A30D] hover:text-white rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Request App Demo</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 relative rounded-2xl overflow-hidden min-h-[280px] sm:min-h-[400px] bg-[#0B1712]">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activeAppStep.imageSrc}
+                src={activeAppStep.imageSrc}
+                alt={activeAppStep.imageAlt}
+                referrerPolicy="no-referrer"
+                initial={{ opacity: 0.45 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0.45 }}
+                transition={{ duration: 0.25 }}
+                className="absolute inset-0 w-full h-full object-cover object-center"
+              />
+            </AnimatePresence>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#07140D]/85 via-transparent to-transparent"
+            />
+            <div className="relative z-10 h-full flex flex-col justify-end p-5 sm:p-8 text-white">
+              <p className="text-xs font-tabular text-[#D9F99D]">
+                Step {activeAppStep.index} · ChaiQ Mobile App
+              </p>
+              <p className="mt-1 font-display font-bold text-xl sm:text-2xl">
+                {activeAppStep.title}
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

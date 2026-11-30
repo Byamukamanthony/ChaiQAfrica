@@ -182,6 +182,40 @@ export const FARMER_BENEFITS = [
   'Explicit consent over plot data sharing',
 ];
 
+export const APP_OVERVIEW = {
+  kicker: 'The ChaiQ App · Live Beta',
+  title: 'Pocket agronomy for tea fields.',
+  summary:
+    'Built for standard Android smartphones to help Uganda tea growers and scouts inspect leaves and log field observations—even with weak mobile signal.',
+  platformNote: 'Android · Offline-Ready · English & Local Field Support',
+  steps: [
+    {
+      id: 'capture',
+      index: '01',
+      title: 'Point & Scan Leaves',
+      caption: 'Capture fresh tea shoots in natural field light.',
+      imageSrc: '/src/assets/images/african_tea_leaf_scan_1796028816470.jpg',
+      imageAlt: 'Tea farmer scanning fresh leaves with an Android smartphone in the field',
+    },
+    {
+      id: 'screen',
+      index: '02',
+      title: 'Offline Visual Check',
+      caption: 'Spot early blight, pest stress, or shoot readiness without 4G.',
+      imageSrc: '/src/assets/images/app_field_diagnostic_1796026661134.jpg',
+      imageAlt: 'ChaiQ mobile app screen showing leaf screening in a tea garden',
+    },
+    {
+      id: 'guide',
+      index: '03',
+      title: 'Plain-Language Guidance',
+      caption: 'Follow practical next steps and sync consented notes with field teams.',
+      imageSrc: '/assets/photos/kenyan_farmer_phone.jpg',
+      imageAlt: 'East African farmer reviewing mobile guidance on a hillside farm',
+    },
+  ],
+};
+
 export const INSTITUTIONAL_BENEFITS = [
   'Earlier visibility into catchment leaf stress',
   'Targeted deployment of extension visits',
