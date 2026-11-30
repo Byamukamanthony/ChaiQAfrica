@@ -1,0 +1,6 @@
+{
+  "name": "chaiQ",
+  "description": "AI-powered mobile agronomy and direct-origin tea ecosystem empowering East African tea farmers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
