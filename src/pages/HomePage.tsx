@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import {
   APP_OVERVIEW,
+  CHAIQ_APP_URL,
   CORE_POSITIONING,
   FARMER_BENEFITS,
   INSTITUTIONAL_BENEFITS,
@@ -28,8 +29,8 @@ const HERO_SCENES = [
   {
     id: 'scan',
     label: 'Leaf Scan',
-    src: '/src/assets/images/african_tea_leaf_scan_1796028816470.jpg',
-    alt: 'Tea farmer scanning fresh leaves with smartphone in field',
+    src: '/assets/photos/bud_kenya.jpg',
+    alt: 'Fresh two leaves and a bud tea shoot ready for inspection',
   },
   {
     id: 'harvest',
@@ -267,16 +268,26 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="text-xs text-[#54645A]">
                 {APP_OVERVIEW.platformNote}
               </span>
-              <button
-                type="button"
-                onClick={() =>
-                  onRequestDemo('ChaiQ Scan Live Beta Demonstration')
-                }
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] text-sm font-semibold text-[#0B1712] bg-[#84CC16] hover:bg-[#65A30D] hover:text-white rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>Request App Demo</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={CHAIQ_APP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] text-sm font-semibold text-[#0B1712] bg-[#84CC16] hover:bg-[#65A30D] hover:text-white rounded-full transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Open ChaiQ App</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onRequestDemo('ChaiQ Scan Live Beta Demonstration')
+                  }
+                  className="text-xs font-semibold text-[#37453D] hover:text-[#0B1712] py-2 cursor-pointer whitespace-nowrap"
+                >
+                  Request Demo →
+                </button>
+              </div>
             </div>
           </div>
 
@@ -367,8 +378,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="lg:col-span-7 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[380px] bg-[#0B1712]">
               <AnimatePresence mode="wait">
                 <motion.img
-                  key={activeProduct.imageSrc}
-                  src={activeProduct.imageSrc}
+                  key={activeProduct.homeImageSrc ?? activeProduct.imageSrc}
+                  src={activeProduct.homeImageSrc ?? activeProduct.imageSrc}
                   alt={activeProduct.imageAlt}
                   referrerPolicy="no-referrer"
                   initial={{ opacity: 0.45 }}
@@ -430,7 +441,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </ul>
               </div>
 
-              <div className="mt-7 pt-5 border-t border-[#0B1712]/8 flex items-center justify-between gap-4">
+              <div className="mt-7 pt-5 border-t border-[#0B1712]/8 flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="button"
                   onClick={() => onNavigate('products')}
@@ -438,20 +449,33 @@ export const HomePage: React.FC<HomePageProps> = ({
                 >
                   All Products →
                 </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onRequestDemo(
-                      activeProduct.isLive
-                        ? 'ChaiQ Scan Live Beta Demonstration'
-                        : 'ChaiQ Farm / Field Co-Design Discussion'
-                    )
-                  }
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] hover:text-[#0B1712] py-1 cursor-pointer"
-                >
-                  <span>Request Demo</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                <div className="flex items-center gap-4">
+                  {activeProduct.isLive && (
+                    <a
+                      href={CHAIQ_APP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#15803D] hover:text-[#0B1712] py-1 whitespace-nowrap"
+                    >
+                      <span>Open App</span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onRequestDemo(
+                        activeProduct.isLive
+                          ? 'ChaiQ Scan Live Beta Demonstration'
+                          : 'ChaiQ Farm / Field Co-Design Discussion'
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] hover:text-[#0B1712] py-1 cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Request Demo</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>

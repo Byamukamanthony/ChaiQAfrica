@@ -1,6 +1,6 @@
 import React from 'react';
 import { ChaiQLogo } from './ChaiQLogo';
-import { NAV_ITEMS, PageKey } from '../data/chaiqContent';
+import { CHAIQ_APP_URL, NAV_ITEMS, PageKey } from '../data/chaiqContent';
 
 interface FooterProps {
   onNavigate: (page: PageKey) => void;
@@ -45,6 +45,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => 
               {item.label}
             </a>
           ))}
+          <a
+            href={CHAIQ_APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#0B1712] transition-colors whitespace-nowrap shrink-0"
+          >
+            ChaiQ App
+          </a>
           <button
             type="button"
             onClick={onRequestDemo}

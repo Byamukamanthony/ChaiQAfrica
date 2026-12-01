@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
-import { PRODUCTS, PageKey } from '../data/chaiqContent';
+import { CHAIQ_APP_URL, PRODUCTS, PageKey } from '../data/chaiqContent';
 
 interface ProductsPageProps {
   onNavigate: (page: PageKey) => void;
@@ -26,8 +26,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
       {/* Full-Bleed Field Scanning Hero */}
       <section className="relative overflow-hidden bg-[#0B1712] text-white py-14 sm:py-24">
         <img
-          src="/src/assets/images/african_tea_leaf_scan_1796028816470.jpg"
-          alt="Farmer scanning fresh tea shoots with an Android phone"
+          src="/assets/photos/uganda_tea.jpg"
+          alt="Tea plantations across highland terraces in Uganda"
           referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
@@ -148,7 +148,18 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   </ul>
                 </div>
 
-                <div className="mt-7 pt-5 border-t border-[#0B1712]/8 flex items-center justify-between gap-4">
+                <div className="mt-7 pt-5 border-t border-[#0B1712]/8 flex flex-wrap items-center justify-between gap-3">
+                  {product.isLive && (
+                    <a
+                      href={CHAIQ_APP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full bg-[#84CC16] text-[#0B1712] hover:bg-[#65A30D] hover:text-white transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>Open ChaiQ App</span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={() =>
@@ -162,7 +173,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     }
                     className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       product.isLive
-                        ? 'bg-[#84CC16] text-[#0B1712] hover:bg-[#65A30D] hover:text-white'
+                        ? 'border border-[#0B1712]/16 bg-[#F9FAF8] text-[#0B1712] hover:bg-[#0B1712] hover:text-white'
                         : 'bg-[#0B1712] text-white hover:bg-[#15803D]'
                     }`}
                   >

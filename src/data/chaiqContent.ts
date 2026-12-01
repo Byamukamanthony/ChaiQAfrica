@@ -13,6 +13,7 @@ export interface ChaiQProduct {
   summary: string;
   capabilities: string[];
   imageSrc: string;
+  homeImageSrc?: string;
   imageAlt: string;
   imageCaption: string;
 }
@@ -40,6 +41,8 @@ export interface PilotPhase {
   activities: string[];
 }
 
+export const CHAIQ_APP_URL = 'https://chaiq-app.vercel.app/';
+
 export const NAV_ITEMS: { key: PageKey; label: string; path: string }[] = [
   { key: 'home', label: 'Home', path: '#/' },
   { key: 'about', label: 'About', path: '#/about' },
@@ -66,8 +69,8 @@ export const FIELD_GALLERY: GalleryFrame[] = [
   },
   {
     id: 'leaf-scan',
-    src: '/src/assets/images/african_tea_leaf_scan_1796028816470.jpg',
-    alt: 'Farmer scanning fresh tea shoots with an Android phone',
+    src: '/assets/aistudio/image_abf74f74.png',
+    alt: 'Tea farmer scanning fresh tea shoot with the ChaiQ mobile app',
     title: 'ChaiQ Scan Beta',
     region: 'Field Capture',
   },
@@ -116,8 +119,9 @@ export const PRODUCTS: ChaiQProduct[] = [
       'Early blight and stress visual checks',
       'Low-bandwidth Android field workflow',
     ],
-    imageSrc: '/src/assets/images/african_tea_leaf_scan_1796028816470.jpg',
-    imageAlt: 'Farmer scanning fresh tea shoot with smartphone camera',
+    imageSrc: '/assets/aistudio/image_abf74f74.png',
+    homeImageSrc: '/assets/photos/rwanda_farmers_app.jpg',
+    imageAlt: 'East African farmers using a mobile crop app in the field',
     imageCaption: 'Live Beta · Mobile shoot inspection',
   },
   {
@@ -194,16 +198,16 @@ export const APP_OVERVIEW = {
       index: '01',
       title: 'Point & Scan Leaves',
       caption: 'Capture fresh tea shoots in natural field light.',
-      imageSrc: '/src/assets/images/african_tea_leaf_scan_1796028816470.jpg',
-      imageAlt: 'Tea farmer scanning fresh leaves with an Android smartphone in the field',
+      imageSrc: '/assets/aistudio/image_abf74f74.png',
+      imageAlt: 'Tea farmer holding fresh shoot while scanning with the ChaiQ mobile app',
     },
     {
       id: 'screen',
       index: '02',
       title: 'Offline Visual Check',
       caption: 'Spot early blight, pest stress, or shoot readiness without 4G.',
-      imageSrc: '/src/assets/images/app_field_diagnostic_1796026661134.jpg',
-      imageAlt: 'ChaiQ mobile app screen showing leaf screening in a tea garden',
+      imageSrc: '/assets/photos/bud_kenya.jpg',
+      imageAlt: 'Close-up of fresh tea shoots and leaves in highland field light',
     },
     {
       id: 'guide',
