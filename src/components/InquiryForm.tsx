@@ -191,7 +191,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <div className="inline-flex items-center gap-2.5 text-[#15803D]">
             <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
             <span className="text-sm font-semibold">
-              {mode === 'demo' ? 'Demonstration Request Recorded' : 'Partnership Inquiry Recorded'}
+              {mode === 'demo' ? 'Demonstration Request Validated' : 'Partnership Inquiry Validated'}
             </span>
           </div>
           <ChaiQLogo size="sm" tone="dark" />
@@ -206,13 +206,13 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <span className="font-semibold text-[#0B1712]">
             {sanitizeText(values.organization)}
           </span>{' '}
-          ({values.institutionType}) has been validated and prepared for follow-up via{' '}
+          ({values.institutionType}) has only been validated in this browser. It has not been sent to ChaiQ because no submission service is configured yet. Your preferred follow-up channel is{' '}
           <span className="font-semibold text-[#0B1712]">{values.contactChannel}</span>.
         </p>
 
         <div className="pt-4 border-t border-[#0B1712]/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
           <div>
-            <p className="text-xs text-[#54645A]">Reference</p>
+            <p className="text-xs text-[#54645A]">Local reference (not submitted)</p>
             <p className="mt-0.5 font-tabular font-semibold text-[#0B1712]">{submittedRef}</p>
           </div>
           <div>
