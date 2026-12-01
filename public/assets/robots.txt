@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://chaiq-africa.vercel.app/sitemap.xml
