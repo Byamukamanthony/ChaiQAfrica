@@ -380,13 +380,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <motion.img
                   key={activeProduct.homeImageSrc ?? activeProduct.imageSrc}
                   src={activeProduct.homeImageSrc ?? activeProduct.imageSrc}
-                  alt={activeProduct.imageAlt}
+                  alt={activeProduct.homeImageAlt ?? activeProduct.imageAlt}
                   referrerPolicy="no-referrer"
                   initial={{ opacity: 0.45 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0.45 }}
                   transition={{ duration: 0.25 }}
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover object-[center_22%]"
                 />
               </AnimatePresence>
               <div

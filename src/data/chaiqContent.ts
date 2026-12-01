@@ -15,6 +15,7 @@ export interface ChaiQProduct {
   imageSrc: string;
   homeImageSrc?: string;
   imageAlt: string;
+  homeImageAlt?: string;
   imageCaption: string;
 }
 
@@ -120,8 +121,9 @@ export const PRODUCTS: ChaiQProduct[] = [
       'Low-bandwidth Android field workflow',
     ],
     imageSrc: '/assets/aistudio/image_abf74f74.png',
-    homeImageSrc: '/assets/photos/rwanda_farmers_app.jpg',
-    imageAlt: 'East African farmers using a mobile crop app in the field',
+    homeImageSrc: '/assets/photos/farmer_picking.jpg',
+    imageAlt: 'Tea grower scanning fresh shoot with the ChaiQ mobile app',
+    homeImageAlt: 'East African tea grower plucking green tea leaves in the field',
     imageCaption: 'Live Beta · Mobile shoot inspection',
   },
   {
@@ -156,8 +158,8 @@ export const PRODUCTS: ChaiQProduct[] = [
       'Catchment follow-up queues',
       'Verified canopy and pest notes',
     ],
-    imageSrc: '/assets/photos/farmer_picking.jpg',
-    imageAlt: 'Tea grower working in lush green tea rows',
+    imageSrc: '/assets/photos/harvest_rwanda.jpg',
+    imageAlt: 'Tea harvester plucking fresh green leaf in highland tea rows',
     imageCaption: 'In Development · Extension workflow',
   },
   {
