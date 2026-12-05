@@ -49,8 +49,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       </section>
 
       {/* Operational Info (Zero Public Email) + Form */}
-      <section className="bg-[#F9FAF8] dark:bg-[#08110C] py-12 sm:py-20">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+      <section className="bg-[#F6F8F5] dark:bg-[#07100B] py-14 sm:py-22">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
           <div className="lg:col-span-4 py-2 space-y-5">
             <div>
               <p className="text-xs font-semibold text-[#15803D] dark:text-[#86EFAC]">

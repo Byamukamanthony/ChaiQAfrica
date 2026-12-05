@@ -83,26 +83,26 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
       </section>
 
       {/* Photo-Driven Product Grid */}
-      <section className="bg-[#F9FAF8] dark:bg-[#08110C] py-12 sm:py-20">
+      <section className="bg-[#F6F8F5] dark:bg-[#07100B] py-14 sm:py-22">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-[#0B1712]/10 dark:divide-white/10">
           {visibleProducts.map((product) => (
             <article
               key={product.id}
-              className="py-10 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-stretch"
+              className="group py-11 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-stretch"
             >
-              <div className="lg:col-span-6 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[340px] bg-[#0B1712]">
+              <div className="lg:col-span-6 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[350px] bg-[#0B1712] ring-1 ring-[#0B1712]/10 dark:ring-white/12">
                 <img
                   src={product.imageSrc}
                   alt={product.imageAlt}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full lg:absolute lg:inset-0 object-cover"
+                  className="w-full h-full lg:absolute lg:inset-0 object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#07140D]/80 via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#050E09]/85 via-[#07140D]/15 to-transparent"
                 />
-                <div className="absolute bottom-4 left-5 right-5 text-white">
-                  <p className="text-xs text-[#D9F99D]">{product.imageCaption}</p>
+                <div className="absolute bottom-5 left-6 right-6 text-white">
+                  <p className="text-xs font-medium text-[#D9F99D]">{product.imageCaption}</p>
                 </div>
               </div>
 

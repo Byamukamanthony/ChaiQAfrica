@@ -67,33 +67,33 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </section>
 
       {/* Visual Agricultural Focus Cards */}
-      <section className="bg-[#F9FAF8] dark:bg-[#08110C] border-b border-[#0B1712]/8 dark:border-white/10 py-14 sm:py-20">
+      <section className="bg-[#F6F8F5] dark:bg-[#07100B] border-b border-[#0B1712]/8 dark:border-white/10 py-14 sm:py-22">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
           <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">
             Agricultural Focus
           </p>
           <h2
-            className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.025em] mb-8"
-            style={{ fontSize: 'clamp(1.75rem, 3vw, 2.4rem)' }}
+            className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.02em] mb-8"
+            style={{ fontSize: 'clamp(1.75rem, 3vw, 2.45rem)' }}
           >
             Rooted in Ugandan tea.
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {ABOUT_CONTENT.focusCards.map((card) => (
               <div
                 key={card.index}
-                className="relative rounded-2xl overflow-hidden min-h-[300px] bg-[#0B1712] border border-transparent dark:border-white/10 text-white flex flex-col justify-end p-7"
+                className="group relative rounded-2xl overflow-hidden min-h-[320px] bg-[#0B1712] ring-1 ring-[#0B1712]/10 dark:ring-white/12 text-white flex flex-col justify-end p-7 sm:p-8"
               >
                 <img
                   src={card.imageSrc}
                   alt={card.imageAlt}
                   referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#07140D]/90 via-[#07140D]/45 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#050E09]/92 via-[#07140D]/45 to-transparent"
                 />
                 <div className="relative z-10">
                   <p className="text-xs font-tabular text-[#D9F99D]">
@@ -102,7 +102,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <h3 className="mt-1 font-display font-bold text-2xl">
                     {card.title}
                   </h3>
-                  <p className="mt-2 text-sm text-white/85 max-w-md">
+                  <p className="mt-2 text-sm text-white/85 max-w-md leading-relaxed">
                     {card.detail}
                   </p>
                 </div>

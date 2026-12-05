@@ -10,12 +10,12 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #f9faf8;
+    background-color: #f6f8f5;
     color: #111915;
   }
 
   html.dark {
-    background-color: #08110c;
+    background-color: #07100b;
     color: #f1f5f2;
   }
 

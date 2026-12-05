@@ -9,7 +9,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => {
   return (
-    <footer className="bg-[#F9FAF8] dark:bg-[#08110C] border-t border-[#0B1712]/8 dark:border-white/10 py-10 sm:py-12">
+    <footer className="bg-[#F6F8F5] dark:bg-[#07100B] border-t border-[#0B1712]/8 dark:border-white/10 py-10 sm:py-14">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
         <div className="space-y-2">
           <a

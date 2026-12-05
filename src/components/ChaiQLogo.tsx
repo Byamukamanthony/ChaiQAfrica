@@ -24,17 +24,13 @@ export const ChaiQLogo: React.FC<ChaiQLogoProps> = ({
   return (
     <span className={`inline-flex items-center gap-2 shrink-0 select-none ${className}`}>
       <span
-        className={`relative inline-flex items-center justify-center overflow-hidden ${box} ${
-          tone === 'light'
-            ? 'rounded-lg bg-white/95 p-0.5'
-            : 'dark:rounded-lg dark:bg-white/95 dark:p-0.5'
-        }`}
+        className={`relative inline-flex items-center justify-center ${box}`}
       >
         <img
-          src="/assets/aistudio/Gemini_Generated_Image_fz45sxfz45sxfz45_272385d7.png"
+          src="/assets/aistudio/chaiq-logo-mark.png"
           alt="ChaiQ logo"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-contain scale-125 mix-blend-multiply"
+          className="w-full h-full object-contain"
         />
       </span>
 

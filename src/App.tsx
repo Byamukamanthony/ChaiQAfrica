@@ -131,7 +131,7 @@ export default function App() {
   return (
     <div
       id="top"
-      className="min-h-screen overflow-x-hidden flex flex-col bg-[#F9FAF8] dark:bg-[#08110C] text-[#111915] dark:text-[#F1F5F2]"
+      className="min-h-screen overflow-x-hidden flex flex-col bg-[#F6F8F5] dark:bg-[#07100B] text-[#111915] dark:text-[#F1F5F2]"
     >
       <Navbar
         currentPage={currentPage}

@@ -83,7 +83,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#07140D]/90 via-[#07140D]/46 to-[#07140D]/24"
+          className="absolute inset-0 bg-gradient-to-t from-[#050E09]/92 via-[#07140D]/50 to-[#07140D]/26"
         />
 
         <div className="relative z-10 max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-24 pb-7 sm:pb-8 flex flex-col justify-between gap-8 sm:gap-12">
@@ -187,7 +187,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 2. Clean Editorial Statement */}
       <section
         id="home-statement"
-        className="bg-white dark:bg-[#0B1712] border-b border-[#0B1712]/8 dark:border-white/10 py-12 sm:py-20"
+        className="bg-white dark:bg-[#0B1712] border-b border-[#0B1712]/8 dark:border-white/10 py-14 sm:py-24"
       >
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-3 sm:mb-4">
@@ -195,12 +195,12 @@ export const HomePage: React.FC<HomePageProps> = ({
           </p>
 
           <h2
-            className="font-display font-medium text-[#0B1712] dark:text-white tracking-[-0.025em] leading-[1.24] max-w-5xl"
-            style={{ fontSize: 'clamp(1.45rem, 3.1vw, 2.65rem)' }}
+            className="font-display font-medium text-[#0B1712] dark:text-white tracking-[-0.02em] leading-[1.22] max-w-5xl text-balance"
+            style={{ fontSize: 'clamp(1.5rem, 3.1vw, 2.7rem)' }}
           >
             Built for farmers, tea factories, cooperatives, and agricultural
             organisations{' '}
-            <span className="text-[#54645A] dark:text-[#8DA194]">
+            <span className="italic font-normal text-[#4B5B51] dark:text-[#9CB0A2]">
               delivering field-grounded intelligence across Africa.
             </span>
           </h2>
@@ -208,16 +208,16 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 2b. The ChaiQ Mobile App Spotlight */}
-      <section className="bg-white dark:bg-[#0B1712] border-b border-[#0B1712]/8 dark:border-white/10 py-12 sm:py-20">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-stretch">
+      <section className="bg-white dark:bg-[#0B1712] border-b border-[#0B1712]/8 dark:border-white/10 py-14 sm:py-22">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between gap-6">
             <div>
               <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">
                 {APP_OVERVIEW.kicker}
               </p>
               <h2
-                className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.025em] leading-[1.1]"
-                style={{ fontSize: 'clamp(1.65rem, 3vw, 2.5rem)' }}
+                className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.02em] leading-[1.1] text-balance"
+                style={{ fontSize: 'clamp(1.7rem, 3vw, 2.55rem)' }}
               >
                 {APP_OVERVIEW.title}
               </h2>
@@ -226,7 +226,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
             </div>
 
-            <div className="divide-y divide-[#0B1712]/10 dark:divide-white/10 border-y border-[#0B1712]/10 dark:border-white/10">
+            <div className="divide-y divide-[#0B1712]/8 dark:divide-white/10 border-y border-[#0B1712]/8 dark:border-white/10">
               {APP_OVERVIEW.steps.map((step) => {
                 const isSelected = step.id === activeAppStepId;
                 return (
@@ -234,22 +234,22 @@ export const HomePage: React.FC<HomePageProps> = ({
                     key={step.id}
                     type="button"
                     onClick={() => setActiveAppStepId(step.id)}
-                    className={`w-full text-left py-4 pl-4 pr-2 border-l-2 transition-colors cursor-pointer ${
+                    className={`w-full text-left py-4 px-4 transition-colors duration-150 cursor-pointer ${
                       isSelected
-                        ? 'border-l-[#15803D] dark:border-l-[#84CC16]'
-                        : 'border-l-transparent hover:border-l-[#0B1712]/25 dark:hover:border-l-white/25'
+                        ? 'bg-[#F3F6F0] dark:bg-[#112218]'
+                        : 'hover:bg-[#F8FAF7] dark:hover:bg-[#0E1C14]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span
-                        className={`font-display font-semibold text-sm sm:text-base ${
+                        className={`font-display font-semibold text-base ${
                           isSelected
                             ? 'text-[#0B1712] dark:text-white'
                             : 'text-[#37453D] dark:text-[#CBD5CE]'
                         }`}
                       >
                         <span
-                          className={`font-tabular mr-2 text-xs ${
+                          className={`font-tabular mr-2.5 text-xs ${
                             isSelected
                               ? 'text-[#15803D] dark:text-[#84CC16]'
                               : 'text-[#54645A] dark:text-[#8DA194]'
@@ -259,9 +259,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                         </span>
                         {step.title}
                       </span>
+                      {isSelected && (
+                        <ArrowRight
+                          className="w-4 h-4 text-[#15803D] dark:text-[#84CC16] shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
                     </div>
                     <p
-                      className={`mt-1 text-xs sm:text-sm ${
+                      className={`mt-1 text-xs sm:text-sm leading-relaxed ${
                         isSelected
                           ? 'text-[#3E4C43] dark:text-[#E2EAE4]'
                           : 'text-[#54645A] dark:text-[#8DA194]'
@@ -301,7 +307,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative rounded-2xl overflow-hidden min-h-[280px] sm:min-h-[400px] bg-[#0B1712]">
+          <div className="lg:col-span-6 relative rounded-2xl overflow-hidden min-h-[280px] sm:min-h-[420px] bg-[#0B1712] ring-1 ring-[#0B1712]/10 dark:ring-white/12">
             <AnimatePresence mode="wait">
               <motion.img
                 key={activeAppStep.imageSrc}
@@ -317,9 +323,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             </AnimatePresence>
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#07140D]/85 via-transparent to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-[#050E09]/88 via-[#07140D]/15 to-transparent"
             />
-            <div className="relative z-10 h-full flex flex-col justify-end p-5 sm:p-8 text-white">
+            <div className="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8 text-white">
               <p className="text-xs font-tabular text-[#D9F99D]">
                 Step {activeAppStep.index} · ChaiQ Mobile App
               </p>
@@ -332,7 +338,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 3. Interactive Product Overview */}
-      <section className="bg-[#F9FAF8] dark:bg-[#08110C] border-b border-[#0B1712]/8 dark:border-white/10 py-12 sm:py-20">
+      <section className="bg-[#F6F8F5] dark:bg-[#07100B] border-b border-[#0B1712]/8 dark:border-white/10 py-14 sm:py-22">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
             <div>
@@ -384,8 +390,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             })}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-7 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[380px] bg-[#0B1712]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-stretch">
+            <div className="lg:col-span-7 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[400px] bg-[#0B1712] ring-1 ring-[#0B1712]/10 dark:ring-white/12">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activeProduct.homeImageSrc ?? activeProduct.imageSrc}
@@ -401,13 +407,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               </AnimatePresence>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#07140D]/85 via-transparent to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#050E09]/88 via-[#07140D]/15 to-transparent"
               />
-              <div className="relative z-10 h-full flex flex-col justify-end p-5 sm:p-8 text-white">
+              <div className="relative z-10 h-full flex flex-col justify-end p-6 sm:p-8 text-white">
                 <p className="text-xs font-medium text-[#D9F99D]">
                   {activeProduct.imageCaption}
                 </p>
-                <p className="mt-1 font-display font-bold text-xl sm:text-3xl">
+                <p className="mt-1 font-display font-bold text-2xl sm:text-3xl">
                   {activeProduct.name}
                 </p>
               </div>

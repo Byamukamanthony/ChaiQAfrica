@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import {
   INSTITUTIONAL_USE_CASES,
   PILOT_DELIVERABLES,
@@ -72,8 +72,8 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
             Who ChaiQ Serves
           </h2>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
-            <div className="lg:col-span-5 divide-y divide-[#0B1712]/10 dark:divide-white/10 border-y border-[#0B1712]/10 dark:border-white/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
+            <div className="lg:col-span-5 divide-y divide-[#0B1712]/8 dark:divide-white/10 border-y border-[#0B1712]/8 dark:border-white/10">
               {INSTITUTIONAL_USE_CASES.map((item) => {
                 const isSelected = item.id === selectedAudienceId;
                 return (
@@ -81,30 +81,38 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => setSelectedAudienceId(item.id)}
-                    className={`w-full text-left py-3.5 pl-4 pr-2 border-l-2 transition-colors cursor-pointer flex items-center justify-between gap-4 ${
+                    className={`w-full text-left py-3.5 px-4 transition-colors duration-150 cursor-pointer flex items-center justify-between gap-4 ${
                       isSelected
-                        ? 'border-l-[#15803D] dark:border-l-[#84CC16] text-[#0B1712] dark:text-white'
-                        : 'border-l-transparent text-[#3E4C43] dark:text-[#B4C2B8] hover:text-[#0B1712] dark:hover:text-white hover:border-l-[#0B1712]/25 dark:hover:border-l-white/25'
+                        ? 'bg-[#F3F6F0] dark:bg-[#112218] text-[#0B1712] dark:text-white'
+                        : 'text-[#3E4C43] dark:text-[#B4C2B8] hover:text-[#0B1712] dark:hover:text-white hover:bg-[#F8FAF7] dark:hover:bg-[#0E1C14]'
                     }`}
                   >
                     <span className={`text-sm ${isSelected ? 'font-bold' : 'font-medium'}`}>
                       {item.audience}
                     </span>
-                    <span
-                      className={`text-xs truncate max-w-[130px] ${
-                        isSelected
-                          ? 'text-[#15803D] dark:text-[#86EFAC] font-medium'
-                          : 'text-[#54645A] dark:text-[#8DA194]'
-                      }`}
-                    >
-                      {item.focus}
+                    <span className="inline-flex items-center gap-2 shrink-0">
+                      <span
+                        className={`text-xs truncate max-w-[130px] ${
+                          isSelected
+                            ? 'text-[#15803D] dark:text-[#86EFAC] font-medium'
+                            : 'text-[#54645A] dark:text-[#8DA194]'
+                        }`}
+                      >
+                        {item.focus}
+                      </span>
+                      {isSelected && (
+                        <ArrowRight
+                          className="w-3.5 h-3.5 text-[#15803D] dark:text-[#84CC16]"
+                          aria-hidden="true"
+                        />
+                      )}
                     </span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="lg:col-span-7 border-t-2 border-[#15803D] dark:border-[#84CC16] pt-6 sm:pt-7 space-y-5">
+            <div className="lg:col-span-7 border-t border-[#0B1712]/12 dark:border-white/15 pt-6 sm:pt-7 space-y-5">
               <div>
                 <p className="text-xs font-semibold text-[#15803D] dark:text-[#86EFAC]">
                   {activeUseCase.focus}
@@ -193,7 +201,7 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
       </section>
 
       {/* Deliverables & Data Privacy */}
-      <section className="bg-[#F9FAF8] dark:bg-[#08110C] border-b border-[#0B1712]/8 dark:border-white/10 py-14 sm:py-20">
+      <section className="bg-[#F6F8F5] dark:bg-[#07100B] border-b border-[#0B1712]/8 dark:border-white/10 py-14 sm:py-22">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5">
             <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">Deliverables</p>

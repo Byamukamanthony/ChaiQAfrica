@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import {
   INSTITUTION_TYPE_OPTIONS,
   PILOT_INTEREST_OPTIONS,
@@ -66,6 +66,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
   const [mode, setMode] = useState<InquiryMode>(defaultMode);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [lastSubmittedAt, setLastSubmittedAt] = useState<number>(0);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const [values, setValues] = useState<FormValues>({
     fullName: '',
@@ -135,8 +136,9 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
     return next;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     // Silent reject if honeypot triggered
     if (values.websiteTrap.trim().length > 0) {
@@ -159,10 +161,55 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
     }
 
     setErrors({});
-    setLastSubmittedAt(now);
-    const prefix = mode === 'demo' ? 'CQ-DEMO' : 'CQ-PARTNER';
-    const refCode = `${prefix}-${String(now).slice(-5)}`;
-    setSubmittedRef(refCode);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          mode,
+          fullName: sanitizeText(values.fullName),
+          organization: sanitizeText(values.organization),
+          institutionType: values.institutionType,
+          roleTitle: sanitizeText(values.roleTitle),
+          regionCountry: sanitizeText(values.regionCountry),
+          contactChannel: values.contactChannel,
+          contactValue: sanitizeText(values.contactValue),
+          focusInterest: values.focusInterest,
+          message: values.message.replace(/[<>]/g, '').trim(),
+          consentAccepted: values.consentAccepted,
+          websiteTrap: values.websiteTrap,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        referenceId?: string;
+        error?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setErrors({
+          form:
+            data.error ||
+            'Unable to send your inquiry right now. Please try again in a moment.',
+        });
+        return;
+      }
+
+      setLastSubmittedAt(Date.now());
+      const prefix = mode === 'demo' ? 'CQ-DEMO' : 'CQ-PARTNER';
+      setSubmittedRef(data.referenceId || `${prefix}-${String(now).slice(-5)}`);
+    } catch {
+      setErrors({
+        form: 'Network error while sending your inquiry. Please check your connection and try again.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetForm = () => {
@@ -185,19 +232,19 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
       <div
         role="status"
         aria-live="polite"
-        className="rounded-2xl border border-[#15803D]/25 dark:border-[#84CC16]/30 bg-white dark:bg-[#101E17] p-5 sm:p-10 space-y-5"
+        className="rounded-2xl border border-[#15803D]/25 dark:border-[#84CC16]/30 bg-white dark:bg-[#0D1A13] p-6 sm:p-10 space-y-5 shadow-[0_1px_2px_rgba(11,23,18,0.04)]"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2.5 text-[#15803D] dark:text-[#86EFAC]">
             <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
             <span className="text-sm font-semibold">
-              {mode === 'demo' ? 'Demonstration Request Validated' : 'Partnership Inquiry Validated'}
+              {mode === 'demo' ? 'Demonstration Request Sent' : 'Partnership Inquiry Sent'}
             </span>
           </div>
           <ChaiQLogo size="sm" tone="dark" />
         </div>
 
-        <h3 className="font-sans font-bold text-xl sm:text-2xl text-[#0B1712] dark:text-white tracking-tight">
+        <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#0B1712] dark:text-white tracking-tight">
           Thank you, {sanitizeText(values.fullName)}.
         </h3>
 
@@ -206,13 +253,14 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <span className="font-semibold text-[#0B1712] dark:text-white">
             {sanitizeText(values.organization)}
           </span>{' '}
-          ({values.institutionType}) has only been validated in this browser. It has not been sent to ChaiQ because no submission service is configured yet. Your preferred follow-up channel is{' '}
-          <span className="font-semibold text-[#0B1712] dark:text-white">{values.contactChannel}</span>.
+          ({values.institutionType}) has been received by the ChaiQ team. We will follow up via{' '}
+          <span className="font-semibold text-[#0B1712] dark:text-white">{values.contactChannel}</span>{' '}
+          within 2 business days.
         </p>
 
         <div className="pt-4 border-t border-[#0B1712]/10 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
           <div>
-            <p className="text-xs text-[#54645A] dark:text-[#8DA194]">Local reference (not submitted)</p>
+            <p className="text-xs text-[#54645A] dark:text-[#8DA194]">Reference</p>
             <p className="mt-0.5 font-tabular font-semibold text-[#0B1712] dark:text-white">{submittedRef}</p>
           </div>
           <div>
@@ -239,12 +287,12 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
   }
 
   return (
-    <div className="rounded-2xl border border-[#0B1712]/10 dark:border-white/12 bg-white dark:bg-[#101E17] p-5 sm:p-9">
+    <div className="rounded-2xl border border-[#0B1712]/10 dark:border-white/12 bg-white dark:bg-[#0D1A13] p-6 sm:p-9 shadow-[0_1px_3px_rgba(11,23,18,0.03)]">
       {(heading || !hideModeSwitch) && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#0B1712]/8 dark:border-white/10 mb-6">
           <div>
             {heading && (
-              <h3 className="font-sans font-bold text-xl sm:text-2xl text-[#0B1712] dark:text-white tracking-tight">
+              <h3 className="font-display font-bold text-2xl sm:text-[1.65rem] text-[#0B1712] dark:text-white tracking-tight">
                 {heading}
               </h3>
             )}
@@ -557,12 +605,22 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
         <div className="pt-2">
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white dark:text-[#0B1712] bg-[#15803D] dark:bg-[#84CC16] hover:bg-[#0B1712] dark:hover:bg-[#A3E635] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] dark:focus-visible:ring-[#84CC16] focus-visible:ring-offset-2"
+            disabled={isSubmitting}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold text-white dark:text-[#0B1712] bg-[#15803D] dark:bg-[#84CC16] hover:bg-[#0B1712] dark:hover:bg-[#A3E635] disabled:opacity-65 disabled:cursor-not-allowed rounded-full transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] dark:focus-visible:ring-[#84CC16] focus-visible:ring-offset-2"
           >
-            <span>
-              {mode === 'demo' ? 'Submit Demonstration Request' : 'Send Partnership Inquiry'}
-            </span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            {isSubmitting ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                <span>Sending Inquiry...</span>
+              </>
+            ) : (
+              <>
+                <span>
+                  {mode === 'demo' ? 'Submit Demonstration Request' : 'Send Partnership Inquiry'}
+                </span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </>
+            )}
           </button>
         </div>
       </form>

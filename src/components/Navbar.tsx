@@ -30,7 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#F9FAF8]/95 dark:bg-[#08110C]/92 backdrop-blur-md border-b border-[#0B1712]/8 dark:border-white/10">
+    <header className="sticky top-0 z-40 w-full bg-[#F6F8F5]/92 dark:bg-[#07100B]/92 backdrop-blur-md border-b border-[#0B1712]/8 dark:border-white/10">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
         <a
           href="/"
