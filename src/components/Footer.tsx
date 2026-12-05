@@ -9,7 +9,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => {
   return (
-    <footer className="bg-[#F9FAF8] border-t border-[#0B1712]/8 py-10 sm:py-12">
+    <footer className="bg-[#F9FAF8] dark:bg-[#08110C] border-t border-[#0B1712]/8 dark:border-white/10 py-10 sm:py-12">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
         <div className="space-y-2">
           <a
@@ -23,14 +23,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => 
           >
             <ChaiQLogo size="sm" tone="dark" />
           </a>
-          <p className="text-xs text-[#54645A]">
+          <p className="text-xs text-[#54645A] dark:text-[#8DA194]">
             © {new Date().getFullYear()} ChaiQ · Agricultural Intelligence for Africa · Starting in Uganda
           </p>
         </div>
 
         <nav
           aria-label="Footer Navigation"
-          className="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-[#4B5B51]"
+          className="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-[#4B5B51] dark:text-[#CBD5CE]"
         >
           {NAV_ITEMS.map((item) => (
             <a
@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => 
                 e.preventDefault();
                 onNavigate(item.key);
               }}
-              className="hover:text-[#0B1712] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#0B1712] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               {item.label}
             </a>
@@ -51,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => 
               e.preventDefault();
               onNavigate('sitemap');
             }}
-            className="hover:text-[#0B1712] transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#0B1712] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
           >
             Sitemap
           </a>
@@ -59,14 +59,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => 
             href={CHAIQ_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#0B1712] transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[#0B1712] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
           >
             ChaiQ App
           </a>
           <button
             type="button"
             onClick={onRequestDemo}
-            className="font-semibold text-[#15803D] hover:text-[#0B1712] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-semibold text-[#15803D] dark:text-[#86EFAC] hover:text-[#0B1712] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             Request Demonstration
           </button>

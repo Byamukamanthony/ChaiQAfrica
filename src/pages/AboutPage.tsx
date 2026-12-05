@@ -48,18 +48,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </section>
 
       {/* Mission & Vision */}
-      <section className="bg-white border-b border-[#0B1712]/8 py-12 sm:py-20">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          <div className="rounded-2xl border border-[#0B1712]/10 bg-[#F9FAF8] p-8">
-            <p className="text-xs font-semibold text-[#15803D] mb-2">Mission</p>
-            <p className="font-display font-bold text-xl sm:text-2xl text-[#0B1712] leading-snug">
+      <section className="bg-white dark:bg-[#0B1712] border-b border-[#0B1712]/8 dark:border-white/10 py-12 sm:py-20">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#0B1712]/10 dark:divide-white/12">
+          <div className="pb-6 md:pb-0 md:pr-10">
+            <p className="text-xs font-semibold text-[#15803D] dark:text-[#86EFAC] mb-2">Mission</p>
+            <p className="font-display font-bold text-xl sm:text-2xl text-[#0B1712] dark:text-white leading-snug">
               {ABOUT_CONTENT.mission}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#0B1712] text-white p-8">
-            <p className="text-xs font-semibold text-[#86EFAC] mb-2">Vision</p>
-            <p className="font-display font-bold text-xl sm:text-2xl text-white leading-snug">
+          <div className="pt-6 md:pt-0 md:pl-10">
+            <p className="text-xs font-semibold text-[#15803D] dark:text-[#86EFAC] mb-2">Vision</p>
+            <p className="font-display font-bold text-xl sm:text-2xl text-[#0B1712] dark:text-white leading-snug">
               {ABOUT_CONTENT.vision}
             </p>
           </div>
@@ -67,13 +67,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </section>
 
       {/* Visual Agricultural Focus Cards */}
-      <section className="bg-[#F9FAF8] border-b border-[#0B1712]/8 py-14 sm:py-20">
+      <section className="bg-[#F9FAF8] dark:bg-[#08110C] border-b border-[#0B1712]/8 dark:border-white/10 py-14 sm:py-20">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-          <p className="text-xs font-medium text-[#15803D] mb-2">
+          <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">
             Agricultural Focus
           </p>
           <h2
-            className="font-display font-bold text-[#0B1712] tracking-[-0.025em] mb-8"
+            className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.025em] mb-8"
             style={{ fontSize: 'clamp(1.75rem, 3vw, 2.4rem)' }}
           >
             Rooted in Ugandan tea.
@@ -83,7 +83,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             {ABOUT_CONTENT.focusCards.map((card) => (
               <div
                 key={card.index}
-                className="relative rounded-2xl overflow-hidden min-h-[300px] bg-[#0B1712] text-white flex flex-col justify-end p-7"
+                className="relative rounded-2xl overflow-hidden min-h-[300px] bg-[#0B1712] border border-transparent dark:border-white/10 text-white flex flex-col justify-end p-7"
               >
                 <img
                   src={card.imageSrc}
@@ -113,15 +113,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </section>
 
       {/* Responsible Technology Principles */}
-      <section className="bg-white py-14 sm:py-20">
+      <section className="bg-white dark:bg-[#0B1712] py-14 sm:py-20">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-xs font-medium text-[#15803D] mb-2">
+              <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">
                 Responsible Technology
               </p>
               <h2
-                className="font-display font-bold text-[#0B1712] tracking-[-0.025em]"
+                className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.025em]"
                 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.4rem)' }}
               >
                 Four Operating Principles
@@ -131,32 +131,32 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('partnerships')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] hover:text-[#0B1712] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] dark:text-[#86EFAC] hover:text-[#0B1712] dark:hover:text-white cursor-pointer"
             >
               <span>Data Consent Framework</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {ABOUT_CONTENT.principles.map((item) => (
               <div
                 key={item.index}
-                className="rounded-2xl border border-[#0B1712]/10 bg-[#F9FAF8] p-6"
+                className="border-t border-[#0B1712]/15 dark:border-white/15 pt-5"
               >
-                <p className="text-xs font-tabular font-semibold text-[#54645A]">
+                <p className="text-xs font-tabular font-semibold text-[#15803D] dark:text-[#86EFAC]">
                   {item.index}.
                 </p>
-                <h3 className="mt-2 font-display font-bold text-lg text-[#0B1712]">
+                <h3 className="mt-2 font-display font-bold text-lg text-[#0B1712] dark:text-white">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-[#3E4C43]">{item.detail}</p>
+                <p className="mt-1.5 text-sm text-[#3E4C43] dark:text-[#CBD5CE]">{item.detail}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 pt-8 border-t border-[#0B1712]/8 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm text-[#4B5B51]">
+          <div className="mt-10 pt-8 border-t border-[#0B1712]/8 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-[#4B5B51] dark:text-[#B4C2B8]">
               Collaborate on research or field pilots in Uganda.
             </p>
             <button

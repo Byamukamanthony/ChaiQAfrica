@@ -185,10 +185,10 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
       <div
         role="status"
         aria-live="polite"
-        className="rounded-2xl border border-[#15803D]/25 bg-white p-5 sm:p-10 space-y-5"
+        className="rounded-2xl border border-[#15803D]/25 dark:border-[#84CC16]/30 bg-white dark:bg-[#101E17] p-5 sm:p-10 space-y-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2.5 text-[#15803D]">
+          <div className="inline-flex items-center gap-2.5 text-[#15803D] dark:text-[#86EFAC]">
             <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
             <span className="text-sm font-semibold">
               {mode === 'demo' ? 'Demonstration Request Validated' : 'Partnership Inquiry Validated'}
@@ -197,31 +197,31 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <ChaiQLogo size="sm" tone="dark" />
         </div>
 
-        <h3 className="font-sans font-bold text-xl sm:text-2xl text-[#0B1712] tracking-tight">
+        <h3 className="font-sans font-bold text-xl sm:text-2xl text-[#0B1712] dark:text-white tracking-tight">
           Thank you, {sanitizeText(values.fullName)}.
         </h3>
 
-        <p className="text-sm sm:text-base text-[#3E4C43] leading-relaxed max-w-xl">
+        <p className="text-sm sm:text-base text-[#3E4C43] dark:text-[#CBD5CE] leading-relaxed max-w-xl">
           Your {mode === 'demo' ? 'demonstration request' : 'institutional inquiry'} for{' '}
-          <span className="font-semibold text-[#0B1712]">
+          <span className="font-semibold text-[#0B1712] dark:text-white">
             {sanitizeText(values.organization)}
           </span>{' '}
           ({values.institutionType}) has only been validated in this browser. It has not been sent to ChaiQ because no submission service is configured yet. Your preferred follow-up channel is{' '}
-          <span className="font-semibold text-[#0B1712]">{values.contactChannel}</span>.
+          <span className="font-semibold text-[#0B1712] dark:text-white">{values.contactChannel}</span>.
         </p>
 
-        <div className="pt-4 border-t border-[#0B1712]/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+        <div className="pt-4 border-t border-[#0B1712]/10 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
           <div>
-            <p className="text-xs text-[#54645A]">Local reference (not submitted)</p>
-            <p className="mt-0.5 font-tabular font-semibold text-[#0B1712]">{submittedRef}</p>
+            <p className="text-xs text-[#54645A] dark:text-[#8DA194]">Local reference (not submitted)</p>
+            <p className="mt-0.5 font-tabular font-semibold text-[#0B1712] dark:text-white">{submittedRef}</p>
           </div>
           <div>
-            <p className="text-xs text-[#54645A]">Focus Area</p>
-            <p className="mt-0.5 font-medium text-[#0B1712]">{values.focusInterest}</p>
+            <p className="text-xs text-[#54645A] dark:text-[#8DA194]">Focus Area</p>
+            <p className="mt-0.5 font-medium text-[#0B1712] dark:text-white">{values.focusInterest}</p>
           </div>
           <div>
-            <p className="text-xs text-[#54645A]">Region</p>
-            <p className="mt-0.5 font-medium text-[#0B1712]">{sanitizeText(values.regionCountry)}</p>
+            <p className="text-xs text-[#54645A] dark:text-[#8DA194]">Region</p>
+            <p className="mt-0.5 font-medium text-[#0B1712] dark:text-white">{sanitizeText(values.regionCountry)}</p>
           </div>
         </div>
 
@@ -229,7 +229,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <button
             type="button"
             onClick={resetForm}
-            className="text-sm font-semibold text-[#15803D] hover:text-[#0B1712] transition-colors cursor-pointer"
+            className="text-sm font-semibold text-[#15803D] dark:text-[#86EFAC] hover:text-[#0B1712] dark:hover:text-white transition-colors cursor-pointer"
           >
             Submit another inquiry
           </button>
@@ -239,17 +239,17 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
   }
 
   return (
-    <div className="rounded-2xl border border-[#0B1712]/10 bg-white p-5 sm:p-9">
+    <div className="rounded-2xl border border-[#0B1712]/10 dark:border-white/12 bg-white dark:bg-[#101E17] p-5 sm:p-9">
       {(heading || !hideModeSwitch) && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#0B1712]/8 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#0B1712]/8 dark:border-white/10 mb-6">
           <div>
             {heading && (
-              <h3 className="font-sans font-bold text-xl sm:text-2xl text-[#0B1712] tracking-tight">
+              <h3 className="font-sans font-bold text-xl sm:text-2xl text-[#0B1712] dark:text-white tracking-tight">
                 {heading}
               </h3>
             )}
             {subheading && (
-              <p className="mt-1 text-sm text-[#4B5B51]">{subheading}</p>
+              <p className="mt-1 text-sm text-[#4B5B51] dark:text-[#B4C2B8]">{subheading}</p>
             )}
           </div>
 
@@ -257,7 +257,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
             <div
               role="tablist"
               aria-label="Inquiry Type"
-              className="inline-flex p-1 rounded-lg bg-[#F1F4F0] shrink-0 self-start"
+              className="inline-flex p-1 rounded-lg bg-[#F1F4F0] dark:bg-[#08110C] shrink-0 self-start"
             >
               <button
                 type="button"
@@ -266,8 +266,8 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                 onClick={() => setMode('partnership')}
                 className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   mode === 'partnership'
-                    ? 'bg-white text-[#0B1712]'
-                    : 'text-[#4B5B51] hover:text-[#0B1712]'
+                    ? 'bg-white dark:bg-[#162A20] text-[#0B1712] dark:text-white'
+                    : 'text-[#4B5B51] dark:text-[#8DA194] hover:text-[#0B1712] dark:hover:text-white'
                 }`}
               >
                 Partnership Inquiry
@@ -279,8 +279,8 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                 onClick={() => setMode('demo')}
                 className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   mode === 'demo'
-                    ? 'bg-white text-[#0B1712]'
-                    : 'text-[#4B5B51] hover:text-[#0B1712]'
+                    ? 'bg-white dark:bg-[#162A20] text-[#0B1712] dark:text-white'
+                    : 'text-[#4B5B51] dark:text-[#8DA194] hover:text-[#0B1712] dark:hover:text-white'
                 }`}
               >
                 Demo Request
@@ -307,7 +307,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
         {errors.form && (
           <div
             role="alert"
-            className="flex items-center gap-2 rounded-lg bg-[#DC2626]/8 border border-[#DC2626]/20 px-4 py-3 text-sm text-[#991B1B]"
+            className="flex items-center gap-2 rounded-lg bg-[#DC2626]/8 dark:bg-[#EF4444]/15 border border-[#DC2626]/20 dark:border-[#EF4444]/30 px-4 py-3 text-sm text-[#991B1B] dark:text-[#FCA5A5]"
           >
             <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{errors.form}</span>
@@ -318,7 +318,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <div>
             <label
               htmlFor="cq-fullname"
-              className="block text-xs font-semibold text-[#1F2D24] mb-1.5"
+              className="block text-xs font-semibold text-[#1F2D24] dark:text-[#E2EAE4] mb-1.5"
             >
               Full Name *
             </label>
@@ -330,17 +330,17 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
               value={values.fullName}
               onChange={(e) => setValues({ ...values, fullName: e.target.value })}
               placeholder="Your name"
-              className="w-full rounded-lg border border-[#0B1712]/16 bg-[#F9FAF8] px-3.5 py-2.5 text-sm text-[#0B1712] placeholder:text-[#78857D] focus:border-[#15803D] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#0B1712]/16 dark:border-white/15 bg-[#F9FAF8] dark:bg-[#08110C] px-3.5 py-2.5 text-sm text-[#0B1712] dark:text-white placeholder:text-[#78857D] dark:placeholder:text-[#6E8075] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:bg-white dark:focus:bg-[#0D1912] focus:outline-none"
             />
             {errors.fullName && (
-              <p className="mt-1 text-xs text-[#B91C1C]">{errors.fullName}</p>
+              <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.fullName}</p>
             )}
           </div>
 
           <div>
             <label
               htmlFor="cq-org"
-              className="block text-xs font-semibold text-[#1F2D24] mb-1.5"
+              className="block text-xs font-semibold text-[#1F2D24] dark:text-[#E2EAE4] mb-1.5"
             >
               Organisation / Cooperative *
             </label>
@@ -352,10 +352,10 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
               value={values.organization}
               onChange={(e) => setValues({ ...values, organization: e.target.value })}
               placeholder="Factory, co-op, NGO, agency, or university"
-              className="w-full rounded-lg border border-[#0B1712]/16 bg-[#F9FAF8] px-3.5 py-2.5 text-sm text-[#0B1712] placeholder:text-[#78857D] focus:border-[#15803D] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#0B1712]/16 dark:border-white/15 bg-[#F9FAF8] dark:bg-[#08110C] px-3.5 py-2.5 text-sm text-[#0B1712] dark:text-white placeholder:text-[#78857D] dark:placeholder:text-[#6E8075] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:bg-white dark:focus:bg-[#0D1912] focus:outline-none"
             />
             {errors.organization && (
-              <p className="mt-1 text-xs text-[#B91C1C]">{errors.organization}</p>
+              <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.organization}</p>
             )}
           </div>
         </div>
@@ -364,7 +364,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <div>
             <label
               htmlFor="cq-inst-type"
-              className="block text-xs font-semibold text-[#1F2D24] mb-1.5"
+              className="block text-xs font-semibold text-[#1F2D24] dark:text-[#E2EAE4] mb-1.5"
             >
               Organisation Type *
             </label>
@@ -374,7 +374,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
               onChange={(e) =>
                 setValues({ ...values, institutionType: e.target.value })
               }
-              className="w-full rounded-lg border border-[#0B1712]/16 bg-[#F9FAF8] px-3 py-2.5 text-sm text-[#0B1712] focus:border-[#15803D] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#0B1712]/16 dark:border-white/15 bg-[#F9FAF8] dark:bg-[#08110C] px-3 py-2.5 text-sm text-[#0B1712] dark:text-white focus:border-[#15803D] dark:focus:border-[#84CC16] focus:bg-white dark:focus:bg-[#0D1912] focus:outline-none"
             >
               {INSTITUTION_TYPE_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -387,7 +387,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <div>
             <label
               htmlFor="cq-role"
-              className="block text-xs font-semibold text-[#1F2D24] mb-1.5"
+              className="block text-xs font-semibold text-[#1F2D24] dark:text-[#E2EAE4] mb-1.5"
             >
               Role / Title
             </label>
@@ -398,17 +398,17 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
               value={values.roleTitle}
               onChange={(e) => setValues({ ...values, roleTitle: e.target.value })}
               placeholder="e.g. Field Manager, Director"
-              className="w-full rounded-lg border border-[#0B1712]/16 bg-[#F9FAF8] px-3.5 py-2.5 text-sm text-[#0B1712] placeholder:text-[#78857D] focus:border-[#15803D] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#0B1712]/16 dark:border-white/15 bg-[#F9FAF8] dark:bg-[#08110C] px-3.5 py-2.5 text-sm text-[#0B1712] dark:text-white placeholder:text-[#78857D] dark:placeholder:text-[#6E8075] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:bg-white dark:focus:bg-[#0D1912] focus:outline-none"
             />
             {errors.roleTitle && (
-              <p className="mt-1 text-xs text-[#B91C1C]">{errors.roleTitle}</p>
+              <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.roleTitle}</p>
             )}
           </div>
 
           <div>
             <label
               htmlFor="cq-region"
-              className="block text-xs font-semibold text-[#1F2D24] mb-1.5"
+              className="block text-xs font-semibold text-[#1F2D24] dark:text-[#E2EAE4] mb-1.5"
             >
               District / Country *
             </label>
@@ -422,10 +422,10 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                 setValues({ ...values, regionCountry: e.target.value })
               }
               placeholder="e.g. Kabarole, Uganda"
-              className="w-full rounded-lg border border-[#0B1712]/16 bg-[#F9FAF8] px-3.5 py-2.5 text-sm text-[#0B1712] placeholder:text-[#78857D] focus:border-[#15803D] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#0B1712]/16 dark:border-white/15 bg-[#F9FAF8] dark:bg-[#08110C] px-3.5 py-2.5 text-sm text-[#0B1712] dark:text-white placeholder:text-[#78857D] dark:placeholder:text-[#6E8075] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:bg-white dark:focus:bg-[#0D1912] focus:outline-none"
             />
             {errors.regionCountry && (
-              <p className="mt-1 text-xs text-[#B91C1C]">{errors.regionCountry}</p>
+              <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.regionCountry}</p>
             )}
           </div>
         </div>
@@ -434,7 +434,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <div>
             <label
               htmlFor="cq-contact-channel"
-              className="block text-xs font-semibold text-[#1F2D24] mb-1.5"
+              className="block text-xs font-semibold text-[#1F2D24] dark:text-[#E2EAE4] mb-1.5"
             >
               Preferred Reply Channel *
             </label>
@@ -446,8 +446,8 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                   onClick={() => setValues({ ...values, contactChannel: channel })}
                   className={`py-2.5 px-3 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
                     values.contactChannel === channel
-                      ? 'bg-[#0B1712] text-white border-[#0B1712]'
-                      : 'bg-[#F9FAF8] text-[#37453D] border-[#0B1712]/15 hover:border-[#0B1712]/35'
+                      ? 'bg-[#0B1712] dark:bg-[#84CC16] text-white dark:text-[#0B1712] border-[#0B1712] dark:border-[#84CC16]'
+                      : 'bg-[#F9FAF8] dark:bg-[#08110C] text-[#37453D] dark:text-[#CBD5CE] border-[#0B1712]/15 dark:border-white/15 hover:border-[#0B1712]/35 dark:hover:border-white/30'
                   }`}
                 >
                   {channel}
@@ -459,7 +459,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <div>
             <label
               htmlFor="cq-contact-value"
-              className="block text-xs font-semibold text-[#1F2D24] mb-1.5"
+              className="block text-xs font-semibold text-[#1F2D24] dark:text-[#E2EAE4] mb-1.5"
             >
               {values.contactChannel === 'Phone / WhatsApp'
                 ? 'Phone / WhatsApp Number *'
@@ -477,10 +477,10 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                   ? '+256 7XX XXX XXX'
                   : 'name@organisation.org or +256...'
               }
-              className="w-full rounded-lg border border-[#0B1712]/16 bg-[#F9FAF8] px-3.5 py-2.5 text-sm text-[#0B1712] placeholder:text-[#78857D] focus:border-[#15803D] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-[#0B1712]/16 dark:border-white/15 bg-[#F9FAF8] dark:bg-[#08110C] px-3.5 py-2.5 text-sm text-[#0B1712] dark:text-white placeholder:text-[#78857D] dark:placeholder:text-[#6E8075] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:bg-white dark:focus:bg-[#0D1912] focus:outline-none"
             />
             {errors.contactValue && (
-              <p className="mt-1 text-xs text-[#B91C1C]">{errors.contactValue}</p>
+              <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.contactValue}</p>
             )}
           </div>
         </div>
@@ -488,7 +488,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
         <div>
           <label
             htmlFor="cq-focus"
-            className="block text-xs font-semibold text-[#1F2D24] mb-1.5"
+            className="block text-xs font-semibold text-[#1F2D24] dark:text-[#E2EAE4] mb-1.5"
           >
             Focus Area *
           </label>
@@ -496,7 +496,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
             id="cq-focus"
             value={values.focusInterest}
             onChange={(e) => setValues({ ...values, focusInterest: e.target.value })}
-            className="w-full rounded-lg border border-[#0B1712]/16 bg-[#F9FAF8] px-3.5 py-2.5 text-sm text-[#0B1712] focus:border-[#15803D] focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-[#0B1712]/16 dark:border-white/15 bg-[#F9FAF8] dark:bg-[#08110C] px-3.5 py-2.5 text-sm text-[#0B1712] dark:text-white focus:border-[#15803D] dark:focus:border-[#84CC16] focus:bg-white dark:focus:bg-[#0D1912] focus:outline-none"
           >
             {PILOT_INTEREST_OPTIONS.map((option) => (
               <option key={option} value={option}>
@@ -510,11 +510,11 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <div className="flex items-center justify-between mb-1.5">
             <label
               htmlFor="cq-message"
-              className="block text-xs font-semibold text-[#1F2D24]"
+              className="block text-xs font-semibold text-[#1F2D24] dark:text-[#E2EAE4]"
             >
               Operational Context &amp; Goals *
             </label>
-            <span className="text-xs font-tabular text-[#54645A]">
+            <span className="text-xs font-tabular text-[#54645A] dark:text-[#8DA194]">
               {values.message.length}/1200
             </span>
           </div>
@@ -526,10 +526,10 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
             value={values.message}
             onChange={(e) => setValues({ ...values, message: e.target.value })}
             placeholder="Share your catchment region, grower or extension team context, and what you would like to evaluate in a demonstration or 60-day pilot."
-            className="w-full rounded-lg border border-[#0B1712]/16 bg-[#F9FAF8] px-3.5 py-2.5 text-sm text-[#0B1712] placeholder:text-[#78857D] focus:border-[#15803D] focus:bg-white focus:outline-none resize-y"
+            className="w-full rounded-lg border border-[#0B1712]/16 dark:border-white/15 bg-[#F9FAF8] dark:bg-[#08110C] px-3.5 py-2.5 text-sm text-[#0B1712] dark:text-white placeholder:text-[#78857D] dark:placeholder:text-[#6E8075] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:bg-white dark:focus:bg-[#0D1912] focus:outline-none resize-y"
           />
           {errors.message && (
-            <p className="mt-1 text-xs text-[#B91C1C]">{errors.message}</p>
+            <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.message}</p>
           )}
         </div>
 
@@ -541,23 +541,23 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
               onChange={(e) =>
                 setValues({ ...values, consentAccepted: e.target.checked })
               }
-              className="mt-0.5 h-4 w-4 rounded border-[#0B1712]/30 text-[#15803D] focus:ring-[#15803D]"
+              className="mt-0.5 h-4 w-4 rounded border-[#0B1712]/30 dark:border-white/30 text-[#15803D] focus:ring-[#15803D] dark:focus:ring-[#84CC16]"
             />
-            <span className="text-xs text-[#4B5B51] leading-relaxed">
+            <span className="text-xs text-[#4B5B51] dark:text-[#B4C2B8] leading-relaxed">
               I consent to ChaiQ using these details solely to coordinate this{' '}
               {mode === 'demo' ? 'demonstration' : 'partnership inquiry'} in accordance with
               consent-based data privacy principles.
             </span>
           </label>
           {errors.consentAccepted && (
-            <p className="mt-1.5 text-xs text-[#B91C1C]">{errors.consentAccepted}</p>
+            <p className="mt-1.5 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.consentAccepted}</p>
           )}
         </div>
 
         <div className="pt-2">
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#15803D] hover:bg-[#0B1712] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white dark:text-[#0B1712] bg-[#15803D] dark:bg-[#84CC16] hover:bg-[#0B1712] dark:hover:bg-[#A3E635] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] dark:focus-visible:ring-[#84CC16] focus-visible:ring-offset-2"
           >
             <span>
               {mode === 'demo' ? 'Submit Demonstration Request' : 'Send Partnership Inquiry'}

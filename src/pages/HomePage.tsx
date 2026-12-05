@@ -187,20 +187,20 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 2. Clean Editorial Statement */}
       <section
         id="home-statement"
-        className="bg-white border-b border-[#0B1712]/8 py-12 sm:py-20"
+        className="bg-white dark:bg-[#0B1712] border-b border-[#0B1712]/8 dark:border-white/10 py-12 sm:py-20"
       >
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium text-[#15803D] mb-3 sm:mb-4">
+          <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-3 sm:mb-4">
             Uganda Tea Infrastructure
           </p>
 
           <h2
-            className="font-display font-medium text-[#0B1712] tracking-[-0.025em] leading-[1.24] max-w-5xl"
+            className="font-display font-medium text-[#0B1712] dark:text-white tracking-[-0.025em] leading-[1.24] max-w-5xl"
             style={{ fontSize: 'clamp(1.45rem, 3.1vw, 2.65rem)' }}
           >
             Built for farmers, tea factories, cooperatives, and agricultural
             organisations{' '}
-            <span className="text-[#54645A]">
+            <span className="text-[#54645A] dark:text-[#8DA194]">
               delivering field-grounded intelligence across Africa.
             </span>
           </h2>
@@ -208,25 +208,25 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 2b. The ChaiQ Mobile App Spotlight */}
-      <section className="bg-white border-b border-[#0B1712]/8 py-12 sm:py-20">
+      <section className="bg-white dark:bg-[#0B1712] border-b border-[#0B1712]/8 dark:border-white/10 py-12 sm:py-20">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between gap-6">
             <div>
-              <p className="text-xs font-medium text-[#15803D] mb-2">
+              <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">
                 {APP_OVERVIEW.kicker}
               </p>
               <h2
-                className="font-display font-bold text-[#0B1712] tracking-[-0.025em] leading-[1.1]"
+                className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.025em] leading-[1.1]"
                 style={{ fontSize: 'clamp(1.65rem, 3vw, 2.5rem)' }}
               >
                 {APP_OVERVIEW.title}
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#3E4C43] leading-relaxed max-w-lg">
+              <p className="mt-3 text-sm sm:text-base text-[#3E4C43] dark:text-[#CBD5CE] leading-relaxed max-w-lg">
                 {APP_OVERVIEW.summary}
               </p>
             </div>
 
-            <div className="space-y-2">
+            <div className="divide-y divide-[#0B1712]/10 dark:divide-white/10 border-y border-[#0B1712]/10 dark:border-white/10">
               {APP_OVERVIEW.steps.map((step) => {
                 const isSelected = step.id === activeAppStepId;
                 return (
@@ -234,17 +234,25 @@ export const HomePage: React.FC<HomePageProps> = ({
                     key={step.id}
                     type="button"
                     onClick={() => setActiveAppStepId(step.id)}
-                    className={`w-full text-left p-4 rounded-xl border transition-colors cursor-pointer ${
+                    className={`w-full text-left py-4 pl-4 pr-2 border-l-2 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#0B1712] border-[#0B1712] text-white'
-                        : 'bg-[#F9FAF8] border-[#0B1712]/8 text-[#111915] hover:bg-[#F1F4F0]'
+                        ? 'border-l-[#15803D] dark:border-l-[#84CC16]'
+                        : 'border-l-transparent hover:border-l-[#0B1712]/25 dark:hover:border-l-white/25'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-display font-semibold text-sm sm:text-base">
+                      <span
+                        className={`font-display font-semibold text-sm sm:text-base ${
+                          isSelected
+                            ? 'text-[#0B1712] dark:text-white'
+                            : 'text-[#37453D] dark:text-[#CBD5CE]'
+                        }`}
+                      >
                         <span
                           className={`font-tabular mr-2 text-xs ${
-                            isSelected ? 'text-[#D9F99D]' : 'text-[#15803D]'
+                            isSelected
+                              ? 'text-[#15803D] dark:text-[#84CC16]'
+                              : 'text-[#54645A] dark:text-[#8DA194]'
                           }`}
                         >
                           {step.index}.
@@ -254,7 +262,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </div>
                     <p
                       className={`mt-1 text-xs sm:text-sm ${
-                        isSelected ? 'text-white/80' : 'text-[#4B5B51]'
+                        isSelected
+                          ? 'text-[#3E4C43] dark:text-[#E2EAE4]'
+                          : 'text-[#54645A] dark:text-[#8DA194]'
                       }`}
                     >
                       {step.caption}
@@ -265,7 +275,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-              <span className="text-xs text-[#54645A]">
+              <span className="text-xs text-[#54645A] dark:text-[#8DA194]">
                 {APP_OVERVIEW.platformNote}
               </span>
               <div className="flex flex-wrap items-center gap-3">
@@ -283,7 +293,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() =>
                     onRequestDemo('ChaiQ Scan Live Beta Demonstration')
                   }
-                  className="text-xs font-semibold text-[#37453D] hover:text-[#0B1712] py-2 cursor-pointer whitespace-nowrap"
+                  className="text-xs font-semibold text-[#37453D] dark:text-[#CBD5CE] hover:text-[#0B1712] dark:hover:text-white py-2 cursor-pointer whitespace-nowrap"
                 >
                   Request Demo →
                 </button>
@@ -322,26 +332,26 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 3. Interactive Product Overview */}
-      <section className="bg-[#F9FAF8] border-b border-[#0B1712]/8 py-12 sm:py-20">
+      <section className="bg-[#F9FAF8] dark:bg-[#08110C] border-b border-[#0B1712]/8 dark:border-white/10 py-12 sm:py-20">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
             <div>
-              <p className="text-xs font-medium text-[#15803D] mb-2">
+              <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">
                 Products &amp; Roadmap
               </p>
               <h2
-                className="font-display font-bold text-[#0B1712] tracking-[-0.025em] leading-[1.08]"
+                className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.025em] leading-[1.08]"
                 style={{ fontSize: 'clamp(1.65rem, 3.2vw, 2.75rem)' }}
               >
                 Four Connected Modules
                 <br />
-                <span className="italic font-medium text-[#15803D]">
+                <span className="italic font-medium text-[#15803D] dark:text-[#D9F99D]">
                   One Clear Readiness Standard
                 </span>
               </h2>
             </div>
 
-            <p className="text-sm text-[#4B5B51] max-w-xs">
+            <p className="text-sm text-[#4B5B51] dark:text-[#B4C2B8] max-w-xs">
               ChaiQ Scan is active in live beta; Farm, Field, and Intelligence are
               in development.
             </p>
@@ -363,8 +373,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => setActiveProductId(product.id)}
                   className={`px-3.5 sm:px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#0B1712] text-white'
-                      : 'bg-white border border-[#0B1712]/12 text-[#37453D] hover:text-[#0B1712]'
+                      ? 'bg-[#0B1712] dark:bg-[#84CC16] text-white dark:text-[#0B1712]'
+                      : 'bg-white dark:bg-[#101E17] border border-[#0B1712]/12 dark:border-white/12 text-[#37453D] dark:text-[#CBD5CE] hover:text-[#0B1712] dark:hover:text-white'
                   }`}
                 >
                   <span className="font-tabular">{product.index}.</span>{' '}
@@ -374,7 +384,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             })}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-7 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[380px] bg-[#0B1712]">
               <AnimatePresence mode="wait">
                 <motion.img
@@ -403,36 +413,38 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl border border-[#0B1712]/10 bg-white p-5 sm:p-8 flex flex-col justify-between">
+            <div className="lg:col-span-5 py-2 sm:py-4 flex flex-col justify-between">
               <div className="space-y-4 sm:space-y-5">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span
                     className={`font-semibold ${
-                      activeProduct.isLive ? 'text-[#15803D]' : 'text-[#54645A]'
+                      activeProduct.isLive
+                        ? 'text-[#15803D] dark:text-[#86EFAC]'
+                        : 'text-[#54645A] dark:text-[#8DA194]'
                     }`}
                   >
                     {activeProduct.status}
                   </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="text-[#54645A]">{activeProduct.audience}</span>
+                  <span aria-hidden="true" className="dark:text-white/40">·</span>
+                  <span className="text-[#54645A] dark:text-[#8DA194]">{activeProduct.audience}</span>
                 </div>
 
-                <h3 className="font-display font-bold text-xl sm:text-2xl text-[#0B1712]">
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-[#0B1712] dark:text-white">
                   {activeProduct.tagline}
                 </h3>
 
-                <p className="text-sm text-[#3E4C43] leading-relaxed">
+                <p className="text-sm text-[#3E4C43] dark:text-[#CBD5CE] leading-relaxed">
                   {activeProduct.summary}
                 </p>
 
-                <ul className="pt-4 border-t border-[#0B1712]/8 space-y-2.5">
+                <ul className="pt-4 border-t border-[#0B1712]/10 dark:border-white/12 space-y-2.5">
                   {activeProduct.capabilities.map((cap) => (
                     <li
                       key={cap}
-                      className="flex items-start gap-2.5 text-sm text-[#1F2D24]"
+                      className="flex items-start gap-2.5 text-sm text-[#1F2D24] dark:text-[#E2EAE4]"
                     >
                       <Check
-                        className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5"
+                        className="w-4 h-4 text-[#15803D] dark:text-[#86EFAC] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <span>{cap}</span>
@@ -441,11 +453,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </ul>
               </div>
 
-              <div className="mt-7 pt-5 border-t border-[#0B1712]/8 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-7 pt-5 border-t border-[#0B1712]/10 dark:border-white/12 flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="button"
                   onClick={() => onNavigate('products')}
-                  className="text-xs font-semibold text-[#54645A] hover:text-[#0B1712] py-1 cursor-pointer"
+                  className="text-xs font-semibold text-[#54645A] dark:text-[#8DA194] hover:text-[#0B1712] dark:hover:text-white py-1 cursor-pointer"
                 >
                   All Products →
                 </button>
@@ -455,7 +467,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       href={CHAIQ_APP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#15803D] hover:text-[#0B1712] py-1 whitespace-nowrap"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#15803D] dark:text-[#D9F99D] hover:text-[#0B1712] dark:hover:text-white py-1 whitespace-nowrap"
                     >
                       <span>Open App</span>
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -470,7 +482,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                           : 'ChaiQ Farm / Field Co-Design Discussion'
                       )
                     }
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] hover:text-[#0B1712] py-1 cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] dark:text-[#86EFAC] hover:text-[#0B1712] dark:hover:text-white py-1 cursor-pointer whitespace-nowrap"
                   >
                     <span>Request Demo</span>
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -483,34 +495,34 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 4. Simplistic Farmer & Institutional Value Split */}
-      <section className="bg-white border-b border-[#0B1712]/8 py-12 sm:py-20">
+      <section className="bg-white dark:bg-[#0B1712] border-b border-[#0B1712]/8 dark:border-white/10 py-12 sm:py-20">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-xl mb-8 sm:mb-10">
-            <p className="text-xs font-medium text-[#15803D] mb-2">Shared Value</p>
+          <div className="max-w-xl mb-8 sm:mb-12">
+            <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">Shared Value</p>
             <h2
-              className="font-display font-bold text-[#0B1712] tracking-[-0.025em] leading-[1.1]"
+              className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.025em] leading-[1.1]"
               style={{ fontSize: 'clamp(1.65rem, 3vw, 2.4rem)' }}
             >
               Built for Farmers &amp; Organisations
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            <div className="rounded-2xl border border-[#0B1712]/10 bg-[#F9FAF8] p-5 sm:p-8">
-              <p className="text-xs font-semibold text-[#15803D] mb-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#0B1712]/10 dark:divide-white/12 border-t border-[#0B1712]/10 dark:border-white/12">
+            <div className="py-6 md:pt-8 md:pb-2 md:pr-10">
+              <p className="text-xs font-semibold text-[#15803D] dark:text-[#86EFAC] mb-2">
                 For Farmers
               </p>
-              <h3 className="font-display font-bold text-lg sm:text-xl text-[#0B1712] mb-4 sm:mb-5">
+              <h3 className="font-display font-bold text-lg sm:text-xl text-[#0B1712] dark:text-white mb-4 sm:mb-5">
                 Better field information
               </h3>
               <ul className="space-y-3">
                 {FARMER_BENEFITS.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-2.5 text-sm text-[#1F2D24]"
+                    className="flex items-start gap-2.5 text-sm text-[#1F2D24] dark:text-[#E2EAE4]"
                   >
                     <Check
-                      className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5"
+                      className="w-4 h-4 text-[#15803D] dark:text-[#86EFAC] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span>{point}</span>
@@ -519,21 +531,21 @@ export const HomePage: React.FC<HomePageProps> = ({
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-[#0B1712]/10 bg-[#F9FAF8] p-5 sm:p-8">
-              <p className="text-xs font-semibold text-[#15803D] mb-2">
+            <div className="py-6 md:pt-8 md:pb-2 md:pl-10">
+              <p className="text-xs font-semibold text-[#15803D] dark:text-[#86EFAC] mb-2">
                 For Agricultural Organisations
               </p>
-              <h3 className="font-display font-bold text-lg sm:text-xl text-[#0B1712] mb-4 sm:mb-5">
+              <h3 className="font-display font-bold text-lg sm:text-xl text-[#0B1712] dark:text-white mb-4 sm:mb-5">
                 Better institutional decisions
               </h3>
               <ul className="space-y-3">
                 {INSTITUTIONAL_BENEFITS.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-2.5 text-sm text-[#1F2D24]"
+                    className="flex items-start gap-2.5 text-sm text-[#1F2D24] dark:text-[#E2EAE4]"
                   >
                     <Check
-                      className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5"
+                      className="w-4 h-4 text-[#15803D] dark:text-[#86EFAC] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span>{point}</span>
@@ -555,7 +567,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           mask="edges"
         />
 
-        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
+        <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <p className="text-xs font-medium text-[#86EFAC] mb-2">
@@ -575,11 +587,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {TECHNOLOGY_PILLARS.map((pillar) => (
               <div
                 key={pillar.index}
-                className="rounded-2xl border border-white/12 bg-[#0B1712]/72 backdrop-blur-sm p-5 sm:p-6"
+                className="border-t border-white/20 pt-5"
               >
                 <p className="text-xs font-tabular font-semibold text-[#86EFAC]">
                   {pillar.index}.
@@ -594,7 +606,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             ))}
           </div>
 
-          <div className="rounded-2xl border border-white/15 bg-white/6 backdrop-blur-sm p-5 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+          <div className="pt-8 border-t border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
             <div>
               <p className="text-xs font-medium text-[#D9F99D]">
                 Proposed 60-Day Tea Farmer Pilot · Uganda

@@ -60,20 +60,20 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
       </section>
 
       {/* 7 Institutional Use Cases Explorer */}
-      <section className="bg-white border-b border-[#0B1712]/8 py-12 sm:py-20">
+      <section className="bg-white dark:bg-[#0B1712] border-b border-[#0B1712]/8 dark:border-white/10 py-12 sm:py-20">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-medium text-[#15803D] mb-2">
+          <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">
             Institutional Use Cases
           </p>
           <h2
-            className="font-display font-bold text-[#0B1712] tracking-[-0.025em] mb-8"
+            className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.025em] mb-8"
             style={{ fontSize: 'clamp(1.75rem, 3vw, 2.4rem)' }}
           >
             Who ChaiQ Serves
           </h2>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-5 flex flex-col gap-1.5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+            <div className="lg:col-span-5 divide-y divide-[#0B1712]/10 dark:divide-white/10 border-y border-[#0B1712]/10 dark:border-white/10">
               {INSTITUTIONAL_USE_CASES.map((item) => {
                 const isSelected = item.id === selectedAudienceId;
                 return (
@@ -81,16 +81,20 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => setSelectedAudienceId(item.id)}
-                    className={`text-left px-4 py-3 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-4 ${
+                    className={`w-full text-left py-3.5 pl-4 pr-2 border-l-2 transition-colors cursor-pointer flex items-center justify-between gap-4 ${
                       isSelected
-                        ? 'bg-[#0B1712] border-[#0B1712] text-white'
-                        : 'bg-[#F9FAF8] border-[#0B1712]/8 text-[#1F2D24] hover:bg-[#F1F4F0]'
+                        ? 'border-l-[#15803D] dark:border-l-[#84CC16] text-[#0B1712] dark:text-white'
+                        : 'border-l-transparent text-[#3E4C43] dark:text-[#B4C2B8] hover:text-[#0B1712] dark:hover:text-white hover:border-l-[#0B1712]/25 dark:hover:border-l-white/25'
                     }`}
                   >
-                    <span className="text-sm font-semibold">{item.audience}</span>
+                    <span className={`text-sm ${isSelected ? 'font-bold' : 'font-medium'}`}>
+                      {item.audience}
+                    </span>
                     <span
                       className={`text-xs truncate max-w-[130px] ${
-                        isSelected ? 'text-[#D9F99D]' : 'text-[#54645A]'
+                        isSelected
+                          ? 'text-[#15803D] dark:text-[#86EFAC] font-medium'
+                          : 'text-[#54645A] dark:text-[#8DA194]'
                       }`}
                     >
                       {item.focus}
@@ -100,30 +104,30 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
               })}
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-[#0B1712]/10 bg-[#F9FAF8] p-7 sm:p-9 space-y-5">
+            <div className="lg:col-span-7 border-t-2 border-[#15803D] dark:border-[#84CC16] pt-6 sm:pt-7 space-y-5">
               <div>
-                <p className="text-xs font-semibold text-[#15803D]">
+                <p className="text-xs font-semibold text-[#15803D] dark:text-[#86EFAC]">
                   {activeUseCase.focus}
                 </p>
-                <h3 className="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#0B1712]">
+                <h3 className="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#0B1712] dark:text-white">
                   {activeUseCase.audience}
                 </h3>
               </div>
 
-              <div className="pt-4 border-t border-[#0B1712]/8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="pt-5 border-t border-[#0B1712]/10 dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <p className="text-xs font-semibold text-[#54645A]">
+                  <p className="text-xs font-semibold text-[#54645A] dark:text-[#8DA194]">
                     Operational Value
                   </p>
-                  <p className="mt-1.5 text-sm text-[#1F2D24] leading-relaxed">
+                  <p className="mt-1.5 text-sm text-[#1F2D24] dark:text-[#CBD5CE] leading-relaxed">
                     {activeUseCase.workflowValue}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-[#54645A]">
+                  <p className="text-xs font-semibold text-[#54645A] dark:text-[#8DA194]">
                     60-Day Pilot Role
                   </p>
-                  <p className="mt-1.5 text-sm text-[#1F2D24] leading-relaxed">
+                  <p className="mt-1.5 text-sm text-[#1F2D24] dark:text-[#CBD5CE] leading-relaxed">
                     {activeUseCase.pilotFit}
                   </p>
                 </div>
@@ -148,17 +152,17 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
             Proposed Pilot · Not Yet Deployed
           </p>
           <h2
-            className="font-display font-bold text-white tracking-[-0.025em] mb-8"
+            className="font-display font-bold text-white tracking-[-0.025em] mb-10"
             style={{ fontSize: 'clamp(1.75rem, 3vw, 2.4rem)' }}
           >
             60-Day Uganda Tea Pilot
           </h2>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {PILOT_PHASES.map((phase) => (
               <div
                 key={phase.phase}
-                className="rounded-2xl border border-white/12 bg-[#0B1712]/74 backdrop-blur-sm p-6"
+                className="border-t border-white/25 pt-5"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#D9F99D]">{phase.phase}</span>
@@ -189,48 +193,46 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
       </section>
 
       {/* Deliverables & Data Privacy */}
-      <section className="bg-[#F9FAF8] border-b border-[#0B1712]/8 py-14 sm:py-20">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <section className="bg-[#F9FAF8] dark:bg-[#08110C] border-b border-[#0B1712]/8 dark:border-white/10 py-14 sm:py-20">
+        <div className="max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5">
-            <p className="text-xs font-medium text-[#15803D] mb-2">Deliverables</p>
-            <h2 className="font-display font-bold text-2xl text-[#0B1712] mb-5">
+            <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">Deliverables</p>
+            <h2 className="font-display font-bold text-2xl text-[#0B1712] dark:text-white mb-6">
               Pilot Outputs
             </h2>
-            <div className="rounded-2xl border border-[#0B1712]/10 bg-white p-6">
-              <ul className="space-y-3">
-                {PILOT_DELIVERABLES.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-sm text-[#1F2D24]"
-                  >
-                    <Check
-                      className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="divide-y divide-[#0B1712]/10 dark:divide-white/10 border-y border-[#0B1712]/10 dark:border-white/10">
+              {PILOT_DELIVERABLES.map((item) => (
+                <li
+                  key={item}
+                  className="py-3.5 flex items-start gap-2.5 text-sm text-[#1F2D24] dark:text-[#E2EAE4]"
+                >
+                  <Check
+                    className="w-4 h-4 text-[#15803D] dark:text-[#86EFAC] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="lg:col-span-7">
-            <p className="text-xs font-medium text-[#15803D] mb-2">
+            <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">
               Data Privacy &amp; Consent
             </p>
-            <h2 className="font-display font-bold text-2xl text-[#0B1712] mb-5">
+            <h2 className="font-display font-bold text-2xl text-[#0B1712] dark:text-white mb-6">
               Consent-First Governance
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
               {PRIVACY_CONSENT_POINTS.map((point) => (
                 <div
                   key={point.title}
-                  className="rounded-2xl border border-[#0B1712]/10 bg-white p-5"
+                  className="border-t border-[#0B1712]/15 dark:border-white/15 pt-4"
                 >
-                  <h3 className="font-display font-bold text-base text-[#0B1712]">
+                  <h3 className="font-display font-bold text-base text-[#0B1712] dark:text-white">
                     {point.title}
                   </h3>
-                  <p className="mt-1.5 text-sm text-[#3E4C43]">
+                  <p className="mt-1.5 text-sm text-[#3E4C43] dark:text-[#CBD5CE]">
                     {point.description}
                   </p>
                 </div>
@@ -241,7 +243,7 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
       </section>
 
       {/* Demonstration Request Form */}
-      <section id="demo-request" className="bg-white py-14 sm:py-20">
+      <section id="demo-request" className="bg-white dark:bg-[#0B1712] py-14 sm:py-20">
         <div className="max-w-[920px] mx-auto px-5 sm:px-8">
           <InquiryForm
             defaultMode="demo"

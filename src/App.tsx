@@ -53,6 +53,11 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<PageKey>(() =>
     resolvePageFromLocation()
   );
+  const [isDark, setIsDark] = useState<boolean>(() =>
+    typeof document !== 'undefined'
+      ? document.documentElement.classList.contains('dark')
+      : false
+  );
   const [contactMode, setContactMode] = useState<InquiryMode>('partnership');
   const [preselectedInterest, setPreselectedInterest] = useState<
     string | undefined
@@ -61,6 +66,36 @@ export default function App() {
   useEffect(() => {
     document.title = PAGE_TITLES[currentPage];
   }, [currentPage]);
+
+  useEffect(() => {
+    const media = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!media) return;
+    const handleMediaChange = (event: MediaQueryListEvent) => {
+      try {
+        if (!localStorage.getItem('chaiq_site_theme')) {
+          document.documentElement.classList.toggle('dark', event.matches);
+          setIsDark(event.matches);
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    };
+    media.addEventListener('change', handleMediaChange);
+    return () => media.removeEventListener('change', handleMediaChange);
+  }, []);
+
+  const toggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle('dark', next);
+      try {
+        localStorage.setItem('chaiq_site_theme', next ? 'dark' : 'light');
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     const onLocationChange = () => {
@@ -94,9 +129,14 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen overflow-x-hidden flex flex-col bg-[#F9FAF8] text-[#111915]">
+    <div
+      id="top"
+      className="min-h-screen overflow-x-hidden flex flex-col bg-[#F9FAF8] dark:bg-[#08110C] text-[#111915] dark:text-[#F1F5F2]"
+    >
       <Navbar
         currentPage={currentPage}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
         onNavigate={(page) => {
           if (page === 'contact') {
             setContactMode('partnership');

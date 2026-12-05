@@ -52,57 +52,57 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
       </section>
 
       {/* 2. All Website Pages Grid */}
-      <section className="bg-white border-b border-[#0B1712]/8 py-12 sm:py-20">
+      <section className="bg-white dark:bg-[#0B1712] border-b border-[#0B1712]/8 dark:border-white/10 py-12 sm:py-20">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 sm:mb-10">
             <div>
-              <p className="text-xs font-medium text-[#15803D] mb-2">
+              <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">
                 Primary Routes
               </p>
               <h2
-                className="font-display font-bold text-[#0B1712] tracking-[-0.025em] leading-[1.1]"
+                className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.025em] leading-[1.1]"
                 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.35rem)' }}
               >
                 All Website Pages ({SITEMAP_PAGES.length})
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#54645A]">
+            <p className="text-xs sm:text-sm text-[#54645A] dark:text-[#8DA194]">
               Canonical domain: chaiq-africa.vercel.app
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
             {SITEMAP_PAGES.map((page) => (
               <article
                 key={page.key}
-                className="rounded-2xl border border-[#0B1712]/10 bg-[#F9FAF8] p-5 sm:p-6 flex flex-col justify-between gap-5"
+                className="border-t border-[#0B1712]/15 dark:border-white/15 pt-5 flex flex-col justify-between gap-4"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-3">
-                    <span className="text-xs font-tabular font-semibold text-[#15803D]">
+                  <div className="flex items-center justify-between gap-3 mb-2.5">
+                    <span className="text-xs font-tabular font-semibold text-[#15803D] dark:text-[#86EFAC]">
                       {page.index}.
                     </span>
-                    <span className="text-[11px] font-tabular text-[#54645A] bg-white border border-[#0B1712]/10 px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-tabular text-[#54645A] dark:text-[#8DA194]">
                       {page.path}
                     </span>
                   </div>
 
-                  <h3 className="font-display font-bold text-xl text-[#0B1712]">
+                  <h3 className="font-display font-bold text-xl text-[#0B1712] dark:text-white">
                     {page.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#3E4C43] leading-relaxed">
+                  <p className="mt-2 text-sm text-[#3E4C43] dark:text-[#CBD5CE] leading-relaxed">
                     {page.summary}
                   </p>
 
-                  <ul className="mt-4 pt-4 border-t border-[#0B1712]/8 space-y-1.5">
+                  <ul className="mt-3.5 space-y-1">
                     {page.sections.map((section) => (
                       <li
                         key={section}
-                        className="text-xs text-[#4B5B51] flex items-start gap-2"
+                        className="text-xs text-[#4B5B51] dark:text-[#B4C2B8] flex items-start gap-2"
                       >
                         <span
                           aria-hidden="true"
-                          className="text-[#15803D] font-semibold"
+                          className="text-[#15803D] dark:text-[#86EFAC] font-semibold"
                         >
                           ·
                         </span>
@@ -112,14 +112,14 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-[#0B1712]/8 flex items-center justify-between gap-3">
+                <div className="pt-2">
                   <a
                     href={page.path}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(page.key);
                     }}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] hover:text-[#0B1712] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] dark:text-[#86EFAC] hover:text-[#0B1712] dark:hover:text-white transition-colors"
                   >
                     <span>Open {page.title}</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -132,37 +132,39 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
       </section>
 
       {/* 3. Platform Modules & External App */}
-      <section className="bg-[#F9FAF8] py-12 sm:py-16">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-          <div className="lg:col-span-7 rounded-2xl border border-[#0B1712]/10 bg-white p-5 sm:p-8">
-            <p className="text-xs font-medium text-[#15803D] mb-2">
+      <section className="bg-[#F9FAF8] dark:bg-[#08110C] py-12 sm:py-16">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+          <div className="lg:col-span-7 py-2">
+            <p className="text-xs font-medium text-[#15803D] dark:text-[#86EFAC] mb-2">
               Product Architecture
             </p>
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-[#0B1712] mb-5">
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-[#0B1712] dark:text-white mb-5">
               Connected ChaiQ Modules
             </h2>
 
-            <div className="divide-y divide-[#0B1712]/8">
+            <div className="divide-y divide-[#0B1712]/10 dark:divide-white/10 border-y border-[#0B1712]/10 dark:border-white/10">
               {PRODUCTS.map((product) => (
                 <div
                   key={product.id}
-                  className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
                   <div>
-                    <p className="font-display font-semibold text-sm sm:text-base text-[#0B1712]">
-                      <span className="font-tabular text-xs text-[#15803D] mr-2">
+                    <p className="font-display font-semibold text-sm sm:text-base text-[#0B1712] dark:text-white">
+                      <span className="font-tabular text-xs text-[#15803D] dark:text-[#86EFAC] mr-2">
                         {product.index}.
                       </span>
                       {product.name}
                     </p>
-                    <p className="text-xs text-[#4B5B51] mt-0.5">
+                    <p className="text-xs text-[#4B5B51] dark:text-[#B4C2B8] mt-0.5">
                       {product.tagline}
                     </p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
                     <span
                       className={`text-xs font-semibold ${
-                        product.isLive ? 'text-[#15803D]' : 'text-[#54645A]'
+                        product.isLive
+                          ? 'text-[#15803D] dark:text-[#86EFAC]'
+                          : 'text-[#54645A] dark:text-[#8DA194]'
                       }`}
                     >
                       {product.status}
@@ -173,7 +175,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
                         e.preventDefault();
                         onNavigate('products');
                       }}
-                      className="text-xs font-semibold text-[#0B1712] hover:text-[#15803D] whitespace-nowrap"
+                      className="text-xs font-semibold text-[#0B1712] dark:text-white hover:text-[#15803D] dark:hover:text-[#D9F99D] whitespace-nowrap"
                     >
                       Details →
                     </a>
@@ -183,7 +185,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl bg-[#0B1712] text-white p-5 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 rounded-2xl bg-[#0B1712] dark:bg-[#101E17] border border-transparent dark:border-white/12 text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div>
               <p className="text-xs font-medium text-[#86EFAC] mb-2">
                 Live Application &amp; Crawl Index

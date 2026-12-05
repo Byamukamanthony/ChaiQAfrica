@@ -49,23 +49,23 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       </section>
 
       {/* Operational Info (Zero Public Email) + Form */}
-      <section className="bg-[#F9FAF8] py-12 sm:py-20">
+      <section className="bg-[#F9FAF8] dark:bg-[#08110C] py-12 sm:py-20">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-          <div className="lg:col-span-4 rounded-2xl border border-[#0B1712]/10 bg-white p-7 space-y-5">
+          <div className="lg:col-span-4 py-2 space-y-5">
             <div>
-              <p className="text-xs font-semibold text-[#15803D]">
+              <p className="text-xs font-semibold text-[#15803D] dark:text-[#86EFAC]">
                 Operational Desk
               </p>
-              <h2 className="mt-1 font-display font-bold text-xl text-[#0B1712]">
+              <h2 className="mt-1 font-display font-bold text-xl text-[#0B1712] dark:text-white">
                 Uganda &amp; East Africa
               </h2>
             </div>
 
-            <div className="divide-y divide-[#0B1712]/8">
+            <div className="divide-y divide-[#0B1712]/10 dark:divide-white/10 border-y border-[#0B1712]/10 dark:border-white/10">
               {CONTACT_OPERATIONS.map((item) => (
-                <div key={item.label} className="py-3.5 first:pt-0 last:pb-0">
-                  <p className="text-xs text-[#54645A]">{item.label}</p>
-                  <p className="mt-0.5 text-sm font-medium text-[#0B1712]">
+                <div key={item.label} className="py-3.5">
+                  <p className="text-xs text-[#54645A] dark:text-[#8DA194]">{item.label}</p>
+                  <p className="mt-0.5 text-sm font-medium text-[#0B1712] dark:text-white">
                     {item.value}
                   </p>
                 </div>
@@ -75,7 +75,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('partnerships')}
-              className="text-xs font-semibold text-[#15803D] hover:text-[#0B1712] cursor-pointer"
+              className="text-xs font-semibold text-[#15803D] dark:text-[#86EFAC] hover:text-[#0B1712] dark:hover:text-white cursor-pointer"
             >
               View 60-Day Pilot Plan →
             </button>

@@ -57,20 +57,20 @@ export const AtmosphericBackdrop: React.FC<AtmosphericBackdropProps> = ({
           className={`w-full h-full ${
             tone === 'dark'
               ? 'bg-gradient-to-br from-[#0B1712] via-[#12261C] to-[#0B1712]'
-              : 'bg-gradient-to-br from-[#F9FAF8] via-[#EEF3ED] to-[#F9FAF8]'
+              : 'bg-gradient-to-br from-[#F9FAF8] via-[#EEF3ED] to-[#F9FAF8] dark:from-[#08110C] dark:via-[#101E17] dark:to-[#08110C]'
           }`}
         />
       )}
 
       {tone === 'light' && (
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#F9FAF8]/95 via-[#F9FAF8]/82 to-[#F9FAF8]/58"
+          className="absolute inset-0 bg-gradient-to-r from-[#F9FAF8]/95 via-[#F9FAF8]/82 to-[#F9FAF8]/58 dark:from-[#08110C]/95 dark:via-[#08110C]/85 dark:to-[#08110C]/65"
         />
       )}
 
       {tone === 'soft' && (
         <div
-          className="absolute inset-0 bg-gradient-to-b from-white/92 via-white/84 to-white/94"
+          className="absolute inset-0 bg-gradient-to-b from-white/92 via-white/84 to-white/94 dark:from-[#0B1712]/94 dark:via-[#0B1712]/86 dark:to-[#0B1712]/95"
         />
       )}
 

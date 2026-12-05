@@ -25,7 +25,9 @@ export const ChaiQLogo: React.FC<ChaiQLogoProps> = ({
     <span className={`inline-flex items-center gap-2 shrink-0 select-none ${className}`}>
       <span
         className={`relative inline-flex items-center justify-center overflow-hidden ${box} ${
-          tone === 'light' ? 'rounded-lg bg-white/95 p-0.5' : ''
+          tone === 'light'
+            ? 'rounded-lg bg-white/95 p-0.5'
+            : 'dark:rounded-lg dark:bg-white/95 dark:p-0.5'
         }`}
       >
         <img
@@ -39,10 +41,19 @@ export const ChaiQLogo: React.FC<ChaiQLogoProps> = ({
       {!markOnly && (
         <span
           className={`font-sans font-bold tracking-tight leading-none whitespace-nowrap ${textClass} ${
-            tone === 'light' ? 'text-white' : 'text-[#0B1712]'
+            tone === 'light' ? 'text-white' : 'text-[#0B1712] dark:text-white'
           }`}
         >
-          Chai<span className={tone === 'light' ? 'text-[#D9F99D]' : 'text-[#15803D]'}>Q</span>
+          Chai
+          <span
+            className={
+              tone === 'light'
+                ? 'text-[#D9F99D]'
+                : 'text-[#15803D] dark:text-[#D9F99D]'
+            }
+          >
+            Q
+          </span>
         </span>
       )}
     </span>

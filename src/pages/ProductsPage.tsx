@@ -83,14 +83,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
       </section>
 
       {/* Photo-Driven Product Grid */}
-      <section className="bg-[#F9FAF8] py-12 sm:py-20">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
+      <section className="bg-[#F9FAF8] dark:bg-[#08110C] py-12 sm:py-20">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-[#0B1712]/10 dark:divide-white/10">
           {visibleProducts.map((product) => (
             <article
               key={product.id}
-              className="rounded-2xl border border-[#0B1712]/10 bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
+              className="py-10 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-stretch"
             >
-              <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[340px] bg-[#0B1712]">
+              <div className="lg:col-span-6 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[340px] bg-[#0B1712]">
                 <img
                   src={product.imageSrc}
                   alt={product.imageAlt}
@@ -106,40 +106,42 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 </div>
               </div>
 
-              <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
+              <div className="lg:col-span-6 py-1 sm:py-2 flex flex-col justify-between">
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-tabular font-semibold text-[#54645A]">
+                    <span className="font-tabular font-semibold text-[#54645A] dark:text-[#8DA194]">
                       {product.index}.
                     </span>
-                    <span aria-hidden="true">·</span>
+                    <span aria-hidden="true" className="dark:text-white/40">·</span>
                     <span
                       className={`font-semibold ${
-                        product.isLive ? 'text-[#15803D]' : 'text-[#54645A]'
+                        product.isLive
+                          ? 'text-[#15803D] dark:text-[#86EFAC]'
+                          : 'text-[#54645A] dark:text-[#8DA194]'
                       }`}
                     >
                       {product.status}
                     </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-[#54645A]">{product.audience}</span>
+                    <span aria-hidden="true" className="dark:text-white/40">·</span>
+                    <span className="text-[#54645A] dark:text-[#8DA194]">{product.audience}</span>
                   </div>
 
-                  <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0B1712]">
+                  <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0B1712] dark:text-white">
                     {product.name}
                   </h2>
 
-                  <p className="text-sm sm:text-base text-[#3E4C43]">
+                  <p className="text-sm sm:text-base text-[#3E4C43] dark:text-[#CBD5CE]">
                     {product.summary}
                   </p>
 
-                  <ul className="pt-3 border-t border-[#0B1712]/8 space-y-2.5">
+                  <ul className="pt-3 border-t border-[#0B1712]/10 dark:border-white/10 space-y-2.5">
                     {product.capabilities.map((cap) => (
                       <li
                         key={cap}
-                        className="flex items-start gap-2.5 text-sm text-[#1F2D24]"
+                        className="flex items-start gap-2.5 text-sm text-[#1F2D24] dark:text-[#E2EAE4]"
                       >
                         <Check
-                          className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5"
+                          className="w-4 h-4 text-[#15803D] dark:text-[#86EFAC] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{cap}</span>
@@ -148,7 +150,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   </ul>
                 </div>
 
-                <div className="mt-7 pt-5 border-t border-[#0B1712]/8 flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-7 pt-5 border-t border-[#0B1712]/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                   {product.isLive && (
                     <a
                       href={CHAIQ_APP_URL}
@@ -173,8 +175,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     }
                     className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       product.isLive
-                        ? 'border border-[#0B1712]/16 bg-[#F9FAF8] text-[#0B1712] hover:bg-[#0B1712] hover:text-white'
-                        : 'bg-[#0B1712] text-white hover:bg-[#15803D]'
+                        ? 'border border-[#0B1712]/16 dark:border-white/20 bg-white dark:bg-[#101E17] text-[#0B1712] dark:text-white hover:bg-[#0B1712] dark:hover:bg-white hover:text-white dark:hover:text-[#0B1712]'
+                        : 'bg-[#0B1712] dark:bg-[#84CC16] text-white dark:text-[#0B1712] hover:bg-[#15803D] dark:hover:bg-[#A3E635]'
                     }`}
                   >
                     <span>
@@ -187,14 +189,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             </article>
           ))}
 
-          <div className="pt-4 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm text-[#4B5B51]">
+          <div className="pt-8 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-[#4B5B51] dark:text-[#B4C2B8]">
               Ready to test ChaiQ Scan in our proposed 60-day pilot?
             </p>
             <button
               type="button"
               onClick={() => onNavigate('partnerships')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] hover:text-[#0B1712] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] dark:text-[#86EFAC] hover:text-[#0B1712] dark:hover:text-white cursor-pointer"
             >
               <span>View 60-Day Pilot Plan</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
