@@ -29,7 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 w-full bg-[#F9FAF8]/95 backdrop-blur-md border-b border-[#0B1712]/8">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
         <a
-          href="#/"
+          href="/"
           onClick={(e) => handleLinkClick(e, 'home')}
           aria-label="ChaiQ Home"
           className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] rounded-md"

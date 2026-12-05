@@ -1,4 +1,4 @@
-export type PageKey = 'home' | 'about' | 'products' | 'partnerships' | 'contact';
+export type PageKey = 'home' | 'about' | 'products' | 'partnerships' | 'contact' | 'sitemap';
 
 export type ReadinessStatus = 'Live Beta' | 'In Development' | 'Proposed · In Development';
 
@@ -42,14 +42,118 @@ export interface PilotPhase {
   activities: string[];
 }
 
+export interface SitemapPageEntry {
+  key: PageKey;
+  index: string;
+  title: string;
+  path: string;
+  url: string;
+  summary: string;
+  sections: string[];
+}
+
+export const CHAIQ_SITE_URL = 'https://chaiq-africa.vercel.app';
 export const CHAIQ_APP_URL = 'https://chaiq-app.vercel.app/';
 
 export const NAV_ITEMS: { key: PageKey; label: string; path: string }[] = [
-  { key: 'home', label: 'Home', path: '#/' },
-  { key: 'about', label: 'About', path: '#/about' },
-  { key: 'products', label: 'Products', path: '#/products' },
-  { key: 'partnerships', label: 'Partnerships', path: '#/partnerships' },
-  { key: 'contact', label: 'Contact', path: '#/contact' },
+  { key: 'home', label: 'Home', path: '/' },
+  { key: 'about', label: 'About', path: '/about' },
+  { key: 'products', label: 'Products', path: '/products' },
+  { key: 'partnerships', label: 'Partnerships', path: '/partnerships' },
+  { key: 'contact', label: 'Contact', path: '/contact' },
+];
+
+export const SITEMAP_PAGES: SitemapPageEntry[] = [
+  {
+    key: 'home',
+    index: '01',
+    title: 'Home',
+    path: '/',
+    url: `${CHAIQ_SITE_URL}/`,
+    summary:
+      'Platform overview, ChaiQ Mobile App walkthrough, product module switcher, farmer & institutional value, and responsible field engineering.',
+    sections: [
+      'Uganda Tea Hero & Field Scene Switcher',
+      'The ChaiQ App · Live Beta Spotlight',
+      'Four Connected Modules Switcher',
+      'Built for Farmers & Organisations',
+      'Technology & Responsible AI',
+    ],
+  },
+  {
+    key: 'about',
+    index: '02',
+    title: 'About',
+    path: '/about',
+    url: `${CHAIQ_SITE_URL}/about`,
+    summary:
+      'ChaiQ mission, vision, Uganda tea starting point, regional African scale trajectory, and guiding ethical principles.',
+    sections: [
+      'Mission & Vision',
+      'Why Uganda Tea First',
+      'Built to Scale Across Africa',
+      'Four Operating Principles',
+    ],
+  },
+  {
+    key: 'products',
+    index: '03',
+    title: 'Products',
+    path: '/products',
+    url: `${CHAIQ_SITE_URL}/products`,
+    summary:
+      'Detailed breakdown of ChaiQ Scan (Live Beta) alongside in-development modules ChaiQ Farm, ChaiQ Field, and ChaiQ Intelligence.',
+    sections: [
+      '01. ChaiQ Scan · Live Beta',
+      '02. ChaiQ Farm · In Development',
+      '03. ChaiQ Field · In Development',
+      '04. ChaiQ Intelligence · Proposed',
+      'Field Context Gallery',
+    ],
+  },
+  {
+    key: 'partnerships',
+    index: '04',
+    title: 'Partnerships',
+    path: '/partnerships',
+    url: `${CHAIQ_SITE_URL}/partnerships`,
+    summary:
+      'Institutional deployment use cases, proposed 60-day Uganda tea farmer pilot phases, deliverables, and farmer privacy commitments.',
+    sections: [
+      '7 Institutional Partner Categories',
+      'Proposed 60-Day Tea Farmer Pilot (3 Phases)',
+      'Pilot Deliverables',
+      'Privacy, Consent & Statutory Alignment',
+    ],
+  },
+  {
+    key: 'contact',
+    index: '05',
+    title: 'Contact',
+    path: '/contact',
+    url: `${CHAIQ_SITE_URL}/contact`,
+    summary:
+      'Demonstration request and institutional partnership scoping form for tea factories, cooperatives, NGOs, agencies, and researchers.',
+    sections: [
+      'Request Demonstration Mode',
+      'Institutional Partnership Inquiry Form',
+      'Uganda Tea Corridors Scope & Operations',
+    ],
+  },
+  {
+    key: 'sitemap',
+    index: '06',
+    title: 'Sitemap',
+    path: '/sitemap',
+    url: `${CHAIQ_SITE_URL}/sitemap`,
+    summary:
+      'Complete directory of all ChaiQ website pages, live mobile application links, and XML sitemap reference.',
+    sections: [
+      'All Public Pages Index',
+      'ChaiQ Live Web App & Modules',
+      'XML Sitemap (/sitemap.xml)',
+    ],
+  },
 ];
 
 export const CORE_POSITIONING = {

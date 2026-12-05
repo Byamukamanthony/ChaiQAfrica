@@ -13,7 +13,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
         <div className="space-y-2">
           <a
-            href="#/"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('home');
@@ -45,6 +45,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => 
               {item.label}
             </a>
           ))}
+          <a
+            href="/sitemap"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('sitemap');
+            }}
+            className="hover:text-[#0B1712] transition-colors whitespace-nowrap shrink-0"
+          >
+            Sitemap
+          </a>
           <a
             href={CHAIQ_APP_URL}
             target="_blank"
