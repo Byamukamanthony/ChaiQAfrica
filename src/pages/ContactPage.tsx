@@ -18,8 +18,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       {/* Full-Bleed Tea Shoot Header */}
       <section className="relative overflow-hidden bg-[#0B1712] text-white py-14 sm:py-22">
         <img
-          src="/assets/photos/bud_kenya.jpg"
+          src="/assets/photos/bud_kenya.webp"
           alt="Fresh tea shoots ready for morning plucking"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover object-[center_65%]"
         />

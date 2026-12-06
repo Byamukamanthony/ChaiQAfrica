@@ -48,6 +48,7 @@ export const AtmosphericBackdrop: React.FC<AtmosphericBackdropProps> = ({
           alt={alt}
           referrerPolicy="no-referrer"
           loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
           onError={() => setFailed(true)}
           style={{ objectPosition }}
           className={`w-full h-full object-cover transition-opacity duration-500 ${imageOpacityClass} ${maskClass}`}

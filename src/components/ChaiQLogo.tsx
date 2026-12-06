@@ -27,8 +27,12 @@ export const ChaiQLogo: React.FC<ChaiQLogoProps> = ({
         className={`relative inline-flex items-center justify-center ${box}`}
       >
         <img
-          src="/assets/aistudio/chaiq-logo-mark.png"
+          src="/assets/aistudio/chaiq-logo-mark.webp"
           alt="ChaiQ logo"
+          width={44}
+          height={44}
+          loading="eager"
+          decoding="sync"
           referrerPolicy="no-referrer"
           className="w-full h-full object-contain"
         />

@@ -28,8 +28,11 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
       {/* Full-Bleed Farmer Mobile Hero */}
       <section className="relative overflow-hidden bg-[#0B1712] text-white py-14 sm:py-24">
         <img
-          src="/assets/photos/kenyan_farmer_phone.jpg"
+          src="/assets/photos/kenyan_farmer_phone.webp"
           alt="East African farmer holding a smartphone in terraced highland farm"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
@@ -148,7 +151,7 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
       {/* Proposed 60-Day Pilot */}
       <section className="relative overflow-hidden bg-[#0B1712] text-white py-14 sm:py-20">
         <AtmosphericBackdrop
-          src="/assets/photos/harvest_rwanda.jpg"
+          src="/assets/photos/harvest_rwanda.webp"
           alt="Tea harvester working in green tea rows"
           tone="dark"
           opacity="medium"

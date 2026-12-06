@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import {
@@ -23,19 +23,19 @@ const HERO_SCENES = [
   {
     id: 'uganda',
     label: 'Highlands',
-    src: '/assets/photos/uganda_tea.jpg',
+    src: '/assets/photos/uganda_tea.webp',
     alt: 'Green tea plantations across Bushenyi hills, Uganda',
   },
   {
     id: 'scan',
     label: 'Leaf Scan',
-    src: '/assets/photos/bud_kenya.jpg',
+    src: '/assets/photos/bud_kenya.webp',
     alt: 'Fresh two leaves and a bud tea shoot ready for inspection',
   },
   {
     id: 'harvest',
     label: 'Harvest',
-    src: '/assets/photos/harvest_rwanda.jpg',
+    src: '/assets/photos/harvest_rwanda.webp',
     alt: 'Harvester plucking fresh green tea shoots at dawn',
   },
 ];
@@ -58,6 +58,25 @@ export const HomePage: React.FC<HomePageProps> = ({
   const activeProduct =
     PRODUCTS.find((p) => p.id === activeProductId) ?? PRODUCTS[0];
 
+  useEffect(() => {
+    const preloadUrls = [
+      '/assets/photos/bud_kenya.webp',
+      '/assets/photos/harvest_rwanda.webp',
+      '/assets/aistudio/image_abf74f74.webp',
+      '/assets/photos/farmer_picking.webp',
+      '/assets/photos/kenyan_farmer_phone.webp',
+      '/assets/photos/hero_highlands.webp',
+    ];
+    const timer = window.setTimeout(() => {
+      preloadUrls.forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+      });
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const scrollToOverview = () => {
     const el = document.getElementById('home-statement');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -72,6 +91,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             key={activeHero.src}
             src={activeHero.src}
             alt={activeHero.alt}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
             referrerPolicy="no-referrer"
             initial={{ opacity: 0.45, scale: 1.02 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -313,6 +335,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 key={activeAppStep.imageSrc}
                 src={activeAppStep.imageSrc}
                 alt={activeAppStep.imageAlt}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 initial={{ opacity: 0.45 }}
                 animate={{ opacity: 1 }}
@@ -397,6 +421,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   key={activeProduct.homeImageSrc ?? activeProduct.imageSrc}
                   src={activeProduct.homeImageSrc ?? activeProduct.imageSrc}
                   alt={activeProduct.homeImageAlt ?? activeProduct.imageAlt}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   initial={{ opacity: 0.45 }}
                   animate={{ opacity: 1 }}
@@ -566,7 +592,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 5. Technology, Responsible AI & 60-Day Pilot CTA */}
       <section className="relative overflow-hidden bg-[#0B1712] text-white py-12 sm:py-20">
         <AtmosphericBackdrop
-          src="/assets/photos/hero_highlands.jpg"
+          src="/assets/photos/hero_highlands.webp"
           alt="Highland tea plantation landscape"
           tone="dark"
           opacity="medium"

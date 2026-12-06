@@ -16,8 +16,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* Full-Bleed Tea Hero Header */}
       <section className="relative overflow-hidden bg-[#0B1712] text-white py-14 sm:py-24">
         <img
-          src="/assets/photos/hero_highlands.jpg"
+          src="/assets/photos/hero_highlands.webp"
           alt="Highland tea plantation landscape in mist"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -88,6 +91,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <img
                   src={card.imageSrc}
                   alt={card.imageAlt}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />

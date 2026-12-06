@@ -26,8 +26,11 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
       {/* Full-Bleed Field Scanning Hero */}
       <section className="relative overflow-hidden bg-[#0B1712] text-white py-14 sm:py-24">
         <img
-          src="/assets/photos/uganda_tea.jpg"
+          src="/assets/photos/uganda_tea.webp"
           alt="Tea plantations across highland terraces in Uganda"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
@@ -94,6 +97,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 <img
                   src={product.imageSrc}
                   alt={product.imageAlt}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full lg:absolute lg:inset-0 object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                 />
