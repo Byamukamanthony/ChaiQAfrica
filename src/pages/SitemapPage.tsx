@@ -67,7 +67,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-[#54645A] dark:text-[#8DA194]">
-              Canonical domain: chaiq-africa.vercel.app
+              ChaiQ Public Page Index
             </p>
           </div>
 
@@ -208,7 +208,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({
               >
                 <span className="inline-flex items-center gap-2">
                   <Globe className="w-4 h-4 text-[#D9F99D]" aria-hidden="true" />
-                  <span>ChaiQ Live App (chaiq-app.vercel.app)</span>
+                  <span>ChaiQ Live App</span>
                 </span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </a>
