@@ -5,6 +5,7 @@ import {
   PILOT_INTEREST_OPTIONS,
 } from '../data/chaiqContent';
 import { ChaiQLogo } from './ChaiQLogo';
+import { trackEvent } from '../utils/analytics';
 
 export type InquiryMode = 'partnership' | 'demo';
 
@@ -131,7 +132,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
     }
     if (!values.consentAccepted) {
       next.consentAccepted =
-        'Please confirm consent for ChaiQ to review this inquiry.';
+        'Please confirm consent for ChaiQ AgriTech Ltd to review this inquiry.';
     }
     return next;
   };
@@ -203,6 +204,9 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
       setLastSubmittedAt(Date.now());
       const prefix = mode === 'demo' ? 'CQ-DEMO' : 'CQ-PARTNER';
       setSubmittedRef(data.referenceId || `${prefix}-${String(now).slice(-5)}`);
+      trackEvent(mode === 'demo' ? 'demo_request' : 'contact_submit', {
+        institution_type: values.institutionType,
+      });
     } catch {
       setErrors({
         form: 'Network error while sending your inquiry. Please check your connection and try again.',
@@ -253,7 +257,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
           <span className="font-semibold text-[#0B1712] dark:text-white">
             {sanitizeText(values.organization)}
           </span>{' '}
-          ({values.institutionType}) has been received by the ChaiQ team. We will follow up via{' '}
+          ({values.institutionType}) has been received by the ChaiQ AgriTech Ltd team. We will follow up via{' '}
           <span className="font-semibold text-[#0B1712] dark:text-white">{values.contactChannel}</span>{' '}
           within 2 business days.
         </p>
@@ -592,7 +596,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
               className="mt-0.5 h-4 w-4 rounded border-[#0B1712]/30 dark:border-white/30 text-[#15803D] focus:ring-[#15803D] dark:focus:ring-[#84CC16]"
             />
             <span className="text-xs text-[#4B5B51] dark:text-[#B4C2B8] leading-relaxed">
-              I consent to ChaiQ using these details solely to coordinate this{' '}
+              I consent to ChaiQ AgriTech Ltd using these details solely to coordinate this{' '}
               {mode === 'demo' ? 'demonstration' : 'partnership inquiry'} in accordance with
               consent-based data privacy principles.
             </span>

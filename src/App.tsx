@@ -1,5 +1,14 @@
 import { useEffect, useState } from 'react';
-import { PageKey, NAV_ITEMS } from './data/chaiqContent';
+import { PageKey } from './data/chaiqContent';
+import {
+  buildStructuredDataGraph,
+  OG_IMAGE_URL,
+  resolveCanonicalPath,
+  resolvePageIdFromPathname,
+  ROUTE_SEO,
+  SITE_URL,
+} from './data/seoConfig';
+import { trackPageView } from './utils/analytics';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { InquiryMode } from './components/InquiryForm';
@@ -9,49 +18,102 @@ import { ProductsPage } from './pages/ProductsPage';
 import { PartnershipsPage } from './pages/PartnershipsPage';
 import { ContactPage } from './pages/ContactPage';
 import { SitemapPage } from './pages/SitemapPage';
+import { FeaturesPage } from './pages/FeaturesPage';
+import { SolutionsPage } from './pages/SolutionsPage';
+import { ResourcesPage } from './pages/ResourcesPage';
+import { LegalPage } from './pages/LegalPage';
 
-const PAGE_PATHS: Record<PageKey, string> = {
-  home: '/',
-  about: '/about',
-  products: '/products',
-  partnerships: '/partnerships',
-  contact: '/contact',
-  sitemap: '/sitemap',
-};
-
-const PAGE_TITLES: Record<PageKey, string> = {
-  home: 'chaiQ — Agricultural Intelligence for Africa',
-  about: 'About — chaiQ Agricultural Intelligence',
-  products: 'Products — chaiQ Agricultural Intelligence',
-  partnerships: 'Partnerships & 60-Day Pilot — chaiQ',
-  contact: 'Contact & Demo Request — chaiQ',
-  sitemap: 'Sitemap — chaiQ Agricultural Intelligence',
-};
-
-function resolvePageFromLocation(): PageKey {
-  const hash = window.location.hash.toLowerCase();
-  if (hash) {
-    if (hash.startsWith('#/about')) return 'about';
-    if (hash.startsWith('#/products')) return 'products';
-    if (hash.startsWith('#/partnerships')) return 'partnerships';
-    if (hash.startsWith('#/contact')) return 'contact';
-    if (hash.startsWith('#/sitemap')) return 'sitemap';
-    if (hash === '#/' || hash === '#') return 'home';
+function upsertMetaTag(
+  selector: string,
+  attributes: Record<string, string>,
+  content: string
+) {
+  let el = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!el) {
+    el = document.createElement('meta');
+    Object.entries(attributes).forEach(([k, v]) => el!.setAttribute(k, v));
+    document.head.appendChild(el);
   }
+  el.setAttribute('content', content);
+}
 
-  const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
-  if (pathname === '/about') return 'about';
-  if (pathname === '/products') return 'products';
-  if (pathname === '/partnerships') return 'partnerships';
-  if (pathname === '/contact') return 'contact';
-  if (pathname === '/sitemap') return 'sitemap';
+function upsertLinkTag(
+  selector: string,
+  attributes: Record<string, string>,
+  href: string
+) {
+  let el = document.head.querySelector<HTMLLinkElement>(selector);
+  if (!el) {
+    el = document.createElement('link');
+    Object.entries(attributes).forEach(([k, v]) => el!.setAttribute(k, v));
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
 
-  return 'home';
+function syncHeadSeo(page: PageKey) {
+  const meta = ROUTE_SEO[page];
+  const canonicalUrl = `${SITE_URL}${resolveCanonicalPath(page)}`;
+
+  document.title = meta.title;
+  upsertMetaTag('meta[name="description"]', { name: 'description' }, meta.description);
+  upsertMetaTag(
+    'meta[name="robots"]',
+    { name: 'robots' },
+    meta.noindex ? 'noindex, follow' : 'index, follow'
+  );
+  upsertLinkTag('link[rel="canonical"]', { rel: 'canonical' }, canonicalUrl);
+  upsertLinkTag(
+    'link[rel="alternate"][hreflang="en-UG"]',
+    { rel: 'alternate', hreflang: 'en-UG' },
+    canonicalUrl
+  );
+  upsertLinkTag(
+    'link[rel="alternate"][hreflang="en"]',
+    { rel: 'alternate', hreflang: 'en' },
+    canonicalUrl
+  );
+  upsertLinkTag(
+    'link[rel="alternate"][hreflang="x-default"]',
+    { rel: 'alternate', hreflang: 'x-default' },
+    canonicalUrl
+  );
+
+  upsertMetaTag('meta[property="og:title"]', { property: 'og:title' }, meta.title);
+  upsertMetaTag(
+    'meta[property="og:description"]',
+    { property: 'og:description' },
+    meta.description
+  );
+  upsertMetaTag(
+    'meta[property="og:type"]',
+    { property: 'og:type' },
+    meta.ogType ?? 'website'
+  );
+  upsertMetaTag('meta[property="og:url"]', { property: 'og:url' }, canonicalUrl);
+  upsertMetaTag('meta[property="og:image"]', { property: 'og:image' }, OG_IMAGE_URL);
+
+  upsertMetaTag('meta[name="twitter:title"]', { name: 'twitter:title' }, meta.title);
+  upsertMetaTag(
+    'meta[name="twitter:description"]',
+    { name: 'twitter:description' },
+    meta.description
+  );
+  upsertMetaTag('meta[name="twitter:image"]', { name: 'twitter:image' }, OG_IMAGE_URL);
+
+  let jsonLd = document.getElementById('chaiq-jsonld') as HTMLScriptElement | null;
+  if (!jsonLd) {
+    jsonLd = document.createElement('script');
+    jsonLd.id = 'chaiq-jsonld';
+    jsonLd.type = 'application/ld+json';
+    document.head.appendChild(jsonLd);
+  }
+  jsonLd.textContent = JSON.stringify(buildStructuredDataGraph(page));
 }
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageKey>(() =>
-    resolvePageFromLocation()
+    resolvePageIdFromPathname(window.location.pathname, window.location.hash)
   );
   const [isDark, setIsDark] = useState<boolean>(() =>
     typeof document !== 'undefined'
@@ -64,7 +126,8 @@ export default function App() {
   >(undefined);
 
   useEffect(() => {
-    document.title = PAGE_TITLES[currentPage];
+    syncHeadSeo(currentPage);
+    trackPageView(ROUTE_SEO[currentPage].path, ROUTE_SEO[currentPage].title);
   }, [currentPage]);
 
   useEffect(() => {
@@ -99,7 +162,9 @@ export default function App() {
 
   useEffect(() => {
     const onLocationChange = () => {
-      setCurrentPage(resolvePageFromLocation());
+      setCurrentPage(
+        resolvePageIdFromPathname(window.location.pathname, window.location.hash)
+      );
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('popstate', onLocationChange);
@@ -111,8 +176,7 @@ export default function App() {
   }, []);
 
   const navigate = (page: PageKey) => {
-    const targetNav = NAV_ITEMS.find((item) => item.key === page);
-    const nextPath = targetNav ? targetNav.path : PAGE_PATHS[page] ?? '/';
+    const nextPath = ROUTE_SEO[page]?.path ?? '/';
     if (window.location.pathname !== nextPath || window.location.hash) {
       window.history.pushState(null, '', nextPath);
     }
@@ -127,6 +191,19 @@ export default function App() {
     }
     navigate('contact');
   };
+
+  const isFeaturesRoute =
+    currentPage === 'features' || currentPage.startsWith('feature-');
+  const isSolutionsRoute =
+    currentPage === 'solutions' || currentPage.startsWith('solution-');
+  const isResourcesRoute =
+    currentPage === 'resources' ||
+    currentPage === 'blog' ||
+    currentPage.startsWith('article-');
+  const isLegalRoute =
+    currentPage === 'privacy' ||
+    currentPage === 'terms' ||
+    currentPage === 'disclaimer';
 
   return (
     <div
@@ -180,6 +257,30 @@ export default function App() {
             onNavigate={navigate}
             onRequestDemo={handleRequestDemo}
           />
+        )}
+        {isFeaturesRoute && (
+          <FeaturesPage
+            pageId={currentPage}
+            onNavigate={navigate}
+            onRequestDemo={handleRequestDemo}
+          />
+        )}
+        {isSolutionsRoute && (
+          <SolutionsPage
+            pageId={currentPage}
+            onNavigate={navigate}
+            onRequestDemo={handleRequestDemo}
+          />
+        )}
+        {isResourcesRoute && (
+          <ResourcesPage
+            pageId={currentPage}
+            onNavigate={navigate}
+            onRequestDemo={handleRequestDemo}
+          />
+        )}
+        {isLegalRoute && (
+          <LegalPage pageId={currentPage} onNavigate={navigate} />
         )}
       </main>
 

@@ -33,7 +33,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
         <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
           <p className="text-xs sm:text-sm font-medium text-[#BBF7D0] mb-3">
-            Contact ChaiQ
+            Contact ChaiQ AgriTech Ltd
           </p>
           <h1
             className="font-display font-bold text-white tracking-[-0.03em] leading-[1.08] text-balance"
@@ -75,13 +75,35 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('partnerships')}
-              className="text-xs font-semibold text-[#15803D] dark:text-[#86EFAC] hover:text-[#0B1712] dark:hover:text-white cursor-pointer"
-            >
-              View 60-Day Pilot Plan →
-            </button>
+            <div className="flex flex-col items-start gap-2.5 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => onNavigate('partnerships')}
+                className="text-[#15803D] dark:text-[#86EFAC] hover:text-[#0B1712] dark:hover:text-white cursor-pointer"
+              >
+                View 60-Day Pilot Plan →
+              </button>
+              <a
+                href="/privacy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('privacy');
+                }}
+                className="text-[#4B5B51] dark:text-[#9CB0A3] hover:text-[#0B1712] dark:hover:text-white"
+              >
+                Privacy Policy
+              </a>
+              <a
+                href="/disclaimer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('disclaimer');
+                }}
+                className="text-[#4B5B51] dark:text-[#9CB0A3] hover:text-[#0B1712] dark:hover:text-white"
+              >
+                Agricultural &amp; AI Disclaimer
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-8">

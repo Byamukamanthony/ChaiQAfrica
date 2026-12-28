@@ -163,19 +163,29 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full bg-[#84CC16] text-[#0B1712] hover:bg-[#65A30D] hover:text-white transition-colors whitespace-nowrap shrink-0"
                     >
-                      <span>Open ChaiQ App</span>
+                      <span>Open chaiQ App</span>
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                   )}
+                  <a
+                    href={`/${product.featurePageKey.replace('feature-', 'features/')}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(product.featurePageKey);
+                    }}
+                    className="text-sm font-semibold text-[#15803D] dark:text-[#D9F99D] hover:underline underline-offset-4 whitespace-nowrap"
+                  >
+                    Feature Details →
+                  </a>
                   <button
                     type="button"
                     onClick={() =>
                       onRequestDemo(
                         product.id === 'scan'
-                          ? 'ChaiQ Scan Live Beta Demonstration'
+                          ? 'chaiQ Scan Live Beta Demonstration'
                           : product.id === 'intelligence'
-                            ? 'ChaiQ Intelligence Institutional Briefing'
-                            : 'ChaiQ Farm / Field Co-Design Discussion'
+                            ? 'chaiQ Intelligence Institutional Briefing'
+                            : 'chaiQ Farm / Field Co-Design Discussion'
                       )
                     }
                     className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
@@ -196,7 +206,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
           <div className="pt-8 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-[#4B5B51] dark:text-[#B4C2B8]">
-              Ready to test ChaiQ Scan in our proposed 60-day pilot?
+              Ready to test chaiQ Scan in our proposed 60-day pilot?
             </p>
             <button
               type="button"

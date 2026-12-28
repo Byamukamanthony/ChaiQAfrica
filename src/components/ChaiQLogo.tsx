@@ -28,7 +28,7 @@ export const ChaiQLogo: React.FC<ChaiQLogoProps> = ({
       >
         <img
           src="/assets/aistudio/chaiq-logo-mark.webp"
-          alt="ChaiQ logo"
+          alt="chaiQ logo"
           width={44}
           height={44}
           loading="eager"
@@ -44,7 +44,7 @@ export const ChaiQLogo: React.FC<ChaiQLogoProps> = ({
             tone === 'light' ? 'text-white' : 'text-[#0B1712] dark:text-white'
           }`}
         >
-          Chai
+          chai
           <span
             className={
               tone === 'light'

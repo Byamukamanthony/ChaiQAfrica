@@ -35,7 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, 'home')}
-          aria-label="ChaiQ Home"
+          aria-label="chaiQ Home"
           className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] dark:focus-visible:ring-[#84CC16] rounded-md"
         >
           <ChaiQLogo size="sm" tone="dark" />
@@ -46,7 +46,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-[#37453D] dark:text-[#CBD5CE]"
         >
           {NAV_ITEMS.map((item) => {
-            const isActive = currentPage === item.key;
+            const isActive =
+              currentPage === item.key ||
+              (item.key === 'features' && currentPage.startsWith('feature-')) ||
+              (item.key === 'solutions' && currentPage.startsWith('solution-')) ||
+              (item.key === 'resources' &&
+                (currentPage === 'blog' || currentPage.startsWith('article-')));
             return (
               <a
                 key={item.key}
@@ -105,7 +110,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="md:hidden border-t border-[#0B1712]/8 dark:border-white/10 bg-[#F9FAF8] dark:bg-[#08110C] px-4 sm:px-6 py-4 space-y-4">
           <nav aria-label="Mobile Navigation" className="flex flex-col">
             {NAV_ITEMS.map((item) => {
-              const isActive = currentPage === item.key;
+              const isActive =
+                currentPage === item.key ||
+                (item.key === 'features' && currentPage.startsWith('feature-')) ||
+                (item.key === 'solutions' && currentPage.startsWith('solution-')) ||
+                (item.key === 'resources' &&
+                  (currentPage === 'blog' || currentPage.startsWith('article-')));
               return (
                 <a
                   key={item.key}

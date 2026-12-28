@@ -5,6 +5,14 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { createServer as createViteServer } from 'vite';
+import {
+  buildStructuredDataGraph,
+  OG_IMAGE_URL,
+  resolveCanonicalPath,
+  resolvePageIdFromPathname,
+  ROUTE_SEO,
+  SITE_URL,
+} from './src/data/seoConfig.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -104,7 +112,7 @@ async function dispatchInquiryEmail(
 ): Promise<'resend' | 'relay'> {
   const kindLabel =
     data.mode === 'demo' ? 'Demonstration Request' : 'Partnership Inquiry';
-  const subject = `[ChaiQ] ${kindLabel} (${referenceId}) — ${data.organization}`;
+  const subject = `[chaiQ] ${kindLabel} (${referenceId}) — ${data.organization}`;
   const replyTo = extractReplyEmail(data.contactValue);
 
   const plainLines = [
@@ -149,7 +157,7 @@ async function dispatchInquiryEmail(
 
     const htmlBody = `
       <div style="font-family:sans-serif;max-width:640px;margin:0 auto;color:#111827;">
-        <h2 style="color:#0b1712;margin-bottom:16px;">New ChaiQ ${escapeHtml(kindLabel)}</h2>
+        <h2 style="color:#0b1712;margin-bottom:16px;">New chaiQ ${escapeHtml(kindLabel)}</h2>
         <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">${htmlRows}</table>
         <p style="font-weight:600;margin-bottom:6px;">Operational Context &amp; Goals</p>
         <p style="white-space:pre-wrap;line-height:1.6;color:#1f2937;">${escapeHtml(
@@ -167,7 +175,7 @@ async function dispatchInquiryEmail(
       body: JSON.stringify({
         from:
           process.env.INQUIRY_FROM_EMAIL?.trim() ||
-          'ChaiQ Inquiries <onboarding@resend.dev>',
+          'chaiQ Inquiries <onboarding@resend.dev>',
         to: [INQUIRY_RECIPIENT],
         ...(replyTo ? { reply_to: replyTo } : {}),
         subject,
@@ -185,7 +193,7 @@ async function dispatchInquiryEmail(
   const relayEndpoint = `https://formsubmit.co/ajax/${encodeURIComponent(
     INQUIRY_RECIPIENT
   )}`;
-  const refererUrl = originHeader || process.env.APP_URL || 'https://chaiq-africa.vercel.app';
+  const refererUrl = originHeader || process.env.APP_URL || SITE_URL;
 
   const relayRes = await fetch(relayEndpoint, {
     method: 'POST',
@@ -221,10 +229,108 @@ async function dispatchInquiryEmail(
   return 'relay';
 }
 
+function escapeAttr(value: string): string {
+  return escapeHtml(value);
+}
+
+function injectRouteSeo(template: string, pathname: string): string {
+  const pageId = resolvePageIdFromPathname(pathname);
+  const meta = ROUTE_SEO[pageId];
+  const canonicalUrl = `${SITE_URL}${resolveCanonicalPath(pageId)}`;
+  const robotsValue = meta.noindex ? 'noindex, follow' : 'index, follow';
+  const ogType = meta.ogType ?? 'website';
+  const jsonLd = JSON.stringify(buildStructuredDataGraph(pageId)).replace(
+    /</g,
+    '\\u003c'
+  );
+
+  let html = template;
+  html = html.replace(
+    /<title>[\s\S]*?<\/title>/i,
+    `<title>${escapeAttr(meta.title)}</title>`
+  );
+  html = html.replace(
+    /<meta\s+name="description"[^>]*>/i,
+    `<meta name="description" content="${escapeAttr(meta.description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="robots"[^>]*>/i,
+    `<meta name="robots" content="${robotsValue}" />`
+  );
+  html = html.replace(
+    /<link\s+rel="canonical"[^>]*>/i,
+    `<link rel="canonical" href="${escapeAttr(canonicalUrl)}" />`
+  );
+  html = html.replace(
+    /<link\s+rel="alternate"\s+hreflang="en-UG"[^>]*>/i,
+    `<link rel="alternate" hreflang="en-UG" href="${escapeAttr(canonicalUrl)}" />`
+  );
+  html = html.replace(
+    /<link\s+rel="alternate"\s+hreflang="en"[^>]*>/i,
+    `<link rel="alternate" hreflang="en" href="${escapeAttr(canonicalUrl)}" />`
+  );
+  html = html.replace(
+    /<link\s+rel="alternate"\s+hreflang="x-default"[^>]*>/i,
+    `<link rel="alternate" hreflang="x-default" href="${escapeAttr(canonicalUrl)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:title"[^>]*>/i,
+    `<meta property="og:title" content="${escapeAttr(meta.title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:description"[^>]*>/i,
+    `<meta property="og:description" content="${escapeAttr(meta.description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:type"[^>]*>/i,
+    `<meta property="og:type" content="${escapeAttr(ogType)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:url"[^>]*>/i,
+    `<meta property="og:url" content="${escapeAttr(canonicalUrl)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:image"[^>]*>/i,
+    `<meta property="og:image" content="${escapeAttr(OG_IMAGE_URL)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:title"[^>]*>/i,
+    `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"[^>]*>/i,
+    `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image"[^>]*>/i,
+    `<meta name="twitter:image" content="${escapeAttr(OG_IMAGE_URL)}" />`
+  );
+  html = html.replace(
+    /<script\s+id="chaiq-jsonld"\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
+    `<script id="chaiq-jsonld" type="application/ld+json">${jsonLd}</script>`
+  );
+  return html;
+}
+
 async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '32kb' }));
+
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+
+  app.use('/api', (_req, res, next) => {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    next();
+  });
+
+  app.get('/partners', (_req, res) => {
+    res.redirect(301, '/partnerships');
+  });
 
   app.post('/api/inquiry', async (req: Request, res: Response) => {
     const body = (req.body || {}) as Record<string, unknown>;
@@ -330,13 +436,41 @@ async function startServer() {
     });
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
+
+    app.use('*', async (req: Request, res: Response, next) => {
+      const reqPath = req.originalUrl.split('?')[0];
+      if (
+        reqPath.startsWith('/api/') ||
+        reqPath.startsWith('/@') ||
+        /\.[a-z0-9]+$/i.test(reqPath)
+      ) {
+        next();
+        return;
+      }
+      try {
+        const indexPath = path.resolve(__dirname, 'index.html');
+        const rawTemplate = fs.readFileSync(indexPath, 'utf-8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawTemplate);
+        const withSeo = injectRouteSeo(transformed, reqPath);
+        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(withSeo);
+      } catch (err) {
+        vite.ssrFixStacktrace(err as Error);
+        next(err);
+      }
+    });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
+    const indexFile = path.join(distDir, 'index.html');
+    const cachedTemplate = fs.existsSync(indexFile)
+      ? fs.readFileSync(indexFile, 'utf-8')
+      : '';
+
     app.use(
       express.static(distDir, {
+        index: false,
         maxAge: '30d',
         setHeaders: (res, filePath) => {
           if (filePath.includes(`${path.sep}assets${path.sep}`)) {
@@ -345,10 +479,10 @@ async function startServer() {
         },
       })
     );
-    app.get('*', (_req: Request, res: Response) => {
-      const indexFile = path.join(distDir, 'index.html');
-      if (fs.existsSync(indexFile)) {
-        res.sendFile(indexFile);
+    app.get('*', (req: Request, res: Response) => {
+      if (cachedTemplate) {
+        const withSeo = injectRouteSeo(cachedTemplate, req.path);
+        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(withSeo);
       } else {
         res.status(404).send('Not found');
       }
@@ -356,7 +490,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`ChaiQ server listening on port ${PORT}`);
+    console.log(`chaiQ server listening on port ${PORT}`);
   });
 }
 

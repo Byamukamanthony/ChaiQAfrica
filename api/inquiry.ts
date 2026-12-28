@@ -74,6 +74,7 @@ export default async function handler(
   req: IncomingMessage & { body?: unknown },
   res: ServerResponse
 ) {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     sendJson(res, 405, { ok: false, error: 'Method not allowed' });
@@ -126,7 +127,7 @@ export default async function handler(
   const referenceId = `${prefix}-${String(now).slice(-5)}`;
   const kindLabel =
     mode === 'demo' ? 'Demonstration Request' : 'Partnership Inquiry';
-  const subject = `[ChaiQ] ${kindLabel} (${referenceId}) — ${organization}`;
+  const subject = `[chaiQ] ${kindLabel} (${referenceId}) — ${organization}`;
   const replyTo = extractReplyEmail(contactValue);
 
   const plainText = [
@@ -157,7 +158,7 @@ export default async function handler(
         body: JSON.stringify({
           from:
             process.env.INQUIRY_FROM_EMAIL?.trim() ||
-            'ChaiQ Inquiries <onboarding@resend.dev>',
+            'chaiQ Inquiries <onboarding@resend.dev>',
           to: [INQUIRY_RECIPIENT],
           ...(replyTo ? { reply_to: replyTo } : {}),
           subject,
@@ -173,7 +174,7 @@ export default async function handler(
     } else {
       const originHeader =
         (typeof req.headers.origin === 'string' && req.headers.origin) ||
-        'https://chaiq-africa.vercel.app';
+        'https://chaiqafrica.site';
       const relayRes = await fetch(
         `https://formsubmit.co/ajax/${encodeURIComponent(INQUIRY_RECIPIENT)}`,
         {

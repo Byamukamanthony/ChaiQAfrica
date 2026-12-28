@@ -1,4 +1,6 @@
-export type PageKey = 'home' | 'about' | 'products' | 'partnerships' | 'contact' | 'sitemap';
+import { APP_URL, SITE_URL, type SeoPageId } from './seoConfig';
+
+export type PageKey = SeoPageId;
 
 export type ReadinessStatus = 'Live Beta' | 'In Development' | 'Proposed · In Development';
 
@@ -17,6 +19,7 @@ export interface ChaiQProduct {
   imageAlt: string;
   homeImageAlt?: string;
   imageCaption: string;
+  featurePageKey: PageKey;
 }
 
 export interface GalleryFrame {
@@ -52,14 +55,14 @@ export interface SitemapPageEntry {
   sections: string[];
 }
 
-export const CHAIQ_SITE_URL = 'https://chaiq-africa.vercel.app';
-export const CHAIQ_APP_URL = 'https://chaiq-app.vercel.app/';
+export const CHAIQ_SITE_URL = SITE_URL;
+export const CHAIQ_APP_URL = APP_URL;
 
 export const NAV_ITEMS: { key: PageKey; label: string; path: string }[] = [
-  { key: 'home', label: 'Home', path: '/' },
+  { key: 'features', label: 'Features', path: '/features' },
+  { key: 'solutions', label: 'Solutions', path: '/solutions' },
+  { key: 'resources', label: 'Resources', path: '/resources' },
   { key: 'about', label: 'About', path: '/about' },
-  { key: 'products', label: 'Products', path: '/products' },
-  { key: 'partnerships', label: 'Partnerships', path: '/partnerships' },
   { key: 'contact', label: 'Contact', path: '/contact' },
 ];
 
@@ -71,23 +74,68 @@ export const SITEMAP_PAGES: SitemapPageEntry[] = [
     path: '/',
     url: `${CHAIQ_SITE_URL}/`,
     summary:
-      'Platform overview, ChaiQ Mobile App walkthrough, product module switcher, farmer & institutional value, and responsible field engineering.',
+      'Overview of chaiQ by ChaiQ AgriTech Ltd, the chaiQ Scan live beta, connected modules, farmer & institutional value and Uganda tea focus.',
     sections: [
-      'Uganda Tea Hero & Field Scene Switcher',
-      'The ChaiQ App · Live Beta Spotlight',
+      'Africa’s Agricultural Operating System Hero',
+      'The chaiQ App · Live Beta Spotlight',
       'Four Connected Modules Switcher',
       'Built for Farmers & Organisations',
       'Technology & Responsible AI',
     ],
   },
   {
-    key: 'about',
+    key: 'features',
     index: '02',
-    title: 'About',
+    title: 'Features',
+    path: '/features',
+    url: `${CHAIQ_SITE_URL}/features`,
+    summary:
+      'Platform capabilities including AI crop diagnosis, tea leaf disease detection, agricultural recommendations and farmer support workflows.',
+    sections: [
+      'AI Crop Diagnosis (/features/ai-crop-diagnosis)',
+      'Tea Disease Detection (/features/tea-disease-detection)',
+      'Agricultural Recommendations (/features/agricultural-recommendations)',
+      'Farmer Support (/features/farmer-support)',
+    ],
+  },
+  {
+    key: 'solutions',
+    index: '03',
+    title: 'Solutions',
+    path: '/solutions',
+    url: `${CHAIQ_SITE_URL}/solutions`,
+    summary:
+      'Dedicated digital agriculture solutions for Ugandan tea farmers, agricultural cooperatives, tea factories and agricultural organisations.',
+    sections: [
+      'Tea Farmers (/solutions/tea-farmers)',
+      'Agricultural Cooperatives (/solutions/agricultural-cooperatives)',
+      'Tea Factories (/solutions/tea-factories)',
+      'Agricultural Organizations (/solutions/agricultural-organizations)',
+    ],
+  },
+  {
+    key: 'resources',
+    index: '04',
+    title: 'Resources & Knowledge Hub',
+    path: '/resources',
+    url: `${CHAIQ_SITE_URL}/resources`,
+    summary:
+      'Research-informed Ugandan tea guides covering leaf diseases, farm management, AI-assisted crop diagnosis and tea supply chain economics.',
+    sections: [
+      'Common Tea Leaf Diseases in Uganda',
+      'Tea Farm Management Guide',
+      'AI-Assisted Crop Diagnosis in Africa',
+      'Uganda Tea Supply Chain & Economics',
+    ],
+  },
+  {
+    key: 'about',
+    index: '05',
+    title: 'About ChaiQ AgriTech Ltd',
     path: '/about',
     url: `${CHAIQ_SITE_URL}/about`,
     summary:
-      'ChaiQ mission, vision, Uganda tea starting point, regional African scale trajectory, and guiding ethical principles.',
+      'Company mission, vision, Uganda tea starting point, expansion trajectory across Kenya and Tanzania, and guiding ethical principles.',
     sections: [
       'Mission & Vision',
       'Why Uganda Tea First',
@@ -97,28 +145,27 @@ export const SITEMAP_PAGES: SitemapPageEntry[] = [
   },
   {
     key: 'products',
-    index: '03',
-    title: 'Products',
+    index: '06',
+    title: 'Products & Roadmap',
     path: '/products',
     url: `${CHAIQ_SITE_URL}/products`,
     summary:
-      'Detailed breakdown of ChaiQ Scan (Live Beta) alongside in-development modules ChaiQ Farm, ChaiQ Field, and ChaiQ Intelligence.',
+      'Detailed breakdown of chaiQ Scan (live beta) alongside in-development modules chaiQ Farm, chaiQ Field and chaiQ Intelligence.',
     sections: [
-      '01. ChaiQ Scan · Live Beta',
-      '02. ChaiQ Farm · In Development',
-      '03. ChaiQ Field · In Development',
-      '04. ChaiQ Intelligence · Proposed',
-      'Field Context Gallery',
+      '01. chaiQ Scan · Live Beta',
+      '02. chaiQ Farm · In Development',
+      '03. chaiQ Field · In Development',
+      '04. chaiQ Intelligence · Proposed',
     ],
   },
   {
     key: 'partnerships',
-    index: '04',
-    title: 'Partnerships',
+    index: '07',
+    title: 'Partnerships & 60-Day Pilot',
     path: '/partnerships',
     url: `${CHAIQ_SITE_URL}/partnerships`,
     summary:
-      'Institutional deployment use cases, proposed 60-day Uganda tea farmer pilot phases, deliverables, and farmer privacy commitments.',
+      'Institutional deployment use cases, proposed 60-day Uganda tea farmer pilot phases, deliverables and consent-first data governance.',
     sections: [
       '7 Institutional Partner Categories',
       'Proposed 60-Day Tea Farmer Pilot (3 Phases)',
@@ -128,12 +175,12 @@ export const SITEMAP_PAGES: SitemapPageEntry[] = [
   },
   {
     key: 'contact',
-    index: '05',
+    index: '08',
     title: 'Contact',
     path: '/contact',
     url: `${CHAIQ_SITE_URL}/contact`,
     summary:
-      'Demonstration request and institutional partnership scoping form for tea factories, cooperatives, NGOs, agencies, and researchers.',
+      'Demonstration request and institutional partnership scoping form for tea factories, cooperatives, NGOs, agencies and researchers.',
     sections: [
       'Request Demonstration Mode',
       'Institutional Partnership Inquiry Form',
@@ -141,27 +188,27 @@ export const SITEMAP_PAGES: SitemapPageEntry[] = [
     ],
   },
   {
-    key: 'sitemap',
-    index: '06',
-    title: 'Sitemap',
-    path: '/sitemap',
-    url: `${CHAIQ_SITE_URL}/sitemap`,
+    key: 'privacy',
+    index: '09',
+    title: 'Privacy, Terms & Disclaimer',
+    path: '/privacy',
+    url: `${CHAIQ_SITE_URL}/privacy`,
     summary:
-      'Complete directory of all ChaiQ website pages, live mobile application links, and XML sitemap reference.',
+      'Legal and agricultural trust policies covering privacy protection, beta terms of service and AI-assisted crop diagnosis disclaimers.',
     sections: [
-      'All Public Pages Index',
-      'ChaiQ Live Web App & Modules',
-      'XML Sitemap (/sitemap.xml)',
+      'Privacy Policy (/privacy)',
+      'Terms of Service (/terms)',
+      'Agricultural & AI Disclaimer (/disclaimer)',
     ],
   },
 ];
 
 export const CORE_POSITIONING = {
-  lead: 'ChaiQ, Agricultural Intelligence',
-  accent: 'for African Tea',
+  lead: 'chaiQ — Africa’s Agricultural',
+  accent: 'Operating System',
   subheadline:
-    'Better information for farmers. Better decisions for agricultural organisations.',
-  originTag: 'Uganda Tea Focus · ChaiQ Scan Live Beta',
+    'AI-powered crop diagnosis, practical farming recommendations and digital agricultural intelligence—starting with tea farming in Uganda.',
+  originTag: 'ChaiQ AgriTech Ltd · Uganda Tea Focus · chaiQ Scan Live Beta',
 };
 
 export const FIELD_GALLERY: GalleryFrame[] = [
@@ -175,8 +222,8 @@ export const FIELD_GALLERY: GalleryFrame[] = [
   {
     id: 'leaf-scan',
     src: '/assets/aistudio/image_abf74f74.webp',
-    alt: 'Tea farmer scanning fresh tea shoot with the ChaiQ mobile app',
-    title: 'ChaiQ Scan Beta',
+    alt: 'Tea farmer scanning fresh tea shoot with the chaiQ mobile app',
+    title: 'chaiQ Scan Beta',
     region: 'Field Capture',
   },
   {
@@ -213,32 +260,33 @@ export const PRODUCTS: ChaiQProduct[] = [
   {
     id: 'scan',
     index: '01',
-    name: 'ChaiQ Scan',
+    name: 'chaiQ Scan',
     status: 'Live Beta',
     isLive: true,
     audience: 'Farmers & Scouts',
     tagline: 'Offline-ready mobile leaf inspection.',
-    summary: 'Active field beta on Android phones for early pest, blight, and shoot checks.',
+    summary: 'Active field beta on Android and web for early tea leaf stress, blight cues and shoot checks.',
     capabilities: [
-      'Guided leaf photo capture in field light',
-      'Early blight and stress visual checks',
+      'Guided leaf photo capture in natural highland light',
+      'Early blight and foliar stress visual screening',
       'Low-bandwidth Android field workflow',
     ],
     imageSrc: '/assets/aistudio/image_abf74f74.webp',
     homeImageSrc: '/assets/photos/farmer_picking.webp',
-    imageAlt: 'Tea grower scanning fresh shoot with the ChaiQ mobile app',
+    imageAlt: 'Tea grower scanning fresh shoot with the chaiQ mobile app',
     homeImageAlt: 'East African tea grower plucking green tea leaves in the field',
     imageCaption: 'Live Beta · Mobile shoot inspection',
+    featurePageKey: 'feature-tea-disease-detection',
   },
   {
     id: 'farm',
     index: '02',
-    name: 'ChaiQ Farm',
+    name: 'chaiQ Farm',
     status: 'In Development',
     isLive: false,
     audience: 'Smallholder Growers',
     tagline: 'Digital plot logs and plucking records.',
-    summary: 'In development to help growers track pruning rounds, plots, and seasonal care.',
+    summary: 'In development to help growers track pruning rounds, plots and seasonal care.',
     capabilities: [
       'Plot profiles and clone records',
       'Plucking round and delivery logs',
@@ -247,11 +295,12 @@ export const PRODUCTS: ChaiQProduct[] = [
     imageSrc: '/assets/photos/kenyan_farmer_phone.webp',
     imageAlt: 'East African farmer checking records on a mobile phone',
     imageCaption: 'In Development · Grower logbook',
+    featurePageKey: 'feature-farmer-support',
   },
   {
     id: 'field',
     index: '03',
-    name: 'ChaiQ Field',
+    name: 'chaiQ Field',
     status: 'In Development',
     isLive: false,
     audience: 'Extension & NGOs',
@@ -265,11 +314,12 @@ export const PRODUCTS: ChaiQProduct[] = [
     imageSrc: '/assets/photos/harvest_rwanda.webp',
     imageAlt: 'Tea harvester plucking fresh green leaf in highland tea rows',
     imageCaption: 'In Development · Extension workflow',
+    featurePageKey: 'feature-agricultural-recommendations',
   },
   {
     id: 'intelligence',
     index: '04',
-    name: 'ChaiQ Intelligence',
+    name: 'chaiQ Intelligence',
     status: 'Proposed · In Development',
     isLive: false,
     audience: 'Factories, Ministries & Research',
@@ -283,6 +333,7 @@ export const PRODUCTS: ChaiQProduct[] = [
     imageSrc: '/assets/photos/hero_highlands.webp',
     imageAlt: 'Highland tea plantation landscape in mist',
     imageCaption: 'Proposed · Institutional analytics',
+    featurePageKey: 'feature-ai-crop-diagnosis',
   },
 ];
 
@@ -293,11 +344,11 @@ export const FARMER_BENEFITS = [
 ];
 
 export const APP_OVERVIEW = {
-  kicker: 'The ChaiQ App · Live Beta',
+  kicker: 'The chaiQ App · Live Beta',
   title: 'Pocket agronomy for tea fields.',
   summary:
-    'Built for standard Android smartphones to help Uganda tea growers and scouts inspect leaves and log field observations—even with weak mobile signal.',
-  platformNote: 'Android · Offline-Ready · English & Local Field Support',
+    'Built by ChaiQ AgriTech Ltd for standard Android smartphones to help Uganda tea growers and scouts inspect leaves and log field observations—even with weak mobile signal.',
+  platformNote: 'Android & Web · Offline-Ready · English Field Support',
   steps: [
     {
       id: 'capture',
@@ -305,13 +356,13 @@ export const APP_OVERVIEW = {
       title: 'Point & Scan Leaves',
       caption: 'Capture fresh tea shoots in natural field light.',
       imageSrc: '/assets/aistudio/image_abf74f74.webp',
-      imageAlt: 'Tea farmer holding fresh shoot while scanning with the ChaiQ mobile app',
+      imageAlt: 'Tea farmer holding fresh shoot while scanning with the chaiQ mobile app',
     },
     {
       id: 'screen',
       index: '02',
       title: 'Offline Visual Check',
-      caption: 'Spot early blight, pest stress, or shoot readiness without 4G.',
+      caption: 'Flag early blight, pest stress or shoot readiness without 4G.',
       imageSrc: '/assets/photos/bud_kenya.webp',
       imageAlt: 'Close-up of fresh tea shoots and leaves in highland field light',
     },
@@ -319,7 +370,7 @@ export const APP_OVERVIEW = {
       id: 'guide',
       index: '03',
       title: 'Plain-Language Guidance',
-      caption: 'Follow practical next steps and sync consented notes with field teams.',
+      caption: 'Review next steps clearly and verify uncertain cases with local extension teams.',
       imageSrc: '/assets/photos/kenyan_farmer_phone.webp',
       imageAlt: 'East African farmer reviewing mobile guidance on a hillside farm',
     },
@@ -336,12 +387,12 @@ export const TECHNOLOGY_PILLARS = [
   {
     index: '01',
     title: 'Field-Trained Vision',
-    detail: 'Built for overcast highland light and smartphone cameras.',
+    detail: 'Built for overcast highland light and everyday smartphone cameras.',
   },
   {
     index: '02',
     title: 'Agronomist-Guided',
-    detail: 'AI flags visual cues; local experts lead action.',
+    detail: 'AI flags visual cues; qualified local experts lead action.',
   },
   {
     index: '03',
@@ -357,9 +408,9 @@ export const TECHNOLOGY_PILLARS = [
 
 export const ABOUT_CONTENT = {
   mission:
-    'Build practical agricultural intelligence infrastructure for Africa—starting with tea farming in Uganda.',
+    'Build Africa’s agricultural operating system—starting with practical agricultural intelligence for tea farming in Uganda.',
   vision:
-    'Farmers and agricultural organisations making timely decisions grounded in shared, ethical field data.',
+    'Farmers and agricultural organisations across Uganda, Kenya, Tanzania and beyond making timely decisions grounded in shared, ethical field data.',
   focusCards: [
     {
       index: '01',
@@ -373,7 +424,7 @@ export const ABOUT_CONTENT = {
       index: '02',
       title: 'Built to Scale Across Africa',
       detail:
-        'Field workflows validated in Ugandan tea adapt naturally to regional tea belts and smallholder crops.',
+        'Field workflows validated in Ugandan tea adapt naturally to Kenya, Tanzania and broader smallholder crops.',
       imageSrc: '/assets/photos/bud_kenya.webp',
       imageAlt: 'Close view of fresh green tea shoots',
     },
@@ -422,7 +473,7 @@ export const INSTITUTIONAL_USE_CASES: InstitutionalUseCase[] = [
     audience: 'Farmer Organisations',
     focus: 'Grassroots agronomy',
     workflowValue: 'Strengthen member capacity without costly hardware.',
-    pilotFit: 'Lead consent and grower sensitization.',
+    pilotFit: 'Lead consent and grower sensitisation.',
   },
   {
     id: 'ngos',
@@ -462,7 +513,7 @@ export const PILOT_PHASES: PilotPhase[] = [
     activities: [
       'Confirm catchment site and partner leads',
       'Record informed grower consent',
-      'Activate ChaiQ Scan beta devices',
+      'Activate chaiQ Scan beta devices',
     ],
   },
   {
@@ -482,13 +533,13 @@ export const PILOT_PHASES: PilotPhase[] = [
     activities: [
       'Compile anonymised pilot findings',
       'Hold partner and grower review',
-      'Scope Farm, Field & Intelligence rollout',
+      'Scope chaiQ Farm, Field & Intelligence rollout',
     ],
   },
 ];
 
 export const PILOT_DELIVERABLES = [
-  'Configured ChaiQ Scan beta access for pilot participants',
+  'Configured chaiQ Scan beta access for pilot participants',
   'Informed-consent protocol tailored to partner catchment',
   'Bi-weekly anonymised field observation summaries',
   'Joint evaluation report with next-stage recommendations',
@@ -525,24 +576,24 @@ export const INSTITUTION_TYPE_OPTIONS = [
 
 export const PILOT_INTEREST_OPTIONS = [
   'Proposed 60-Day Tea Farmer Pilot (Uganda)',
-  'ChaiQ Scan Live Beta Demonstration',
-  'ChaiQ Farm / Field Co-Design Discussion',
-  'ChaiQ Intelligence Institutional Briefing',
+  'chaiQ Scan Live Beta Demonstration',
+  'chaiQ Farm / Field Co-Design Discussion',
+  'chaiQ Intelligence Institutional Briefing',
   'Research & Validation Collaboration',
 ] as const;
 
 export const CONTACT_OPERATIONS = [
   {
-    label: 'Region',
-    value: 'Uganda Tea Corridors · East Africa',
+    label: 'Company',
+    value: 'ChaiQ AgriTech Ltd',
   },
   {
-    label: 'Partners',
-    value: 'Factories, Co-ops, NGOs, Agencies, Research',
+    label: 'Official Domain',
+    value: 'chaiqafrica.site',
   },
   {
-    label: 'Format',
-    value: 'Live Beta Demo & 60-Day Pilot Scoping',
+    label: 'Initial Market',
+    value: 'Uganda Tea Corridors · Expanding to Kenya & Tanzania',
   },
   {
     label: 'Follow-Up',

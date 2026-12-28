@@ -31,7 +31,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
         <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
           <p className="text-xs sm:text-sm font-medium text-[#BBF7D0] mb-3">
-            About ChaiQ
+            About ChaiQ AgriTech Ltd
           </p>
           <h1
             className="font-display font-bold text-white tracking-[-0.03em] leading-[1.08] text-balance"
@@ -44,8 +44,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </span>
           </h1>
           <p className="mt-4 text-sm sm:text-base text-white/85 max-w-xl">
-            Starting with tea farming in Uganda to connect growers and agricultural
-            organisations.
+            ChaiQ AgriTech Ltd builds chaiQ—starting with tea farming in Uganda
+            before expanding to Kenya, Tanzania and wider African markets.
           </p>
         </div>
       </section>

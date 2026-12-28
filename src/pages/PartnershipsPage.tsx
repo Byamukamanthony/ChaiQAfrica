@@ -72,7 +72,7 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
             className="font-display font-bold text-[#0B1712] dark:text-white tracking-[-0.025em] mb-8"
             style={{ fontSize: 'clamp(1.75rem, 3vw, 2.4rem)' }}
           >
-            Who ChaiQ Serves
+            Who chaiQ Serves
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
@@ -261,7 +261,7 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
             hideModeSwitch
             preselectedInterest={preselectedInterest}
             heading="Request a Demonstration"
-            subheading="Schedule a ChaiQ Scan walkthrough or scope a 60-day Uganda pilot."
+            subheading="Schedule a chaiQ Scan walkthrough or scope a 60-day Uganda pilot."
           />
         </div>
       </section>

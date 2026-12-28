@@ -1,5 +1,45 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "chaiq-africa.vercel.app"
+        }
+      ],
+      "destination": "https://chaiqafrica.site/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/partners",
+      "destination": "/partnerships",
+      "permanent": true
+    }
+  ],
   "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [
@@ -12,7 +52,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!api/|assets/|sitemap\\.xml|robots\\.txt|manifest\\.webmanifest).*)",
       "destination": "/index.html"
     }
   ]

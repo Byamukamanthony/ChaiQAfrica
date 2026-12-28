@@ -1,4 +1,13 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /auth
+Disallow: /account
+Disallow: /settings
+Disallow: /private
 
-Sitemap: https://chaiq-africa.vercel.app/sitemap.xml
+Sitemap: https://chaiqafrica.site/sitemap.xml
