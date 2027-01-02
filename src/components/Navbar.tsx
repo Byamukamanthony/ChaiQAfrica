@@ -48,10 +48,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {NAV_ITEMS.map((item) => {
             const isActive =
               currentPage === item.key ||
-              (item.key === 'features' && currentPage.startsWith('feature-')) ||
-              (item.key === 'solutions' && currentPage.startsWith('solution-')) ||
-              (item.key === 'resources' &&
-                (currentPage === 'blog' || currentPage.startsWith('article-')));
+              (item.key === 'feature-tea-disease-detection' &&
+                (currentPage === 'features' || currentPage.startsWith('feature-'))) ||
+              (item.key === 'solution-tea-farmers' &&
+                (currentPage === 'solutions' || currentPage.startsWith('solution-')));
             return (
               <a
                 key={item.key}
@@ -112,10 +112,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             {NAV_ITEMS.map((item) => {
               const isActive =
                 currentPage === item.key ||
-                (item.key === 'features' && currentPage.startsWith('feature-')) ||
-                (item.key === 'solutions' && currentPage.startsWith('solution-')) ||
-                (item.key === 'resources' &&
-                  (currentPage === 'blog' || currentPage.startsWith('article-')));
+                (item.key === 'feature-tea-disease-detection' &&
+                  (currentPage === 'features' || currentPage.startsWith('feature-'))) ||
+                (item.key === 'solution-tea-farmers' &&
+                  (currentPage === 'solutions' || currentPage.startsWith('solution-')));
               return (
                 <a
                   key={item.key}

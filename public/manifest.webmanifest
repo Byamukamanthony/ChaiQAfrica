@@ -1,7 +1,7 @@
 {
-  "name": "chaiQ — Agricultural Intelligence for Africa",
-  "short_name": "chaiQ",
-  "description": "Discover chaiQ, an agricultural technology platform connecting African farmers with AI-powered crop diagnosis, farming recommendations, agricultural intelligence and digital agricultural services.",
+  "name": "ChaiQ Africa — Smart Agriculture for Africa",
+  "short_name": "ChaiQ Africa",
+  "description": "ChaiQ is an African agricultural technology platform helping tea farmers access crop diagnosis, agricultural insights, farming support and market opportunities.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -12,13 +12,19 @@
   "categories": ["agriculture", "productivity", "business"],
   "icons": [
     {
-      "src": "/assets/aistudio/chaiq-favicon.png",
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/aistudio/chaiq-logo-mark.png",
+      "src": "/favicon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

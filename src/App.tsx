@@ -22,6 +22,8 @@ import { FeaturesPage } from './pages/FeaturesPage';
 import { SolutionsPage } from './pages/SolutionsPage';
 import { ResourcesPage } from './pages/ResourcesPage';
 import { LegalPage } from './pages/LegalPage';
+import { MarketplacePage } from './pages/MarketplacePage';
+import { AlertsPage } from './pages/AlertsPage';
 
 function upsertMetaTag(
   selector: string,
@@ -275,6 +277,18 @@ export default function App() {
         {isResourcesRoute && (
           <ResourcesPage
             pageId={currentPage}
+            onNavigate={navigate}
+            onRequestDemo={handleRequestDemo}
+          />
+        )}
+        {currentPage === 'marketplace' && (
+          <MarketplacePage
+            onNavigate={navigate}
+            onRequestDemo={handleRequestDemo}
+          />
+        )}
+        {currentPage === 'alerts' && (
+          <AlertsPage
             onNavigate={navigate}
             onRequestDemo={handleRequestDemo}
           />

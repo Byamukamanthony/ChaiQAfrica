@@ -1,11 +1,12 @@
 export const SITE_URL = 'https://chaiqafrica.site';
-export const APP_URL = 'https://chaiq-app.vercel.app/';
+export const APP_URL = 'https://app.chaiqafrica.site/';
 export const COMPANY_NAME = 'ChaiQ AgriTech Ltd';
-export const BRAND_NAME = 'chaiQ';
+export const BRAND_NAME = 'ChaiQ Africa';
+export const BRAND_ALTERNATE_NAME = 'chaiQ';
 export const BRAND_TAGLINE = "Africa's Agricultural Operating System.";
 export const OG_IMAGE_URL = `${SITE_URL}/assets/aistudio/chaiq-og.jpg`;
-export const LOGO_URL = `${SITE_URL}/assets/aistudio/chaiq-logo-mark.png`;
-export const LAST_MODIFIED_DATE = '2026-12-28';
+export const LOGO_URL = `${SITE_URL}/favicon-512x512.png`;
+export const LAST_MODIFIED_DATE = '2027-01-02';
 
 export type SeoPageId =
   | 'home'
@@ -14,6 +15,8 @@ export type SeoPageId =
   | 'partnerships'
   | 'contact'
   | 'sitemap'
+  | 'marketplace'
+  | 'alerts'
   | 'features'
   | 'feature-ai-crop-diagnosis'
   | 'feature-tea-disease-detection'
@@ -58,38 +61,38 @@ export interface RouteSeoMeta {
 export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   home: {
     path: '/',
-    title: 'chaiQ Africa | AI-Powered Agricultural Intelligence & Digital Farming',
+    title: 'ChaiQ Africa — Smart Agriculture for Africa',
     description:
-      'Discover chaiQ, an agricultural technology platform connecting African farmers with AI-powered crop diagnosis, farming recommendations, agricultural intelligence and digital agricultural services.',
+      'ChaiQ is an African agricultural technology platform helping tea farmers access crop diagnosis, agricultural insights, farming support and market opportunities.',
     ogType: 'website',
     breadcrumbs: [{ name: 'Home', path: '/' }],
     priority: '1.0',
     changefreq: 'weekly',
     inSitemap: true,
-    label: 'Home',
+    label: 'Home — ChaiQ Africa',
     group: 'Core',
   },
   about: {
     path: '/about',
-    title: 'About ChaiQ AgriTech Ltd | Building Digital Agriculture in Africa',
+    title: 'About Us — Our Mission | ChaiQ Africa',
     description:
-      'Learn about ChaiQ AgriTech Ltd, the company behind chaiQ—starting with tea farming in Uganda to build practical, consent-first agricultural intelligence across Africa.',
+      'Learn about ChaiQ AgriTech Ltd, the agricultural technology company building ChaiQ Africa—starting with tea farming technology in Uganda and expanding across Africa.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
-      { name: 'About', path: '/about' },
+      { name: 'About Us', path: '/about' },
     ],
-    priority: '0.8',
+    priority: '0.9',
     changefreq: 'monthly',
     inSitemap: true,
-    label: 'About',
+    label: 'About Us — Our Mission',
     group: 'Core',
   },
   products: {
     path: '/products',
-    title: 'chaiQ Platform Modules | Scan, Farm, Field & Intelligence',
+    title: 'Platform Modules — Scan, Farm, Field & Intelligence | ChaiQ Africa',
     description:
-      'Explore the chaiQ agricultural technology platform: chaiQ Scan (live beta), plus chaiQ Farm, chaiQ Field and chaiQ Intelligence in development for Uganda tea.',
+      'Explore the ChaiQ Africa digital agriculture platform: chaiQ Scan (live beta on app.chaiqafrica.site), plus chaiQ Farm, Field and Intelligence in development.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -101,9 +104,41 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
     label: 'Products & Modules',
     group: 'Core',
   },
+  marketplace: {
+    path: '/marketplace',
+    title: 'Marketplace — Agricultural Products | ChaiQ Africa',
+    description:
+      'Planned agricultural marketplace for Uganda tea farmers, sourcing quality tools, approved inputs and buyer connections through ChaiQ AgriTech Ltd.',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Marketplace', path: '/marketplace' },
+    ],
+    priority: '0.9',
+    changefreq: 'monthly',
+    inSitemap: true,
+    label: 'Marketplace — Agricultural Products',
+    group: 'Core',
+  },
+  alerts: {
+    path: '/alerts',
+    title: 'Farmer Alerts — Agricultural Updates | ChaiQ Africa',
+    description:
+      'Seasonal tea farming advisories, wet-season leaf health vigilance reminders and agricultural updates for Ugandan growers and extension teams from ChaiQ Africa.',
+    ogType: 'website',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Farmer Alerts', path: '/alerts' },
+    ],
+    priority: '0.9',
+    changefreq: 'weekly',
+    inSitemap: true,
+    label: 'Farmer Alerts — Agricultural Updates',
+    group: 'Core',
+  },
   partnerships: {
     path: '/partnerships',
-    title: 'Partnerships & 60-Day Uganda Tea Pilot | ChaiQ AgriTech Ltd',
+    title: 'Partnerships & 60-Day Uganda Tea Pilot | ChaiQ Africa',
     description:
       'Partner with ChaiQ AgriTech Ltd on a proposed 60-day Uganda tea farmer pilot with tea factories, cooperatives, NGOs, government agencies and research teams.',
     ogType: 'website',
@@ -119,25 +154,25 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   contact: {
     path: '/contact',
-    title: 'Contact ChaiQ AgriTech Ltd | Request a Demo or Pilot Scoping',
+    title: 'Contact — Contact ChaiQ | ChaiQ AgriTech Ltd',
     description:
-      'Contact ChaiQ AgriTech Ltd to request a chaiQ Scan live beta demonstration or scope a tea farming pilot in Uganda with your factory, cooperative or institution.',
+      'Contact ChaiQ AgriTech Ltd to request a ChaiQ Africa demo on app.chaiqafrica.site, discuss marketplace partnerships or scope a Uganda tea farming pilot.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Contact', path: '/contact' },
     ],
-    priority: '0.8',
+    priority: '0.9',
     changefreq: 'monthly',
     inSitemap: true,
-    label: 'Contact',
+    label: 'Contact — Contact ChaiQ',
     group: 'Core',
   },
   sitemap: {
     path: '/sitemap',
-    title: 'Sitemap | chaiQ Africa Official Page Directory',
+    title: 'Sitemap | ChaiQ Africa Official Page Directory',
     description:
-      'Browse every public page across chaiqafrica.site including features, solutions, Uganda tea resources, articles, trust policies and the XML sitemap.',
+      'Browse every public page across chaiqafrica.site including crop diagnosis, tea farmer solutions, marketplace, farmer alerts, resources and trust policies.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -151,9 +186,9 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   features: {
     path: '/features',
-    title: 'Platform Features | AI Agriculture & Tea Tech Tools — chaiQ',
+    title: 'Platform Features — Digital Agriculture Solutions | ChaiQ Africa',
     description:
-      'Review genuine chaiQ capabilities: offline-ready AI crop diagnosis, tea leaf disease detection, practical farming recommendations and farmer support workflows.',
+      'Review genuine ChaiQ Africa capabilities: offline-ready AI crop diagnosis, tea leaf disease detection, practical farming recommendations and farmer support.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -167,9 +202,9 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   'feature-ai-crop-diagnosis': {
     path: '/features/ai-crop-diagnosis',
-    title: 'AI Crop Diagnosis App Africa | Offline-Ready Field Checks — chaiQ',
+    title: 'AI Crop Diagnosis for African Farmers | ChaiQ Africa',
     description:
-      'How chaiQ supports AI-assisted crop diagnosis on entry-level Android phones for African farmers, starting with Ugandan tea leaf imaging in low-bandwidth fields.',
+      'How ChaiQ Africa supports AI-assisted crop diagnosis on entry-level Android phones, starting with Ugandan tea leaf imaging in low-bandwidth highland fields.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -184,24 +219,24 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   'feature-tea-disease-detection': {
     path: '/features/tea-disease-detection',
-    title: 'Tea Disease Detection Uganda | Leaf Health Screening — chaiQ Scan',
+    title: 'Crop Diagnosis — Tea Plant Health | ChaiQ Africa',
     description:
-      'Early visual tea leaf disease screening built for Uganda’s highland gardens. Capture shoots offline with chaiQ Scan (live beta) to flag blight and pest stress cues.',
+      'Tea leaf disease diagnosis built for Uganda’s highland gardens. Capture shoots offline via app.chaiqafrica.site (live beta) to flag blight and pest stress cues.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Features', path: '/features' },
-      { name: 'Tea Disease Detection', path: '/features/tea-disease-detection' },
+      { name: 'Crop Diagnosis', path: '/features/tea-disease-detection' },
     ],
     priority: '0.9',
     changefreq: 'monthly',
     inSitemap: true,
-    label: 'Tea Disease Detection',
+    label: 'Crop Diagnosis — Tea Plant Health',
     group: 'Features',
   },
   'feature-agricultural-recommendations': {
     path: '/features/agricultural-recommendations',
-    title: 'Practical Farming Recommendations & Advisory Workflows | chaiQ',
+    title: 'Agricultural Recommendations & Advisory Workflows | ChaiQ Africa',
     description:
       'Plain-language crop care suggestions designed alongside local agronomist oversight—distinguishing AI-assisted observations from verified extension advice.',
     ogType: 'website',
@@ -218,7 +253,7 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   'feature-farmer-support': {
     path: '/features/farmer-support',
-    title: 'Digital Farmer Support & Low-Bandwidth Extension Tools | chaiQ',
+    title: 'Tea Farmer Support & Low-Bandwidth Extension Tools | ChaiQ Africa',
     description:
       'Simple mobile workflows connecting smallholder growers and field scouts with timely crop monitoring, consent-based records and agronomist follow-up support.',
     ogType: 'website',
@@ -235,9 +270,9 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   solutions: {
     path: '/solutions',
-    title: 'AgriTech Solutions for Uganda & East Africa | chaiQ',
+    title: 'Digital Agriculture Solutions in Africa | ChaiQ Africa',
     description:
-      'Digital agriculture solutions built for tea farmers, agricultural cooperatives, tea factories and development organisations across Uganda and East Africa.',
+      'Smart farming solutions built for tea farmers, agricultural cooperatives, tea factories and development organisations across Uganda and East Africa.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -251,24 +286,24 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   'solution-tea-farmers': {
     path: '/solutions/tea-farmers',
-    title: 'Solutions for Tea Farmers in Uganda | chaiQ Mobile Agronomy',
+    title: 'Tea Farmer Solutions — Smart Farming | ChaiQ Africa',
     description:
-      'Practical smartphone leaf checks, plain-language observations and consent-first field records built for smallholder tea growers in Uganda.',
+      'Smart farming for African tea farmers: smartphone leaf checks via app.chaiqafrica.site, plain-language observations and consent-first field records in Uganda.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Solutions', path: '/solutions' },
-      { name: 'Tea Farmers', path: '/solutions/tea-farmers' },
+      { name: 'Tea Farmer Solutions', path: '/solutions/tea-farmers' },
     ],
-    priority: '0.8',
+    priority: '0.9',
     changefreq: 'monthly',
     inSitemap: true,
-    label: 'Tea Farmers',
+    label: 'Tea Farmer Solutions — Smart Farming',
     group: 'Solutions',
   },
   'solution-agricultural-cooperatives': {
     path: '/solutions/agricultural-cooperatives',
-    title: 'Agricultural Cooperative Technology | Member Agronomy — chaiQ',
+    title: 'Agricultural Cooperative Technology | ChaiQ Africa',
     description:
       'Equip agricultural cooperatives with consistent mobile leaf inspections, grower support queues and consent-governed seasonal reporting.',
     ogType: 'website',
@@ -285,9 +320,9 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   'solution-tea-factories': {
     path: '/solutions/tea-factories',
-    title: 'Tea Factory Technology Solutions | Catchment Leaf Quality — chaiQ',
+    title: 'Tea Factory Technology Solutions — Uganda | ChaiQ Africa',
     description:
-      'Gain earlier catchment visibility into green-leaf stress and coordinate extension officer visits with chaiQ tea factory pilot workflows in Uganda.',
+      'Gain earlier catchment visibility into green-leaf stress and coordinate extension officer visits with ChaiQ Africa tea factory pilot workflows in Uganda.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -302,9 +337,9 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   'solution-agricultural-organizations': {
     path: '/solutions/agricultural-organizations',
-    title: 'Digital Agriculture for NGOs, Agencies & Research | chaiQ',
+    title: 'Digital Agriculture for NGOs, Agencies & Research | ChaiQ Africa',
     description:
-      'Support extension accountability, cultivar research validation and anonymised regional crop monitoring with privacy-preserving chaiQ field tools.',
+      'Support extension accountability, cultivar research validation and anonymised regional crop monitoring with privacy-preserving ChaiQ Africa field tools.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -319,7 +354,7 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   resources: {
     path: '/resources',
-    title: 'Uganda Tea Farming & AgriTech Knowledge Hub | chaiQ Resources',
+    title: 'Uganda Tea Farming & AgriTech Knowledge Hub | ChaiQ Africa',
     description:
       'Research-informed guides on Ugandan tea leaf diseases, soil and farm management, AI-assisted crop diagnosis and tea supply chain fundamentals.',
     ogType: 'website',
@@ -335,7 +370,7 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   blog: {
     path: '/blog',
-    title: 'chaiQ Insights & Articles | African Tea & Digital Agriculture',
+    title: 'Insights & Articles — African Tea & AgriTech | ChaiQ Africa',
     description:
       'Field guides and technical insights from ChaiQ AgriTech Ltd covering Ugandan tea agronomy, crop health monitoring and responsible agricultural AI.',
     ogType: 'website',
@@ -361,7 +396,7 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
       { name: 'Tea Leaf Diseases in Uganda', path: '/resources/common-tea-leaf-diseases-uganda' },
     ],
     publishedDate: '2026-12-28',
-    modifiedDate: '2026-12-28',
+    modifiedDate: '2027-01-02',
     priority: '0.8',
     changefreq: 'monthly',
     inSitemap: true,
@@ -380,7 +415,7 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
       { name: 'Tea Farm Management Guide', path: '/resources/tea-farm-management-uganda-guide' },
     ],
     publishedDate: '2026-12-28',
-    modifiedDate: '2026-12-28',
+    modifiedDate: '2027-01-02',
     priority: '0.8',
     changefreq: 'monthly',
     inSitemap: true,
@@ -399,7 +434,7 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
       { name: 'AI-Assisted Crop Diagnosis', path: '/resources/ai-assisted-crop-diagnosis-african-tea' },
     ],
     publishedDate: '2026-12-28',
-    modifiedDate: '2026-12-28',
+    modifiedDate: '2027-01-02',
     priority: '0.8',
     changefreq: 'monthly',
     inSitemap: true,
@@ -408,7 +443,7 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
   },
   'article-uganda-tea-value-chain': {
     path: '/resources/uganda-tea-value-chain-economics',
-    title: 'Uganda Tea Supply Chain & Leaf Quality Economics | chaiQ Guide',
+    title: 'Uganda Tea Supply Chain & Leaf Quality Economics | ChaiQ Africa',
     description:
       'An overview of how smallholder green leaf flows from Ugandan highland gardens to factories, why leaf quality drives value and where digital records help.',
     ogType: 'article',
@@ -418,7 +453,7 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
       { name: 'Uganda Tea Supply Chain', path: '/resources/uganda-tea-value-chain-economics' },
     ],
     publishedDate: '2026-12-28',
-    modifiedDate: '2026-12-28',
+    modifiedDate: '2027-01-02',
     priority: '0.8',
     changefreq: 'monthly',
     inSitemap: true,
@@ -445,7 +480,7 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
     path: '/terms',
     title: 'Terms of Service | ChaiQ AgriTech Ltd',
     description:
-      'Terms governing public website access, chaiQ Scan live beta evaluation and institutional pilot discussions with ChaiQ AgriTech Ltd.',
+      'Terms governing public website access, chaiQ Scan live beta evaluation on app.chaiqafrica.site and institutional pilot discussions with ChaiQ AgriTech Ltd.',
     ogType: 'website',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -474,6 +509,39 @@ export const ROUTE_SEO: Record<SeoPageId, RouteSeoMeta> = {
     group: 'Trust & Legal',
   },
 };
+
+export const PRIMARY_SITELINKS: { name: string; pageId: SeoPageId; description: string }[] = [
+  {
+    name: 'About Us — Our Mission',
+    pageId: 'about',
+    description: 'ChaiQ AgriTech Ltd’s mission building agricultural technology for Africa.',
+  },
+  {
+    name: 'Tea Farmer Solutions — Smart Farming',
+    pageId: 'solution-tea-farmers',
+    description: 'Smart farming tools built for Ugandan smallholder tea growers.',
+  },
+  {
+    name: 'Crop Diagnosis — Tea Plant Health',
+    pageId: 'feature-tea-disease-detection',
+    description: 'Offline-ready tea leaf disease diagnosis via app.chaiqafrica.site.',
+  },
+  {
+    name: 'Marketplace — Agricultural Products',
+    pageId: 'marketplace',
+    description: 'Planned agricultural inputs, tools and market connections in Uganda.',
+  },
+  {
+    name: 'Farmer Alerts — Agricultural Updates',
+    pageId: 'alerts',
+    description: 'Seasonal tea advisories and agricultural updates for growers.',
+  },
+  {
+    name: 'Contact — Contact ChaiQ',
+    pageId: 'contact',
+    description: 'Request a demo, pilot scoping or institutional partnership.',
+  },
+];
 
 export function resolveCanonicalPath(page: SeoPageId): string {
   // Canonicalize /blog to /resources so there is one strong primary index URL
@@ -508,27 +576,32 @@ export function buildStructuredDataGraph(page: SeoPageId): Record<string, unknow
   const organizationNode: Record<string, unknown> = {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
-    name: COMPANY_NAME,
-    alternateName: ['chaiQ', 'chaiQ Africa'],
-    url: SITE_URL,
+    name: BRAND_NAME,
+    legalName: COMPANY_NAME,
+    alternateName: [BRAND_ALTERNATE_NAME, 'ChaiQ'],
+    url: `${SITE_URL}/`,
     logo: {
       '@type': 'ImageObject',
       url: LOGO_URL,
+      width: 512,
+      height: 512,
     },
+    image: OG_IMAGE_URL,
     description:
-      'An African agricultural technology company developing digital solutions for agricultural intelligence, AI-assisted crop diagnosis and farmer support, starting with tea farming in Uganda.',
+      'ChaiQ AgriTech Ltd is an African agricultural technology company operating ChaiQ Africa—helping tea farmers access crop diagnosis, agricultural insights, farming support and market opportunities.',
     areaServed: [
       { '@type': 'Country', name: 'Uganda' },
       { '@type': 'Country', name: 'Kenya' },
       { '@type': 'Country', name: 'Tanzania' },
     ],
     knowsAbout: [
-      'Agricultural Technology',
-      'Digital Agriculture',
-      'Tea Farming in Uganda',
-      'AI-Assisted Crop Diagnosis',
-      'Tea Leaf Disease Identification',
-      'Agricultural Intelligence',
+      'Agricultural technology in Africa',
+      'Tea farming technology in Uganda',
+      'Tea leaf disease diagnosis',
+      'Tea farmer support',
+      'Agricultural marketplaces in Uganda',
+      'Digital agriculture solutions in Africa',
+      'Smart farming for African tea farmers',
     ],
     contactPoint: [
       {
@@ -545,8 +618,8 @@ export function buildStructuredDataGraph(page: SeoPageId): Record<string, unknow
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     name: BRAND_NAME,
-    alternateName: 'chaiQ Africa',
-    url: SITE_URL,
+    alternateName: BRAND_ALTERNATE_NAME,
+    url: `${SITE_URL}/`,
     publisher: { '@id': `${SITE_URL}/#organization` },
     inLanguage: 'en-UG',
   };
@@ -555,7 +628,7 @@ export function buildStructuredDataGraph(page: SeoPageId): Record<string, unknow
     '@type': 'SoftwareApplication',
     '@id': `${SITE_URL}/#software`,
     name: 'chaiQ Scan',
-    alternateName: 'chaiQ App',
+    alternateName: 'ChaiQ Africa App',
     url: APP_URL,
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web, Android',
@@ -594,6 +667,21 @@ export function buildStructuredDataGraph(page: SeoPageId): Record<string, unknow
     webPageNode,
     breadcrumbNode,
   ];
+
+  if (page === 'home') {
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/#sitelinks`,
+      name: 'ChaiQ Africa Primary Sections',
+      itemListElement: PRIMARY_SITELINKS.map((item, idx) => ({
+        '@type': 'SiteNavigationElement',
+        position: idx + 1,
+        name: item.name,
+        description: item.description,
+        url: `${SITE_URL}${ROUTE_SEO[item.pageId].path}`,
+      })),
+    });
+  }
 
   if (meta.ogType === 'article') {
     graph.push({

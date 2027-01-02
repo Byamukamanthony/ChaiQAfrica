@@ -12,24 +12,25 @@ interface FooterProps {
 
 const FOOTER_GROUPS: { heading: string; pages: PageKey[] }[] = [
   {
-    heading: 'Platform',
+    heading: 'Explore ChaiQ Africa',
     pages: [
-      'features',
-      'feature-ai-crop-diagnosis',
+      'home',
+      'about',
+      'solution-tea-farmers',
       'feature-tea-disease-detection',
-      'feature-agricultural-recommendations',
-      'feature-farmer-support',
-      'products',
+      'marketplace',
+      'alerts',
+      'contact',
     ],
   },
   {
     heading: 'Solutions',
     pages: [
       'solutions',
-      'solution-tea-farmers',
       'solution-agricultural-cooperatives',
       'solution-tea-factories',
       'solution-agricultural-organizations',
+      'partnerships',
     ],
   },
   {
@@ -43,11 +44,10 @@ const FOOTER_GROUPS: { heading: string; pages: PageKey[] }[] = [
     ],
   },
   {
-    heading: 'Company & Trust',
+    heading: 'Platform & Trust',
     pages: [
-      'about',
-      'partnerships',
-      'contact',
+      'features',
+      'products',
       'privacy',
       'terms',
       'disclaimer',
@@ -69,12 +69,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => 
                 onNavigate('home');
               }}
               className="inline-flex items-center"
-              aria-label="chaiQ Home"
+              aria-label="ChaiQ Africa Home"
             >
               <ChaiQLogo size="sm" tone="dark" />
             </a>
             <p className="text-sm text-[#4B5B51] dark:text-[#9CB0A3] leading-relaxed max-w-xs">
-              Africa’s Agricultural Operating System—developed by ChaiQ AgriTech Ltd, starting with tea farming in Uganda.
+              ChaiQ Africa — smart agriculture for Africa, operated by ChaiQ AgriTech Ltd. Starting with tea farming technology in Uganda.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-1 text-sm">
               <a
@@ -84,7 +84,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => 
                 onClick={() => trackEvent('app_visit', { source_page: 'footer' })}
                 className="inline-flex items-center gap-1 font-semibold text-[#15803D] dark:text-[#D9F99D] hover:text-[#0B1712] dark:hover:text-white transition-colors"
               >
-                <span>chaiQ App</span>
+                <span>Open App</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
               <button
@@ -132,7 +132,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestDemo }) => 
 
         <div className="pt-6 border-t border-[#0B1712]/8 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#54645A] dark:text-[#8DA194]">
           <p>
-            © {new Date().getFullYear()} ChaiQ AgriTech Ltd · {SITE_URL.replace('https://', '')} · Uganda, expanding to Kenya &amp; Tanzania
+            © {new Date().getFullYear()} ChaiQ AgriTech Ltd · ChaiQ Africa ({SITE_URL.replace('https://', '')}) · Uganda
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a

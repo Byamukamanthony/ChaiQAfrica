@@ -41,6 +41,15 @@
       ]
     },
     {
+      "source": "/(favicon\\.ico|favicon\\.svg|favicon-.*\\.png|apple-touch-icon\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
@@ -52,7 +61,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|sitemap\\.xml|robots\\.txt|manifest\\.webmanifest).*)",
+      "source": "/((?!api/|assets/|sitemap\\.xml|robots\\.txt|manifest\\.webmanifest|favicon\\.ico|favicon\\.svg|favicon-.*\\.png|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "name": "chaiQ",
-  "description": "Discover chaiQ by ChaiQ AgriTech Ltd — an agricultural technology platform connecting African farmers with AI-powered crop diagnosis, farming recommendations, agricultural intelligence and digital agricultural services.",
+  "description": "ChaiQ is an African agricultural technology platform helping tea farmers access crop diagnosis, agricultural insights, farming support and market opportunities.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

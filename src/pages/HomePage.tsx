@@ -673,6 +673,28 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h3>
               <p className="mt-1.5 text-xs text-white/70">
                 <a
+                  href="/marketplace"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('marketplace');
+                  }}
+                  className="hover:text-[#D9F99D] underline underline-offset-4"
+                >
+                  Marketplace
+                </a>
+                <span className="mx-2">·</span>
+                <a
+                  href="/alerts"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('alerts');
+                  }}
+                  className="hover:text-[#D9F99D] underline underline-offset-4"
+                >
+                  Farmer Alerts
+                </a>
+                <span className="mx-2">·</span>
+                <a
                   href="/resources"
                   onClick={(e) => {
                     e.preventDefault();
@@ -680,7 +702,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   }}
                   className="hover:text-[#D9F99D] underline underline-offset-4"
                 >
-                  Browse Uganda tea farming guides
+                  Uganda tea guides
                 </a>
                 <span className="mx-2">·</span>
                 <a

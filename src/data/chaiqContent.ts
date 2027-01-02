@@ -59,10 +59,11 @@ export const CHAIQ_SITE_URL = SITE_URL;
 export const CHAIQ_APP_URL = APP_URL;
 
 export const NAV_ITEMS: { key: PageKey; label: string; path: string }[] = [
-  { key: 'features', label: 'Features', path: '/features' },
-  { key: 'solutions', label: 'Solutions', path: '/solutions' },
-  { key: 'resources', label: 'Resources', path: '/resources' },
   { key: 'about', label: 'About', path: '/about' },
+  { key: 'solution-tea-farmers', label: 'Solutions', path: '/solutions/tea-farmers' },
+  { key: 'feature-tea-disease-detection', label: 'Diagnosis', path: '/features/tea-disease-detection' },
+  { key: 'marketplace', label: 'Marketplace', path: '/marketplace' },
+  { key: 'alerts', label: 'Alerts', path: '/alerts' },
   { key: 'contact', label: 'Contact', path: '/contact' },
 ];
 
